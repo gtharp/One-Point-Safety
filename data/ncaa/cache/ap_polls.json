@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-25T22:38:41.056139+00:00",
+  "fetched_at": "2026-12-05T21:22:40.376750+00:00",
   "polls": {
     "regular-1": {
       "Alabama": 13,
@@ -135,6 +135,33 @@
       "USC": 15,
       "Utah": 2,
       "Wake Forest": 8
+    },
+    "regular-14": {
+      "Alabama": 13,
+      "Arizona": 14,
+      "Auburn": 25,
+      "BYU": 9,
+      "Boise State": 23,
+      "Florida": 18,
+      "Georgia": 1,
+      "Houston": 16,
+      "Indiana": 10,
+      "Iowa": 11,
+      "Liberty": 22,
+      "Miami": 4,
+      "Notre Dame": 3,
+      "Ohio State": 20,
+      "Oklahoma": 17,
+      "Ole Miss": 24,
+      "Oregon": 21,
+      "Tennessee": 6,
+      "Texas": 5,
+      "Texas Tech": 8,
+      "UCLA": 15,
+      "USC": 12,
+      "Utah": 2,
+      "Wake Forest": 7,
+      "Washington": 19
     },
     "regular-2": {
       "Alabama": 12,
