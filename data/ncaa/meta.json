@@ -20,9 +20,9 @@
     14
   ],
   "week_labels": {},
-  "last_updated": "2026-12-05T21:22:40.376750+00:00",
+  "last_updated": "2026-12-06T13:50:09.232020+00:00",
   "source": "CollegeFootballData.com API",
-  "games_count": 898,
+  "games_count": 901,
   "rare_penalty_threshold": 9,
   "event_files": [
     "events/week-01.json",
