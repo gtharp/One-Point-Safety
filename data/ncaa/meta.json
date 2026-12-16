@@ -2,7 +2,7 @@
   "season": 2026,
   "has_data": true,
   "league": "ncaa",
-  "current_week": 15,
+  "current_week": 16,
   "weeks": [
     1,
     2,
@@ -18,12 +18,15 @@
     12,
     13,
     14,
-    15
+    15,
+    16
   ],
-  "week_labels": {},
-  "last_updated": "2026-12-15T10:55:35.195319+00:00",
+  "week_labels": {
+    "16": "Postseason"
+  },
+  "last_updated": "2026-12-16T06:42:25.784726+00:00",
   "source": "CollegeFootballData.com API",
-  "games_count": 902,
+  "games_count": 904,
   "rare_penalty_threshold": 9,
   "event_files": [
     "events/week-01.json",
@@ -40,6 +43,7 @@
     "events/week-12.json",
     "events/week-13.json",
     "events/week-14.json",
-    "events/week-15.json"
+    "events/week-15.json",
+    "events/week-16.json"
   ]
 }

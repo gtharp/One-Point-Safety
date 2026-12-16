@@ -1,6 +1,57 @@
 {
   "season": 2026,
   "weeks": {
+    "post_01": {
+      "completed_ids": [
+        "401874403",
+        "401874404"
+      ],
+      "counts": {
+        "401874403": {
+          "fg": 3,
+          "fum": 0,
+          "inj": 0,
+          "int": 0,
+          "pen": 18,
+          "sack": 4,
+          "safety": 0,
+          "td": 6
+        },
+        "401874404": {
+          "fg": 4,
+          "fum": 0,
+          "inj": 0,
+          "int": 6,
+          "pen": 10,
+          "sack": 4,
+          "safety": 0,
+          "td": 10
+        }
+      },
+      "fetched_at": "2026-12-16T06:42:25.784726+00:00",
+      "games_with_plays": [
+        "401874403",
+        "401874404"
+      ],
+      "penalties": {
+        "401874403": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 6,
+          "Illegal Formation": 1,
+          "Ineligible Downfield on Pass": 1,
+          "Pass Interference": 1,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 3
+        },
+        "401874404": {
+          "Delay of Game": 2,
+          "False Start": 4,
+          "Intentional Grounding": 1,
+          "Pass Interference": 3
+        }
+      }
+    },
     "reg_01": {
       "completed_ids": [
         "401856634",
