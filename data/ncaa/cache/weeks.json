@@ -4,7 +4,8 @@
     "post_01": {
       "completed_ids": [
         "401874403",
-        "401874404"
+        "401874404",
+        "401932016"
       ],
       "counts": {
         "401874403": {
@@ -26,12 +27,23 @@
           "sack": 4,
           "safety": 0,
           "td": 10
+        },
+        "401932016": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 5,
+          "safety": 0,
+          "td": 7
         }
       },
-      "fetched_at": "2026-12-16T06:42:25.784726+00:00",
+      "fetched_at": "2026-12-17T18:32:12.565651+00:00",
       "games_with_plays": [
         "401874403",
-        "401874404"
+        "401874404",
+        "401932016"
       ],
       "penalties": {
         "401874403": {
@@ -49,6 +61,14 @@
           "False Start": 4,
           "Intentional Grounding": 1,
           "Pass Interference": 3
+        },
+        "401932016": {
+          "False Start": 4,
+          "Holding": 1,
+          "Kick Catch Interference": 1,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 1
         }
       }
     },
