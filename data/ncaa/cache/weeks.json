@@ -3,11 +3,24 @@
   "weeks": {
     "post_01": {
       "completed_ids": [
+        "401874295",
         "401874403",
         "401874404",
+        "401874405",
+        "401874406",
         "401932016"
       ],
       "counts": {
+        "401874295": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 3,
+          "pen": 8,
+          "sack": 4,
+          "safety": 0,
+          "td": 7
+        },
         "401874403": {
           "fg": 3,
           "fum": 0,
@@ -28,6 +41,26 @@
           "safety": 0,
           "td": 10
         },
+        "401874405": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 14,
+          "sack": 7,
+          "safety": 0,
+          "td": 8
+        },
+        "401874406": {
+          "fg": 5,
+          "fum": 1,
+          "inj": 0,
+          "int": 0,
+          "pen": 11,
+          "sack": 2,
+          "safety": 0,
+          "td": 7
+        },
         "401932016": {
           "fg": 1,
           "fum": 1,
@@ -39,13 +72,24 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-17T18:32:12.565651+00:00",
+      "fetched_at": "2026-12-19T17:44:44.285755+00:00",
       "games_with_plays": [
+        "401874295",
         "401874403",
         "401874404",
+        "401874405",
+        "401874406",
         "401932016"
       ],
       "penalties": {
+        "401874295": {
+          "Face Mask": 2,
+          "False Start": 1,
+          "Holding": 1,
+          "Intentional Grounding": 2,
+          "Pass Interference": 1,
+          "Tripping": 1
+        },
         "401874403": {
           "Face Mask": 1,
           "False Start": 4,
@@ -61,6 +105,26 @@
           "False Start": 4,
           "Intentional Grounding": 1,
           "Pass Interference": 3
+        },
+        "401874405": {
+          "Delay of Game": 1,
+          "Face Mask": 2,
+          "False Start": 3,
+          "Illegal Formation": 2,
+          "Illegal Use of Hands": 1,
+          "Offside": 1,
+          "Pass Interference": 2,
+          "Unsportsmanlike Conduct": 2
+        },
+        "401874406": {
+          "Delay of Game": 1,
+          "False Start": 2,
+          "Holding": 2,
+          "Illegal Block in Back": 1,
+          "Illegal Substitution": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 1,
+          "Unsportsmanlike Conduct": 1
         },
         "401932016": {
           "False Start": 4,
