@@ -24,9 +24,9 @@
   "week_labels": {
     "16": "Postseason"
   },
-  "last_updated": "2026-12-20T17:52:16.809991+00:00",
+  "last_updated": "2026-12-21T21:45:50.744721+00:00",
   "source": "CollegeFootballData.com API",
-  "games_count": 911,
+  "games_count": 912,
   "rare_penalty_threshold": 9,
   "event_files": [
     "events/week-01.json",

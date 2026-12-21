@@ -11,6 +11,7 @@
         "401874404",
         "401874405",
         "401874406",
+        "401874407",
         "401932016"
       ],
       "counts": {
@@ -27,17 +28,17 @@
         "401874296": {
           "fg": 3,
           "fum": 2,
-          "inj": 2,
+          "inj": 3,
           "int": 2,
-          "pen": 8,
+          "pen": 7,
           "sack": 0,
           "safety": 0,
-          "td": 7
+          "td": 6
         },
         "401874297": {
           "fg": 3,
           "fum": 2,
-          "inj": 1,
+          "inj": 3,
           "int": 0,
           "pen": 11,
           "sack": 3,
@@ -47,7 +48,7 @@
         "401874298": {
           "fg": 4,
           "fum": 0,
-          "inj": 2,
+          "inj": 7,
           "int": 2,
           "pen": 15,
           "sack": 10,
@@ -56,7 +57,7 @@
         },
         "401874403": {
           "fg": 3,
-          "fum": 0,
+          "fum": 1,
           "inj": 0,
           "int": 0,
           "pen": 18,
@@ -69,7 +70,7 @@
           "fum": 0,
           "inj": 0,
           "int": 6,
-          "pen": 10,
+          "pen": 9,
           "sack": 4,
           "safety": 0,
           "td": 10
@@ -94,6 +95,16 @@
           "safety": 0,
           "td": 7
         },
+        "401874407": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 3,
+          "sack": 3,
+          "safety": 0,
+          "td": 7
+        },
         "401932016": {
           "fg": 1,
           "fum": 1,
@@ -105,7 +116,7 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-20T10:20:15.785956+00:00",
+      "fetched_at": "2026-12-21T21:45:50.744721+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
@@ -115,6 +126,7 @@
         "401874404",
         "401874405",
         "401874406",
+        "401874407",
         "401932016"
       ],
       "penalties": {
@@ -131,7 +143,7 @@
           "Holding": 2,
           "Offside": 1,
           "Pass Interference": 1,
-          "Unsportsmanlike Conduct": 2
+          "Unsportsmanlike Conduct": 1
         },
         "401874297": {
           "Delay of Game": 1,
@@ -164,7 +176,7 @@
           "Unsportsmanlike Conduct": 3
         },
         "401874404": {
-          "Delay of Game": 2,
+          "Delay of Game": 1,
           "False Start": 4,
           "Intentional Grounding": 1,
           "Pass Interference": 3
@@ -188,6 +200,11 @@
           "Pass Interference": 2,
           "Personal Foul": 1,
           "Unsportsmanlike Conduct": 1
+        },
+        "401874407": {
+          "False Start": 1,
+          "Holding": 1,
+          "Personal Foul": 1
         },
         "401932016": {
           "False Start": 4,
