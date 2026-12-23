@@ -1,22 +1,28 @@
 /* =========================================================
-   One-Point Safety — History appendix
-   Loads data/history.json, a hand-curated (not auto-generated)
-   index of historical football oddities. See README.md for how
-   to add an entry.
+   One-Point Safety: history page
+   Renders data/history.json, a hand-curated (not generated) set of
+   football stories, as a book: chapters in the order the categories
+   are listed in the file, or one long run by year. See README.md for
+   how to add an entry.
    ========================================================= */
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const CAUSE_LABEL = { direct: "Injury on the field", indirect: "Heart, heat or other medical cause", long_term: "Linked to CTE", mixed: "Several causes" };
 
-const CAUSES = [
-  { id: "direct", label: "Direct (on-field trauma)" },
-  { id: "indirect", label: "Indirect (cardiac, heat, medical)" },
-  { id: "long_term", label: "Long-term (CTE)" },
+// Section headings for the by-year view. "to" is the last year included.
+const ERAS = [
+  { id: "era-1", to: 1919, label: "The rough early years", short: "1892 to 1919" },
+  { id: "era-2", to: 1949, label: "Leather helmets", short: "1920 to 1949" },
+  { id: "era-3", to: 1979, label: "Football on television", short: "1950 to 1979" },
+  { id: "era-4", to: 1999, label: "The replay years", short: "1980 to 1999" },
+  { id: "era-5", to: 9999, label: "Not so long ago", short: "2000 to today" },
 ];
-const CAUSE_LABEL = { direct: "Direct trauma", indirect: "Indirect (medical)", long_term: "Long-term (CTE)", mixed: "Mixed causes" };
+const WEDGE_AFTER = "1892-flying-wedge-invented";
 
-let CATS = [], EVENTS = [];
-const S = { cat: null, cause: null, sort: "asc" };
+let CATS = [], EVENTS = [], view = "topic", spy = null;
+const wedge = $("wedgeFig"), wxFig = $("wxFig");
 
 async function loadJSON(path) {
   const res = await fetch(path, { cache: "no-store" });
@@ -25,40 +31,109 @@ async function loadJSON(path) {
 }
 
 async function boot() {
-  let data;
+  let data, wr;
   try {
-    data = await loadJSON("data/history.json");
+    [data, wr] = await Promise.all([
+      loadJSON("data/history.json"),
+      loadJSON("data/weather_records.json").catch(() => null),
+    ]);
   } catch (err) {
-    $("loading").textContent = "Couldn't load history data. Try again shortly.";
+    $("loading").textContent = "We couldn't open the history book. Try again in a minute.";
     return;
   }
   CATS = data.categories;
-  EVENTS = data.events.slice().sort((a, b) => (a.year || 0) - (b.year || 0) || (a.date || "").localeCompare(b.date || ""));
-  EVENTS.forEach((e, i) => { e._idx = i; });
-
+  EVENTS = data.events.slice().sort((a, b) => a.year - b.year || (a.date || "").localeCompare(b.date || ""));
+  fillWeather(wr);
   $("loading").hidden = true;
-  $("layout").hidden = false;
+  $("book").hidden = false;
   render();
-  renderWxAllTime();
-
-  loadJSON("data/weather_records.json").then(renderWxRecords).catch(() => {});
+  // Stories are drawn after load, so the browser can't find #hash itself.
+  goToHash();
 }
 
-// The real, hand-researched all-time weather records -- any event in
-// data/history.json can carry a "record" field ({label, value}); this
-// pulls them all into one prominent panel rather than leaving them
-// buried in the main list, since they're the headline numbers, not the
-// "since 2002" computed ones below them.
-function renderWxAllTime() {
-  const withRecord = EVENTS.filter(e => e.record);
-  if (!withRecord.length) return;
-  $("wxAllTimeSec").hidden = false;
-  $("wxAllTimeCards").innerHTML = withRecord.map(e => `
-    <button class="card" data-e="${e._idx}"><div class="n">${esc(e.record.value)}</div>
-      <div class="l">${esc(e.record.label)}</div>
-      <div class="a">${esc(e.title)}</div></button>`).join("");
+function goToHash() {
+  let id = "";
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
+  const el = id && document.getElementById(id);
+  if (el) el.scrollIntoView();
 }
 
+/* ---------- Stories ---------- */
+function whenHtml(e) {
+  if (!e.date) return `${e.year}`;
+  const [, m, d] = e.date.split("-").map(Number);
+  return `${e.year}<small>${MONTHS[m - 1]} ${d}</small>`;
+}
+
+function storyHtml(e) {
+  const facts = [];
+  if (e.people && e.people.length) facts.push(`People: ${esc(e.people.join(", "))}`);
+  if (e.is_death && e.cause) facts.push(`Cause: ${esc(CAUSE_LABEL[e.cause] || e.cause)}`);
+  const sources = (e.sources || []).map(s => `<li><a target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.label || "Source")}</a></li>`).join("");
+  return `<article class="story" id="${esc(e.id)}">
+    <div class="when">${whenHtml(e)}</div>
+    <div>
+      <h3>${esc(e.title)}</h3>
+      ${e.record ? `<div class="stamp">${esc(e.record.label)}: ${esc(e.record.value)}</div>` : ""}
+      <p>${esc(e.summary)}</p>
+      <details><summary>${e.disputed ? "Sources, and where they disagree" : "Sources"}</summary>
+        ${e.note ? `<p>${esc(e.note)}</p>` : ""}
+        ${facts.length ? `<p>${facts.join("<br>")}</p>` : ""}
+        <ul>${sources}</ul></details>
+    </div></article>`;
+}
+
+/* ---------- Page ---------- */
+function sections() {
+  if (view === "topic") {
+    return CATS.map(c => ({ ...c, events: EVENTS.filter(e => e.category === c.id) }));
+  }
+  let from = -Infinity;
+  return ERAS.map(era => {
+    const events = EVENTS.filter(e => e.year > from && e.year <= era.to);
+    from = era.to;
+    return { ...era, events };
+  });
+}
+
+function render() {
+  const secs = sections().filter(s => s.events.length);
+  const firstHeavy = secs.findIndex(s => s.heavy);
+  document.querySelectorAll("[data-view]").forEach(b => {
+    b.classList.toggle("on", b.dataset.view === view);
+    b.setAttribute("aria-pressed", String(b.dataset.view === view));
+  });
+  $("toc").innerHTML = secs.map(s => `<li><a href="#${esc(s.id)}">${esc(s.short || s.label)}</a></li>`).join("");
+  $("chapters").innerHTML = secs.map((s, i) => `
+    ${i === firstHeavy ? `<p class="pause">The last chapters are about serious injuries and deaths. They matter, and they're here when you want them. If tonight is for lighter reading, this is a good place to stop.</p>` : ""}
+    <section class="chapter" id="${esc(s.id)}"><h2>${esc(s.label)}</h2>
+      ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ""}
+      ${s.events.map(storyHtml).join("")}</section>`).join("");
+
+  // The two exhibits are live nodes from history.html, set back in place
+  // after each redraw so the wedge keeps its animation and listeners.
+  const after = document.getElementById(WEDGE_AFTER);
+  if (after) { after.after(wedge); wedge.hidden = false; }
+  const wx = document.getElementById("weather_extremes");
+  if (wx && wxFig.dataset.ready) { wx.append(wxFig); wxFig.hidden = false; }
+  watchChapters();
+}
+
+// Mark the chapter being read in the contents list.
+function watchChapters() {
+  if (spy) spy.disconnect();
+  spy = new IntersectionObserver(entries => {
+    const hit = entries.find(x => x.isIntersecting);
+    if (!hit) return;
+    $("toc").querySelectorAll("a").forEach(a => {
+      if (a.getAttribute("href") === "#" + hit.target.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-25% 0px -70% 0px" });
+  document.querySelectorAll(".chapter").forEach(c => spy.observe(c));
+}
+
+/* ---------- Weather since 2002 (data/weather_records.json) ---------- */
 const WX_LABELS = {
   coldest: "Coldest", hottest: "Hottest", muggiest: "Muggiest", driest: "Driest",
   windiest: "Windiest", rainiest: "Rainiest", snowiest: "Snowiest",
@@ -70,104 +145,28 @@ function wxUnit(key, r) {
   if (key === "rainiest") return r.condition || "Rain";
   return `${r.temp}°F`;
 }
-function wxRecordCard(key, r) {
-  const caveat = r.caveat ? `<span class="disputed" title="${esc(r.caveat)}">Flagged – hover</span>` : "";
-  return `<div class="card" style="cursor:default"><div class="n">${esc(wxUnit(key, r))}</div>
-    <div class="l">${WX_LABELS[key]} ${caveat}</div>
-    <div class="a">${esc(r.away)} @ ${esc(r.home)} · ${esc(r.date)}</div></div>`;
-}
-function renderWxRecords(wr) {
-  if (!wr || !wr.records || !Object.values(wr.records).some(Boolean)) return;
-  $("wxRecordsSec").hidden = false;
-  const order = ["coldest", "hottest", "muggiest", "driest", "windiest", "rainiest", "snowiest"];
-  $("wxRecordsCards").innerHTML = order.filter(k => wr.records[k]).map(k => wxRecordCard(k, wr.records[k])).join("");
-  const seasons = wr.seasons_used || [];
-  $("wxRecordsNote").textContent = seasons.length ? `(${seasons[0]}–${seasons[seasons.length - 1]}, ${wr.eligible_games} outdoor games)` : "";
-}
-
-function yearLabel(e) {
-  return e.date ? `${e.date}` : `${e.year}`;
-}
-
-function catLabel(id) {
-  const c = CATS.find(c => c.id === id);
-  return c ? c.label : id;
-}
-
-function eventCard(e) {
-  const disputed = e.disputed ? `<span class="disputed">Disputed details</span>` : "";
-  const cause = e.is_death ? `<span class="causepill cause-${esc(e.cause)}">† ${esc(CAUSE_LABEL[e.cause] || e.cause)}</span>` : "";
-  return `<button class="ocard cat-${esc(e.category)}" data-e="${e._idx}">
-    <span class="yearpill">${esc(yearLabel(e))}</span>
-    <span class="catpill cat-${esc(e.category)}">${esc(catLabel(e.category))}</span> ${cause} ${disputed}
-    <div class="tt">${esc(e.title)}</div>
-    <div class="d">${esc(e.summary)}</div>
-    <div class="m">${e.people && e.people.length ? esc(e.people.join(", ")) : ""}</div></button>`;
-}
-
-function render() {
-  const counts = {};
-  EVENTS.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
-  $("cats").innerHTML = CATS.map(c => {
-    const n = counts[c.id] || 0;
-    return `<button class="chip cat-${c.id} ${S.cat === c.id ? "on" : ""}" data-cat="${c.id}">${esc(c.label)} (${n})</button>`;
+function fillWeather(wr) {
+  const keys = wr && wr.records ? Object.keys(WX_LABELS).filter(k => wr.records[k]) : [];
+  if (!keys.length) return;
+  $("wxCards").innerHTML = keys.map(k => {
+    const r = wr.records[k], v = wxUnit(k, r), [y, m, d] = r.date.split("-").map(Number);
+    return `<div class="card"><div class="n${/\d/.test(v) ? "" : " word"}">${esc(v)}</div>
+      <div class="l">${WX_LABELS[k]}${r.caveat ? "*" : ""}</div>
+      <div class="a">${esc(r.away)} @ ${esc(r.home)}<br>${MONTHS[m - 1].slice(0, 3)} ${d}, ${y}</div></div>`;
   }).join("");
-
-  const byCat = S.cat ? EVENTS.filter(e => e.category === S.cat) : EVENTS;
-  const causeCounts = {};
-  byCat.forEach(e => { if (e.is_death && e.cause) causeCounts[e.cause] = (causeCounts[e.cause] || 0) + 1; });
-  const causesWithEvents = CAUSES.filter(c => causeCounts[c.id]);
-  $("causes").hidden = !causesWithEvents.length;
-  $("causes").innerHTML = causesWithEvents.map(c =>
-    `<button class="chip cause-${c.id} ${S.cause === c.id ? "on" : ""}" data-cause="${c.id}">† ${esc(c.label)} (${causeCounts[c.id]})</button>`
-  ).join("");
-
-  $("resetAll").hidden = !(S.cat || S.cause);
-
-  let ev = S.cause ? byCat.filter(e => e.cause === S.cause) : byCat;
-  ev = ev.slice().sort((a, b) => S.sort === "asc"
-    ? (a.year || 0) - (b.year || 0)
-    : (b.year || 0) - (a.year || 0));
-
-  $("evCount").textContent = `${ev.length} of ${EVENTS.length}`;
-  $("sortDir").textContent = S.sort === "asc" ? "Oldest first" : "Newest first";
-  $("feed").innerHTML = ev.length ? ev.map(eventCard).join("") : `<div class="empty">No events match this filter.</div>`;
+  const seasons = wr.seasons_used || [], fine = [];
+  if (seasons.length) fine.push(`${wr.eligible_games.toLocaleString("en-US")} outdoor games, ${seasons[0]} through ${seasons[seasons.length - 1]}.`);
+  if (keys.some(k => wr.records[k].caveat)) fine.push("*We doubt this one. It's what the data says, but that's a hurricane, and it may be a typo in the original report.");
+  $("wxFine").textContent = fine.join(" ");
+  wxFig.dataset.ready = "1";
 }
-
-function openSheet(e) {
-  const sources = (e.sources || []).map(s => `<a class="btn" target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.label || "Source")}</a>`).join("");
-  $("sheet").innerHTML = `<button class="x" id="sheetClose" aria-label="Close">&times;</button>
-    <span class="tier t1">${esc(yearLabel(e))}</span>${e.disputed ? ` <span class="tier t2">Disputed details</span>` : ""}
-    <h3>${esc(e.title)}</h3><div class="d">${esc(e.summary)}</div>
-    <dl class="kv">
-      <dt>Category</dt><dd>${esc(catLabel(e.category))}</dd>
-      ${e.is_death ? `<dt>Cause</dt><dd>${esc(CAUSE_LABEL[e.cause] || e.cause)}</dd>` : ""}
-      ${e.people && e.people.length ? `<dt>People</dt><dd>${esc(e.people.join(", "))}</dd>` : ""}
-      ${e.teams && e.teams.length ? `<dt>Teams</dt><dd>${esc(e.teams.join(", "))}</dd>` : ""}
-    </dl>
-    ${e.note ? `<div class="why"><b>Note:</b> ${esc(e.note)}</div>` : ""}
-    <div class="actions">${sources}</div>
-    ${e.sources && e.sources.length ? "" : `<div class="note">No source recorded for this entry yet.</div>`}`;
-  $("sheet").classList.add("open"); $("scrim").classList.add("open");
-}
-function closeSheet() { $("sheet").classList.remove("open"); $("scrim").classList.remove("open"); }
-
-// Bridge for flying-wedge.js's "Read more" button.
-window.openHistoryEntry = function (id) {
-  const e = EVENTS.find(ev => ev.id === id);
-  if (e) openSheet(e);
-};
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-cat],[data-cause],[data-e],#resetAll,#sortDir,#sheetClose,#scrim");
-  if (!t) return;
-  if (t.dataset.e !== undefined) { openSheet(EVENTS[+t.dataset.e]); return; }
-  if (t.id === "sheetClose" || t.id === "scrim") { closeSheet(); return; }
-  if (t.id === "sortDir") { S.sort = S.sort === "asc" ? "desc" : "asc"; render(); return; }
-  if (t.id === "resetAll") { S.cat = null; S.cause = null; render(); return; }
-  if (t.dataset.cause) { S.cause = S.cause === t.dataset.cause ? null : t.dataset.cause; render(); return; }
-  if (t.dataset.cat) { S.cat = S.cat === t.dataset.cat ? null : t.dataset.cat; S.cause = null; render(); return; }
+  const b = ev.target.closest("[data-view]");
+  if (!b || b.dataset.view === view) return;
+  view = b.dataset.view;
+  render();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+window.addEventListener("hashchange", goToHash);
 
 boot();

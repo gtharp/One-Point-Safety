@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:start -->
 <title>One-Point Safety | Tracking College Football&#x27;s Rarest Plays</title>
-<meta name="description" content="Tracking college football&#x27;s rarest plays across every FBS game: one-point safeties, targeting ejections, overtime shootouts and rare penalties, updated daily.">
+<meta name="description" content="College football&#x27;s oddest calls from every FBS game: targeting ejections, overtime shootouts, rare penalties and the occasional one-point safety. Updated daily.">
 <link rel="canonical" href="https://one-pointsafety.com/college.html">
 <meta property="og:site_name" content="One-Point Safety">
 <meta property="og:type" content="website">
 <meta property="og:title" content="One-Point Safety | Tracking College Football&#x27;s Rarest Plays">
-<meta property="og:description" content="Tracking college football&#x27;s rarest plays across every FBS game: one-point safeties, targeting ejections, overtime shootouts and rare penalties, updated daily.">
+<meta property="og:description" content="College football&#x27;s oddest calls from every FBS game: targeting ejections, overtime shootouts, rare penalties and the occasional one-point safety. Updated daily.">
 <meta property="og:url" content="https://one-pointsafety.com/college.html">
 <meta property="og:image" content="https://one-pointsafety.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta property="og:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One-Point Safety | Tracking College Football&#x27;s Rarest Plays">
-<meta name="twitter:description" content="Tracking college football&#x27;s rarest plays across every FBS game: one-point safeties, targeting ejections, overtime shootouts and rare penalties, updated daily.">
+<meta name="twitter:description" content="College football&#x27;s oddest calls from every FBS game: targeting ejections, overtime shootouts, rare penalties and the occasional one-point safety. Updated daily.">
 <meta name="twitter:image" content="https://one-pointsafety.com/og-image.png">
-<meta name="twitter:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta name="twitter:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <!-- seo:end -->
-<link rel="stylesheet" href="styles.css?v=e23f069f">
+<link rel="stylesheet" href="styles.css?v=556af594">
 </head>
 <body data-league="ncaa">
 <header>
@@ -31,6 +31,7 @@
     <h1>One-Point <span>Safety</span></h1>
     <nav class="hnav">
       <div class="seg league" role="group" aria-label="League"><a href="./" data-league-link="nfl">NFL</a><a href="college.html" class="on" aria-current="page" data-league-link="ncaa">College</a></div>
+      <a class="navlink" href="history.html">History</a>
       <button class="tvbtn" id="tvBtn">Big screen</button>
     </nav>
   </div>
@@ -46,19 +47,29 @@
   </div>
 </header>
 
+<section class="hearth" id="hearth">
+  <div>
+    <h2>Pull up a chair</h2>
+    <p id="introText">Every odd call, strange score and rare flag in FBS football, gathered up and refreshed daily in season.</p>
+    <ul class="picks" id="picks"></ul>
+    <button class="btn pri" id="openWeek" hidden></button>
+  </div>
+  <img src="hearth.svg" width="320" height="250" alt="A fire burning in a brick fireplace, with a football and a mug on the mantel">
+</section>
+
 <!-- Editorial spotlight: static HTML so search engines see it without
      running app.js. Swap or remove when the story goes stale. -->
 <aside class="spotlight" aria-label="Spotlight">
   <a href="miami-ohio-video-board-goalposts-penalty.html">
     <span class="tier t3">Spotlight</span>
     <strong>Miami (OH) flagged for fake goalposts on its video board</strong>
-    <span class="sp-d">A rare unsportsmanlike conduct call under NCAA Rule 9-2-1 in Miami's 34-17 win over Ohio. Here's what happened, and why it almost never gets called. &rarr;</span>
+    <span class="sp-d">Ohio lined up for a field goal, and Miami's video board put up a few extra uprights behind the real ones. The officials threw a flag on the scoreboard. Read the story.</span>
   </a>
 </aside>
 
 <main class="layout" id="layout" hidden>
   <section class="a-odd">
-    <h2>Oddities <small id="oddCount"></small></h2>
+    <h2>The odd ones <small id="oddCount"></small></h2>
     <div class="panel">
       <div id="featured"></div>
       <div class="board" id="board"></div>
@@ -80,7 +91,7 @@
       <option value="common">Common &rarr; rare</option>
       <option value="rare">Rare &rarr; common</option>
     </select></label></h2>
-    <div class="panel" id="penalties"></div>
+    <div class="panel"><div id="penalties"></div><button class="chip more" id="morePen" hidden></button></div>
   </section>
 
   <section class="a-log" id="logSec">
@@ -98,21 +109,21 @@
   </section>
 </main>
 
-<div class="loading" id="loading">Loading season data&hellip;</div>
+<div class="loading" id="loading">Getting the season ready&hellip;</div>
 <div class="offseason" id="offseason" hidden>
   <h2>No games yet this season</h2>
-  <p>Check back once the season kicks off. In the meantime, here's last season's data.</p>
+  <p>Nothing to report until kickoff. The <a href="history.html">history page</a> is good company until then.</p>
 </div>
 
 <footer>
   <span id="updated"></span> &middot; Not affiliated with the NCAA or any school &middot; Data: <a href="https://collegefootballdata.com" target="_blank" rel="noopener">CollegeFootballData.com</a> &middot; FBS games only
-  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Chip in on Venmo</a></div>
+  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Throw a log on the fire (Venmo)</a></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Play details"></div>
 
-<script src="app.js?v=8b02cafc"></script>
+<script src="app.js?v=4047d147"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d3902bc33d3544aab51f12727f5c7ce0"}'></script>
 <!-- End Cloudflare Web Analytics -->

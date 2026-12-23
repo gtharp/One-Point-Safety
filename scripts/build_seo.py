@@ -47,22 +47,22 @@ STATE_FILE = ROOT / "scripts" / "sitemap_state.json"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 SITE_NAME = "One-Point Safety"
 OG_IMAGE = "og-image.png"
-OG_IMAGE_ALT = "One-Point Safety — tracking the NFL's rarest plays"
+OG_IMAGE_ALT = "One-Point Safety: tracking the NFL's rarest plays"
 
 PAGES = {
     "index.html": {
         "path": "/",
         "title": "One-Point Safety | Tracking the NFL's Rarest Plays",
         "description": (
-            "Track the NFL's rarest plays as they happen: one-point safeties, "
-            "rare penalties, wild finishes and extreme weather, updated daily "
-            "from real play-by-play data."
+            "Settle in with the NFL's oddest calls of the week: strange scores, "
+            "rare penalties, wild finishes and rough weather, updated daily "
+            "from play-by-play data."
         ),
         "og_type": "website",
         "changefreq": "daily",
         "priority": "1.0",
         "deps": [
-            "index.html", "app.js", "styles.css",
+            "index.html", "app.js", "styles.css", "hearth.svg",
             "data/meta.json", "data/games.json", "data/events.json",
             "data/oddities.json", "data/weather.json",
         ],
@@ -71,9 +71,9 @@ PAGES = {
         "path": "/college.html",
         "title": "One-Point Safety | Tracking College Football's Rarest Plays",
         "description": (
-            "Tracking college football's rarest plays across every FBS game: "
-            "one-point safeties, targeting ejections, overtime shootouts and "
-            "rare penalties, updated daily."
+            "College football's oddest calls from every FBS game: targeting "
+            "ejections, overtime shootouts, rare penalties and the occasional "
+            "one-point safety. Updated daily."
         ),
         "og_type": "website",
         "changefreq": "daily",
@@ -88,9 +88,9 @@ PAGES = {
         "path": "/history.html",
         "title": "Football History Oddities & Banned Plays | One-Point Safety",
         "description": (
-            "A sourced history of football's strangest moments: banned plays "
-            "like the Flying Wedge, on-field deaths, rule changes, firsts and "
-            "all-time weather records."
+            "Old football stories for a quiet evening: the Flying Wedge, the "
+            "Ice Bowl, banned plays, leather helmets, famous firsts and the "
+            "safety rules that followed."
         ),
         "og_type": "article",
         "changefreq": "weekly",

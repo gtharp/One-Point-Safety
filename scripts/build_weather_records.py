@@ -30,7 +30,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_data import current_season, load_pbp, load_schedules, build_games, parse_weather_text
+from build_data import current_season, load_pbp, load_schedules, build_games, parse_weather_text, temp_and_wind
 
 
 def season_weather_rows(season, schedules):
@@ -44,9 +44,12 @@ def season_weather_rows(season, schedules):
     rows = []
     for gid, grp in pbp.drop_duplicates("game_id").set_index("game_id").iterrows():
         g = games_by_id.get(gid)
-        if not g or g.get("roof") != "outdoors" or pd.isna(grp.get("temp")):
+        if not g or g.get("roof") != "outdoors":
             continue
         parsed = parse_weather_text(grp.get("weather")) or {}
+        temp, wind = temp_and_wind(grp, parsed)
+        if temp is None:
+            continue
         rows.append(
             {
                 "game_id": gid,
@@ -56,8 +59,8 @@ def season_weather_rows(season, schedules):
                 "home": g["home"],
                 "date": g["date"],
                 "stadium": g["stadium"],
-                "temp": int(grp["temp"]),
-                "wind": None if pd.isna(grp.get("wind")) else int(grp["wind"]),
+                "temp": temp,
+                "wind": wind,
                 "humidity": parsed.get("humidity"),
                 "condition": parsed.get("condition"),
                 "rain_rank": parsed.get("rain_rank"),

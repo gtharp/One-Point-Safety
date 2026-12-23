@@ -80,7 +80,10 @@ record). `parse_weather_text()` in `build_data.py` pulls humidity out
 with a regex, splits off the condition description, and ranks rain/snow
 severity by keyword (`RAIN_SEVERITY`/`SNOW_SEVERITY`) since the field
 almost never gives a quantitative rain amount and only sometimes gives
-one for snow (`SNOW_INCHES_RE`). `build_weather()` then picks a single
+one for snow (`SNOW_INCHES_RE`). Temperature and wind come from nflverse's
+`temp` and `wind` columns when filled, and from the text when they're
+blank (`temp_and_wind()`): nflverse stopped filling those columns after
+week 4 of 2026 while the text kept coming. `build_weather()` then picks a single
 record holder per category among that scope's *outdoor* games only (domes
 would make "coldest game" meaningless).
 
@@ -103,12 +106,10 @@ nflverse's 1999 play-by-play starts). Those live in `data/history.json`'s
 `weather_extremes` category instead, hand-researched the same way the
 rest of that file is — see the History appendix section below. Any event
 there can carry an optional `"record"` field (`{label, value}`, e.g.
-`{"label": "Coldest game ever", "value": "-13°F"}`); `history.js` pulls
-every event with one into a prominent "All-time weather records" panel
-at the top of the page, intentionally placed *above* the "since 2002"
-panel — the hand-researched records are the real headline numbers, the
-computed ones are a supplement for the shorter, data-verified era, not
-a replacement.
+`{"label": "Coldest game on record", "value": "-13°F"}`), which
+`history.js` shows as a stamp on that story. The hand-researched stories
+come first in the weather chapter, and the computed "since 2002" records
+follow them as a supplement for the shorter, data-verified era.
 
 One parsed value got flagged rather than trusted outright: a 2016
 Steelers-Giants game's weather text reads "71 mph" wind, which is
@@ -116,7 +117,7 @@ low-end-hurricane-force and implausible for a game that was actually
 played — almost certainly a transcription error somewhere upstream of
 nflverse, not reality. Rather than silently drop or silently trust it,
 `build_weather_records.py` attaches a `caveat` field when windiest exceeds
-50mph, and the front end shows it as a hoverable "Flagged" pill. If you
+50mph, and the front end marks it with an asterisk and a footnote. If you
 tune the plausibility threshold, keep that spirit: surface it, don't hide
 it.
 
@@ -472,14 +473,23 @@ the oddities board/feed and the play log to games involving a ranked team.
 
 ## The History appendix
 
-`history.html` (linked from the main page's header) is a separate page: a
-hand-researched index of deaths, banned plays, equipment changes, and
-other historic firsts from football's past — most of it from well before
-nflverse's play-by-play data starts, so it can't be generated the way the
-season data is. It's static content, not a pipeline.
+`history.html` is a hand-researched collection of football stories, most
+of them from well before nflverse's play-by-play data starts. It's static
+content, not a pipeline. `history.js` lays it out as a book, with every
+story and its sources readable in place:
 
-Its data lives in `data/history.json`: a `categories` list (id, label,
-blurb) and an `events` list. Each event is:
+- **By chapter** (default): one chapter per category, in the order the
+  `categories` list has them. Lighter chapters come first. Categories with
+  `"heavy": true` (injuries and deaths) go last, after a short note telling
+  readers what's ahead. Keep new heavy categories at the end of the list.
+- **By year**: the same stories in order, split into the `ERAS` at the top
+  of `history.js`.
+
+Every story and chapter has an anchor, so
+`history.html#1967-ice-bowl` links straight to it.
+
+Its data lives in `data/history.json`: a `categories` list (id, `label` as the
+chapter title, `short` for the contents list, `blurb`, optional `heavy`) and an `events` list. Each event is:
 
 ```json
 {
@@ -487,7 +497,7 @@ blurb) and an `events` list. Each event is:
   "year": 2005,
   "date": null,
   "category": "outlawed_plays",
-  "title": "The horse-collar tackle banned — the \"Roy Williams Rule\"",
+  "title": "The Roy Williams Rule",
   "summary": "...",
   "people": ["Roy Williams"],
   "teams": ["Dallas Cowboys"],
@@ -507,9 +517,7 @@ Death entries additionally carry `"is_death": true` and a `"cause"` tag --
 `"direct"` (on-field trauma), `"indirect"` (cardiac, heat stroke, other
 medical), `"long_term"` (CTE/brain-trauma-linked, occurring years after
 playing), or `"mixed"` (an aggregate entry spanning more than one cause).
-The front end shows a second row of filter chips for these, cutting across
-categories (e.g. "Indirect" pulls in Chuck Hughes from "Deaths & safety
-reform" alongside anything similarly tagged elsewhere). `cause` requires
+The front end lists the cause with the story's sources. `cause` requires
 `is_death: true` and vice versa -- the validator checks this pairing.
 
 To add an entry: add it to `data/history.json` by hand, then run
@@ -527,17 +535,17 @@ what happened.
 
 ### The Flying Wedge animation
 
-`flying-wedge.js` draws the animated diagram at the top of `history.html`
+`flying-wedge.js` draws the animated diagram that follows the Flying Wedge story on
+`history.html`
 (an inline SVG, animated with the Web Animations API — not a literal GIF;
 smaller, crisper, and automatically theme-aware via the site's existing
 CSS variables, at the cost of needing a modern browser). Formation
 geometry (wing positions, convergence point, which defenders get knocked
 back) is hardcoded as coordinate tables at the top of the file rather than
 pulled from `history.json`, since it's a one-off bespoke reconstruction,
-not list data. The "Read more" button opens the corresponding
-`data/history.json` entry (`1892-flying-wedge-invented`) via
-`window.openHistoryEntry(id)`, a small bridge `history.js` exposes for
-this purpose.
+not list data. The figure's markup is in
+`history.html`; `history.js` moves it in after the
+`1892-flying-wedge-invented` story, and it plays once it scrolls into view.
 
 One SVG gotcha worth knowing if you touch this file: animating the CSS
 `transform` property via `.animate()` on an element that *also* carries a
@@ -549,6 +557,24 @@ base position and is never animated, with an inner, attribute-free `<g>`
 as the actual animation target. (Elements positioned via real geometry
 attributes -- a `<circle>`'s `cx`/`cy` -- don't have this problem, since
 those aren't in the same "transform" namespace CSS competes with.)
+
+## Look and voice
+
+The site should feel like reading on the couch with a fire going.
+
+- **Look**: every color is a CSS variable at the top of `styles.css`, with
+  a light (oatmeal paper) and dark (lamplight) set. The plaid header takes
+  its color from `--wool`: pine for the NFL, denim for college, brick for
+  history. Headings are Besley and text is Nunito Sans, both served from
+  `fonts/` (SIL Open Font License). `hearth.svg` is the fireplace; it holds
+  still for people who ask their device for less motion.
+- **Voice**: plain, friendly, specific sentences. No em dashes, no "it's
+  not X, it's Y", no hype. Light jokes are fine about plays and weather.
+  Stories about injuries and deaths stay plain and respectful, use the
+  person's name, and leave the jokes out.
+- The home page's opening note (`renderIntro()` in `app.js`) is written
+  from the data: the latest week with finished games and its three
+  strangest plays.
 
 ## Story pages and the college spotlight
 

@@ -266,8 +266,7 @@ ODDITIES = [
         "tier": "wild",
         "label": "One-point safety",
         "why": "The try after a touchdown ends with the ball dead in somebody's own end zone, worth 1 point. "
-        "Unlike the NFL, it has actually happened in major college football, just a handful of times "
-        "across many decades.",
+        "The NFL has never had one. Major college football has, a few times in many decades.",
         "detect": detect_one_pt_safety,
     },
     {
@@ -275,15 +274,15 @@ ODDITIES = [
         "tier": "wild",
         "label": "Kick-six",
         "why": "A missed field goal returned the length of the field for a touchdown. "
-        "The kick has to fall short in the field of play, and the returner has to go 100+ yards.",
+        "The kick has to come down short and in play, and then somebody has to run it all the way back.",
         "detect": detect_kick_six,
     },
     {
         "id": "td_99",
         "tier": "wild",
         "label": "99-yard touchdown",
-        "why": "The play starts at the offense's own 1-yard line and goes the entire field. "
-        "It's the longest scrimmage play possible.",
+        "why": "The play starts at the offense's own 1-yard line and goes the length of the field. "
+        "No play from scrimmage can be longer.",
         "detect": detect_td_99,
     },
     {
@@ -298,8 +297,8 @@ ODDITIES = [
         "id": "lateral_td",
         "tier": "wild",
         "label": "Multi-lateral touchdown",
-        "why": "Several backward passes on one play that end in a touchdown. Usually a last-gasp "
-        "desperation play that almost never works.",
+        "why": "Several backward passes on one play that end in a touchdown. Teams try it when "
+        "time is running out, and it almost never works.",
         "detect": detect_lateral_td,
     },
     {
@@ -373,7 +372,7 @@ ODDITIES = [
         "id": "qb_reception",
         "tier": "uncommon",
         "label": "QB catches a pass",
-        "why": "A quarterback lines up as a receiver (often on a trick play) and actually catches the ball.",
+        "why": "A quarterback lines up as a receiver (often on a trick play) and catches the ball.",
         "detect": detect_qb_reception,
     },
     {

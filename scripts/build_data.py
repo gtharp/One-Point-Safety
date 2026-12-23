@@ -327,6 +327,8 @@ def compute_rare_penalty_types(pbp):
 RAIN_SEVERITY = ["thunderstorm", "downpour", "heavy rain", "rain", "showers", "drizzle"]
 SNOW_SEVERITY = ["blizzard", "heavy snow", "snow showers", "snow", "flurries"]
 HUMIDITY_RE = re.compile(r"Humidity:\s*(\d+)\s*%")
+TEMP_RE = re.compile(r"Temp:\s*(-?\d+)\s*°")
+WIND_RE = re.compile(r"Wind:[^,;]*?(\d+)(?:\s*-\s*(\d+))?\s*mph", re.IGNORECASE)
 SNOW_INCHES_RE = re.compile(r"(\d+)\s*(?:to\s*(\d+))?\s*inch", re.IGNORECASE)
 
 
@@ -340,8 +342,12 @@ def parse_weather_text(text):
     cl = condition.lower()
     hm = HUMIDITY_RE.search(text)
     im = SNOW_INCHES_RE.search(cl)
+    tm = TEMP_RE.search(text)
+    wm = WIND_RE.search(text)
     return {
         "condition": condition or None,
+        "temp": int(tm.group(1)) if tm else None,
+        "wind": int(wm.group(2) or wm.group(1)) if wm else None,
         "humidity": int(hm.group(1)) if hm else None,
         "rain_rank": next((i for i, kw in enumerate(RAIN_SEVERITY) if kw in cl), None),
         "snow_rank": next((i for i, kw in enumerate(SNOW_SEVERITY) if kw in cl), None),
@@ -349,14 +355,27 @@ def parse_weather_text(text):
     }
 
 
+def temp_and_wind(row, parsed):
+    """(temp, wind) for one game, either possibly None. nflverse's own temp
+    and wind columns win; when they're blank (as they were from week 5 of
+    2026 on) the same numbers are read out of the weather text."""
+    def pick(key):
+        v = row.get(key)
+        return parsed.get(key) if pd.isna(v) else int(v)
+    return pick("temp"), pick("wind")
+
+
 def build_weather(pbp, games):
     games_by_id = {g["id"]: g for g in games}
     rows = []
     for gid, grp in pbp.drop_duplicates("game_id").set_index("game_id").iterrows():
         g = games_by_id.get(gid)
-        if not g or g.get("roof") != "outdoors" or pd.isna(grp.get("temp")):
+        if not g or g.get("roof") != "outdoors":
             continue
         parsed = parse_weather_text(grp.get("weather")) or {}
+        temp, wind = temp_and_wind(grp, parsed)
+        if temp is None:
+            continue
         rows.append(
             {
                 "game_id": gid,
@@ -365,8 +384,8 @@ def build_weather(pbp, games):
                 "home": g["home"],
                 "date": g["date"],
                 "stadium": g["stadium"],
-                "temp": int(grp["temp"]),
-                "wind": None if pd.isna(grp.get("wind")) else int(grp["wind"]),
+                "temp": temp,
+                "wind": wind,
                 "humidity": parsed.get("humidity"),
                 "condition": parsed.get("condition"),
                 "rain_rank": parsed.get("rain_rank"),

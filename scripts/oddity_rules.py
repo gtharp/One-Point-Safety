@@ -140,9 +140,8 @@ ODDITIES = [
         "id": "one_pt_safety",
         "tier": "wild",
         "label": "One-point safety",
-        "why": "A blocked or botched PAT ends up dead in the kicking team's own end zone. "
-        "It's the rarest scoring play in the sport -- as far as we know it has never "
-        "actually happened in an NFL game, though the rule allows it.",
+        "why": "The try after a touchdown ends with the ball dead in somebody's own end zone, and the other team "
+        "gets a single point. It has happened in college. As far as we know, no NFL game has ever had one.",
         "detect": detect_one_pt_safety,
     },
     {
@@ -150,30 +149,30 @@ ODDITIES = [
         "tier": "wild",
         "label": "Kick-six",
         "why": "A missed field goal returned the length of the field for a touchdown. "
-        "The kick has to land short in the field of play, and the returner has to go 100+ yards.",
+        "The kick has to come down short and in play, and then somebody has to run it all the way back.",
         "detect": detect_kick_six,
     },
     {
         "id": "td_99",
         "tier": "wild",
         "label": "99-yard touchdown",
-        "why": "The play starts at the offense's own 1-yard line and goes the entire field. "
-        "It's the longest scrimmage play possible.",
+        "why": "The play starts at the offense's own 1-yard line and goes the length of the field. "
+        "No play from scrimmage can be longer.",
         "detect": detect_td_99,
     },
     {
         "id": "def_2pt",
         "tier": "wild",
         "label": "Defensive 2-point return",
-        "why": "The defense takes a failed two-point try back to the other end zone and scores 2 points of its own.",
+        "why": "The defense takes a failed kick or two-point try all the way back to the other end zone for 2 points of its own.",
         "detect": detect_def_2pt,
     },
     {
         "id": "lateral_td",
         "tier": "wild",
         "label": "Multi-lateral touchdown",
-        "why": "Several backward passes on one play that end in a touchdown. Usually a last-gasp "
-        "desperation play that almost never works.",
+        "why": "Several backward passes on one play that end in a touchdown. Teams try it when "
+        "time is running out, and it almost never works.",
         "detect": detect_lateral_td,
     },
     {
@@ -203,7 +202,7 @@ ODDITIES = [
         "id": "fg_60",
         "tier": "rare",
         "label": "60+ yard field goal",
-        "why": "Field goals from 60+ yards are made only a handful of times each season, though they're getting more common.",
+        "why": "Field goals from 60+ yards are made only a few times a season, though kickers keep getting better at them.",
         "detect": detect_fg_60,
     },
     {
@@ -232,7 +231,7 @@ ODDITIES = [
         "id": "qb_reception",
         "tier": "uncommon",
         "label": "QB catches a pass",
-        "why": "A quarterback lines up as a receiver (often a trick play) and actually catches the ball.",
+        "why": "A quarterback lines up as a receiver (often a trick play) and catches the ball.",
         "detect": detect_qb_reception,
     },
     {
@@ -274,7 +273,7 @@ RARE_PENALTY_WHY = {
     "Running Into the Kicker": "Incidental contact with the kicker that falls short of roughing. Rarely flagged.",
     "Ineligible Downfield Pass": "An offensive lineman is too far downfield when a forward pass is thrown.",
     "Invalid Fair Catch Signal": "A returner signals for a fair catch without clearly and unmistakably raising an arm.",
-    "Illegal Forward Handoff": "A backward pass (lateral) that actually went forward, ruled an illegal handoff.",
+    "Illegal Forward Handoff": "A backward pass (lateral) that went forward, ruled an illegal handoff.",
     "Illegal Touch Pass": "An ineligible receiver, or a receiver out of bounds, touches a forward pass first.",
     "Illegal Touch Kick": "A kicking-team player illegally touches a punt or kick before the receiving team does.",
     "Disqualification": "A player is ejected from the game outright, rather than just penalized.",

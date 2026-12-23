@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:start -->
 <title>One-Point Safety | Tracking the NFL&#x27;s Rarest Plays</title>
-<meta name="description" content="Track the NFL&#x27;s rarest plays as they happen: one-point safeties, rare penalties, wild finishes and extreme weather, updated daily from real play-by-play data.">
+<meta name="description" content="Settle in with the NFL&#x27;s oddest calls of the week: strange scores, rare penalties, wild finishes and rough weather, updated daily from play-by-play data.">
 <link rel="canonical" href="https://one-pointsafety.com/">
 <meta property="og:site_name" content="One-Point Safety">
 <meta property="og:type" content="website">
 <meta property="og:title" content="One-Point Safety | Tracking the NFL&#x27;s Rarest Plays">
-<meta property="og:description" content="Track the NFL&#x27;s rarest plays as they happen: one-point safeties, rare penalties, wild finishes and extreme weather, updated daily from real play-by-play data.">
+<meta property="og:description" content="Settle in with the NFL&#x27;s oddest calls of the week: strange scores, rare penalties, wild finishes and rough weather, updated daily from play-by-play data.">
 <meta property="og:url" content="https://one-pointsafety.com/">
 <meta property="og:image" content="https://one-pointsafety.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta property="og:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One-Point Safety | Tracking the NFL&#x27;s Rarest Plays">
-<meta name="twitter:description" content="Track the NFL&#x27;s rarest plays as they happen: one-point safeties, rare penalties, wild finishes and extreme weather, updated daily from real play-by-play data.">
+<meta name="twitter:description" content="Settle in with the NFL&#x27;s oddest calls of the week: strange scores, rare penalties, wild finishes and rough weather, updated daily from play-by-play data.">
 <meta name="twitter:image" content="https://one-pointsafety.com/og-image.png">
-<meta name="twitter:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta name="twitter:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <!-- seo:end -->
-<link rel="stylesheet" href="styles.css?v=e23f069f">
+<link rel="stylesheet" href="styles.css?v=556af594">
 </head>
 <body>
 <header>
@@ -46,9 +46,19 @@
   </div>
 </header>
 
+<section class="hearth" id="hearth">
+  <div>
+    <h2>Pull up a chair</h2>
+    <p id="introText">Every odd call, strange score and rare flag in the NFL, gathered up and refreshed daily.</p>
+    <ul class="picks" id="picks"></ul>
+    <button class="btn pri" id="openWeek" hidden></button>
+  </div>
+  <img src="hearth.svg" width="320" height="250" alt="A fire burning in a brick fireplace, with a football and a mug on the mantel">
+</section>
+
 <main class="layout" id="layout" hidden>
   <section class="a-odd">
-    <h2>Oddities <small id="oddCount"></small></h2>
+    <h2>The odd ones <small id="oddCount"></small></h2>
     <div class="panel">
       <div id="featured"></div>
       <div class="board" id="board"></div>
@@ -76,7 +86,7 @@
       <option value="common">Common &rarr; rare</option>
       <option value="rare">Rare &rarr; common</option>
     </select></label></h2>
-    <div class="panel" id="penalties"></div>
+    <div class="panel"><div id="penalties"></div><button class="chip more" id="morePen" hidden></button></div>
   </section>
 
   <section class="a-log" id="logSec">
@@ -94,21 +104,21 @@
   </section>
 </main>
 
-<div class="loading" id="loading">Loading season data&hellip;</div>
+<div class="loading" id="loading">Getting the season ready&hellip;</div>
 <div class="offseason" id="offseason" hidden>
   <h2>No games yet this season</h2>
-  <p>Check back once the season kicks off. In the meantime, here's last season's data.</p>
+  <p>Nothing to report until kickoff. The <a href="history.html">history page</a> is good company until then.</p>
 </div>
 
 <footer>
   <span id="updated"></span> &middot; Not affiliated with the NFL &middot; Data: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse</a>
-  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Chip in on Venmo</a></div>
+  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Throw a log on the fire (Venmo)</a></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Play details"></div>
 
-<script src="app.js?v=8b02cafc"></script>
+<script src="app.js?v=4047d147"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d3902bc33d3544aab51f12727f5c7ce0"}'></script>
 <!-- End Cloudflare Web Analytics -->
