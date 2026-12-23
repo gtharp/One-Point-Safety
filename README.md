@@ -310,7 +310,7 @@ around that:
 | `/teams/fbs` only when `cache/teams.json` is missing or from another season | ~1 a year |
 
 A daily run is typically 1–2 calls (3 on the day a new poll is due); the
-in-season weekend runs (Sun 04:30 and 08:30 UTC, `--mode weekend`)
+in-season weekend runs (Sun 04:43 and 08:43 UTC, `--mode weekend`)
 refetch only the current week and never fetch rankings, so 1–2 calls each.
 That's roughly 70–80 calls a month in season. The daily schedule only runs
 August through January, so the offseason costs nothing (use **Run
@@ -319,7 +319,7 @@ Every response's `X-CallLimit-Remaining` header is logged, there's a hard
 ceiling of 10 calls per run, and if `/info` reports fewer than 100 calls
 left the run keeps the existing data and exits without spending anything.
 
-The daily job runs at 13:30 UTC (Aug–Jan), 30 minutes after the NFL job, so the two
+The daily job runs at 13:13 UTC (Aug–Jan), 30 minutes after the NFL job, so the two
 never race on `git push`. It has its own concurrency group and does a
 `git pull --rebase` before pushing.
 

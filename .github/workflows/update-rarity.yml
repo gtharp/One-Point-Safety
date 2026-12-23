@@ -5,7 +5,7 @@ name: Update rarity numbers
 # year after the season wraps, plus manual dispatch any time.
 on:
   schedule:
-    - cron: "0 13 1 3 *" # March 1, 13:00 UTC
+    - cron: "13 13 1 3 *" # March 1, 13:13 UTC (30 min after update-data.yml)
   workflow_dispatch: {}
 
 permissions:

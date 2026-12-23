@@ -2,10 +2,12 @@ name: Update data
 
 on:
   schedule:
-    # 13:00 UTC daily -> ~7-8am Central depending on daylight saving.
+    # 12:43 UTC daily -> 6:43 or 7:43am Central depending on daylight
+    # saving. Off the hour on purpose: GitHub delays scheduled runs most
+    # at busy times like :00 and :30.
     # Runs year-round (not just in-season); build_data.py handles the
     # offseason case on its own, so there's nothing extra to schedule.
-    - cron: "0 13 * * *"
+    - cron: "43 12 * * *"
   workflow_dispatch: {}
 
 permissions:
