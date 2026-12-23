@@ -80,7 +80,9 @@
     return { defenseEls, wingEls, carrierNode };
   }
 
-  function play(scene) {
+  // still: jump to the finished formation, for people who prefer less motion.
+  function play(scene, still) {
+    const duration = still ? 1 : DUR;
     if (!scene) return;
     const { defenseEls, wingEls, carrierNode } = scene;
 
@@ -91,7 +93,7 @@
           { transform: `translate(${data.ex - data.sx}px,${data.ey - data.sy}px)`, offset: 0.55 },
           { transform: `translate(${data.ex - data.sx}px,${data.ey - data.sy}px)`, offset: 1 },
         ],
-        { duration: DUR, easing: EASE, fill: "forwards" }
+        { duration, easing: EASE, fill: "forwards" }
       );
     });
 
@@ -104,7 +106,7 @@
           { transform: `translate(${data.dx}px,${data.dy}px)`, offset: 0.85 },
           { transform: `translate(${data.dx}px,${data.dy}px)`, offset: 1 },
         ],
-        { duration: DUR, easing: EASE, fill: "forwards" }
+        { duration, easing: EASE, fill: "forwards" }
       );
     });
 
@@ -115,25 +117,22 @@
         { transform: `translate(0px,${CARRIER.ey - CARRIER.sy}px)`, offset: 0.9 },
         { transform: `translate(0px,${CARRIER.ey - CARRIER.sy}px)`, offset: 1 },
       ],
-      { duration: DUR, easing: EASE, fill: "forwards" }
+      { duration, easing: EASE, fill: "forwards" }
     );
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const scene = build();
     if (!scene) return;
-    play(scene);
-
     const replay = document.getElementById("wedgeReplay");
     if (replay) replay.addEventListener("click", () => play(scene));
 
-    const readMore = document.getElementById("wedgeReadMore");
-    if (readMore) {
-      readMore.addEventListener("click", () => {
-        if (typeof window.openHistoryEntry === "function") {
-          window.openHistoryEntry("1892-flying-wedge-invented");
-        }
-      });
-    }
+    // The figure sits partway down the page, so wait until it's on screen.
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(x => x.isIntersecting)) return;
+      seen.disconnect();
+      play(scene, matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }, { threshold: 0.6 });
+    seen.observe(document.getElementById("wedgeSvg"));
   });
 })();

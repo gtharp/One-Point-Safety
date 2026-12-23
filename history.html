@@ -5,102 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:start -->
 <title>Football History Oddities &amp; Banned Plays | One-Point Safety</title>
-<meta name="description" content="A sourced history of football&#x27;s strangest moments: banned plays like the Flying Wedge, on-field deaths, rule changes, firsts and all-time weather records.">
+<meta name="description" content="Old football stories for a quiet evening: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed.">
 <link rel="canonical" href="https://one-pointsafety.com/history.html">
 <meta property="og:site_name" content="One-Point Safety">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Football History Oddities &amp; Banned Plays | One-Point Safety">
-<meta property="og:description" content="A sourced history of football&#x27;s strangest moments: banned plays like the Flying Wedge, on-field deaths, rule changes, firsts and all-time weather records.">
+<meta property="og:description" content="Old football stories for a quiet evening: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed.">
 <meta property="og:url" content="https://one-pointsafety.com/history.html">
 <meta property="og:image" content="https://one-pointsafety.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta property="og:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Football History Oddities &amp; Banned Plays | One-Point Safety">
-<meta name="twitter:description" content="A sourced history of football&#x27;s strangest moments: banned plays like the Flying Wedge, on-field deaths, rule changes, firsts and all-time weather records.">
+<meta name="twitter:description" content="Old football stories for a quiet evening: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed.">
 <meta name="twitter:image" content="https://one-pointsafety.com/og-image.png">
-<meta name="twitter:image:alt" content="One-Point Safety — tracking the NFL&#x27;s rarest plays">
+<meta name="twitter:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <!-- seo:end -->
-<link rel="stylesheet" href="styles.css?v=e23f069f">
+<link rel="stylesheet" href="styles.css?v=556af594">
 </head>
-<body>
+<body data-page="history">
 <header>
   <div class="hrow">
-    <h1>One-Point <span>Safety</span></h1>
+    <h1><a href="./">One-Point <span>Safety</span></a></h1>
     <nav class="hnav">
-      <a class="navlink" href="./">Live stats</a>
+      <div class="seg league" role="group" aria-label="League"><a href="./">NFL</a><a href="college.html">College</a></div>
+      <a class="navlink" href="history.html" aria-current="page">History</a>
     </nav>
-  </div>
-  <div class="hwrap">
-    <div class="sub">An appendix of deaths, banned plays, equipment changes, firsts, and other wild true stories from football history &mdash; hand-researched, sourced, and separate from the live season tracker.</div>
-    <div class="controls">
-      <div class="days" id="cats"></div>
-    </div>
-    <div class="controls">
-      <div class="days" id="causes" hidden></div>
-      <button class="chip resetbtn" id="resetAll" hidden>&times; Reset filters</button>
-    </div>
   </div>
 </header>
 
-<section class="featured">
-  <div class="featured-wrap">
-    <h2>Featured: The Flying Wedge</h2>
-    <p class="featured-cap">Football's most notorious formation: two wings of players, already running at full speed, converge into a V aimed at one point on the defensive line &mdash; with the ball carrier tucked inside, shielded by the mass. First used by Harvard against Yale in 1892. Reconstructed from historical accounts, not a single primary diagram &mdash; see "Read more" for sourcing and caveats.</p>
-    <svg id="wedgeSvg" viewBox="0 0 800 420" role="img" aria-label="Animated diagram of the Flying Wedge formation">
-      <rect class="field" x="0" y="0" width="800" height="420" rx="12"></rect>
-      <line class="los" x1="20" y1="200" x2="780" y2="200"></line>
-      <text class="fieldlabel" x="30" y="192">Line of scrimmage</text>
-      <g id="wedgeDefense"></g>
-      <g id="wedgeOffense"></g>
-    </svg>
-    <div class="featured-actions">
-      <button class="btn pri" id="wedgeReplay">&#9654; Replay</button>
-      <button class="btn" id="wedgeReadMore">Read more</button>
-    </div>
+<section class="hearth">
+  <div>
+    <h2>Old football stories</h2>
+    <p>Football has been strange for a long time. A man who never played the game invented its most dangerous formation. The NFL once banned plastic helmets. A playoff game disappeared into the fog.</p>
+    <p>We looked these up by hand, and every story lists its sources. When they disagree, we say so. Start anywhere.</p>
   </div>
+  <img src="hearth.svg" width="320" height="250" alt="A fire burning in a brick fireplace, with a football and a mug on the mantel">
 </section>
 
-<section class="featured" id="wxAllTimeSec" hidden>
-  <div class="featured-wrap">
-    <h2>All-time weather records</h2>
-    <p class="featured-cap">The sport's real extremes &mdash; hand-researched and sourced, not computed, since all of these predate nflverse's weather data entirely. Click a card for the full story and sources.</p>
-    <div class="cards" id="wxAllTimeCards"></div>
-  </div>
+<div class="book" id="book" hidden>
+  <nav class="rail" aria-label="Chapters">
+    <div class="seg" role="group" aria-label="Arrange stories"><button data-view="topic">By chapter</button><button data-view="year">By year</button></div>
+    <ol id="toc"></ol>
+  </nav>
+  <main id="chapters"></main>
+</div>
+
+<figure class="exhibit" id="wedgeFig" hidden>
+  <h3>How the wedge worked</h3>
+  <p>Two lines of players start wide and run at full speed until they meet in a V. The ball carrier tucks in behind the point, and all of them hit the same spot in the defense.</p>
+  <svg id="wedgeSvg" viewBox="0 100 800 320" role="img" aria-label="Animated diagram of the Flying Wedge formation">
+    <rect class="field" x="0" y="100" width="800" height="320"></rect>
+    <line class="los" x1="20" y1="212" x2="780" y2="212"></line>
+    <text class="fieldlabel" x="24" y="236">Line of scrimmage</text>
+    <g id="wedgeDefense"></g>
+    <g id="wedgeOffense"></g>
+  </svg>
+  <div class="featured-actions"><button class="btn pri" id="wedgeReplay">Run it again</button></div>
+</figure>
+
+<section class="exhibit" id="wxFig" hidden>
+  <h3>The record book since 2002</h3>
+  <p>Game-by-game weather data starts in 2002. These are the extremes since then, and none of them beats the Ice Bowl for cold or the Pickle Juice Game for heat.</p>
+  <div class="cards" id="wxCards"></div>
+  <p class="fine" id="wxFine"></p>
 </section>
 
-<section class="featured" id="wxRecordsSec" hidden>
-  <div class="featured-wrap">
-    <h2>Since 2002, by the numbers</h2>
-    <p class="featured-cap">Real nflverse weather data only goes back to 2002, so these are the true data-verified records for games since then &mdash; a supplement to the all-time records above, not a replacement for them; none of these come close. <span id="wxRecordsNote"></span></p>
-    <div class="cards" id="wxRecordsCards"></div>
-  </div>
-</section>
-
-<main class="layout histlayout" id="layout" hidden>
-  <section class="a-odd hist-full">
-    <h2>Events <small id="evCount"></small> <button class="linkbtn" id="sortDir"></button></h2>
-    <div class="panel">
-      <div id="feed" class="feed quilt"></div>
-      <button class="chip more" id="moreFeed" hidden></button>
-    </div>
-  </section>
-</main>
-
-<div class="loading" id="loading">Loading history&hellip;</div>
+<div class="loading" id="loading">Taking the book off the shelf&hellip;</div>
 
 <footer>
-  Hand-researched and sourced where possible &mdash; see each entry for citations. Corrections welcome (open an issue). Not affiliated with the NFL.
-  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Chip in on Venmo</a></div>
+  Spotted a mistake? Open an issue and we'll fix it. Not affiliated with the NFL.
+  <div class="donate">Enjoying the site? <a href="https://venmo.com/u/George-Tharp" target="_blank" rel="noopener">Throw a log on the fire (Venmo)</a></div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Historical event details"></div>
-
-<script src="flying-wedge.js?v=bdd9efcd"></script>
-<script src="history.js?v=4d755dff"></script>
+<script src="flying-wedge.js?v=931d2bfc"></script>
+<script src="history.js?v=b91860e5"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d3902bc33d3544aab51f12727f5c7ce0"}'></script>
 <!-- End Cloudflare Web Analytics -->

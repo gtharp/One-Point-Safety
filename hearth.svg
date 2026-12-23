@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250" role="img" aria-label="A fire burning in a brick fireplace, with a football and a mug on the mantel">
+<style>
+.f{transform-box:fill-box;transform-origin:50% 100%;animation:f 2.6s ease-in-out infinite alternate}
+.f2{animation-duration:1.9s;animation-delay:-.7s}.f3{animation-duration:2.3s;animation-delay:-1.4s}
+.g{animation:g 3.4s ease-in-out infinite alternate}
+.s{animation:s 5s ease-in-out infinite}
+@keyframes f{from{transform:scale(1,.92) skewX(-2deg)}to{transform:scale(.95,1.07) skewX(3deg)}}
+@keyframes g{from{opacity:.55}to{opacity:.95}}
+@keyframes s{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.f,.g,.s{animation:none}}
+</style>
+<defs>
+<pattern id="b" width="36" height="24" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="#7d4a37"/><rect x="1" y="1" width="34" height="10" rx="1.5" fill="#a5644a"/><rect x="-17" y="13" width="34" height="10" rx="1.5" fill="#99583f"/><rect x="19" y="13" width="34" height="10" rx="1.5" fill="#ae6d51"/></pattern>
+<radialGradient id="r" cx=".5" cy=".85" r=".75"><stop offset="0" stop-color="#ffb052"/><stop offset=".5" stop-color="#b4481c" stop-opacity=".6"/><stop offset="1" stop-color="#2a1510" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="34" y="66" width="252" height="172" fill="url(#b)"/>
+<path d="M82 238V146q0-44 78-44t78 44v92z" fill="#5d3428"/>
+<path d="M92 238V148q0-36 68-36t68 36v90z" fill="#24130e"/>
+<path class="g" d="M92 238V148q0-36 68-36t68 36v90z" fill="url(#r)"/>
+<path class="f" d="M160 134c6 22 36 36 32 66-2 18-16 26-32 26s-32-9-32-28c0-20 12-24 16-38 6 6 8 10 9 16 6-12 9-26 7-42z" fill="#e0621f"/>
+<path class="f f2" d="M134 172c3 12 14 18 13 34-1 12-8 18-17 18s-16-7-16-17c0-14 14-18 20-35zM190 166c0 14 16 24 15 40-1 12-8 18-17 18s-15-6-15-17c0-15 13-22 17-41z" fill="#ef8a2c"/>
+<path class="f f3" d="M161 172c3 13 17 20 15 37-1 11-7 16-16 16s-16-6-16-16c0-14 14-19 17-37z" fill="#ffd477"/>
+<rect x="110" y="217" width="100" height="13" rx="6.5" fill="#5a3824"/><rect x="122" y="208" width="78" height="12" rx="6" fill="#744a2f" transform="rotate(-5 160 214)"/>
+<circle cx="111" cy="223.500" r="5" fill="#c99a6b"/><circle cx="209" cy="223.500" r="5" fill="#c99a6b"/>
+<rect x="18" y="236" width="284" height="12" rx="3" fill="#6b4a38"/>
+<rect x="22" y="52" width="276" height="16" rx="3" fill="#6f4529"/><rect x="30" y="68" width="260" height="6" fill="#54331e"/>
+<g transform="rotate(-8 98 36)"><path d="M66 36q32-29 64 0q-32 29-64 0z" fill="#8a4a26"/><path d="M75 29q3 7 0 14M121 29q-3 7 0 14" stroke="#f4e6cf" stroke-width="3" fill="none"/><path d="M86 33h24M90 30v6M96 30v6M102 30v6M108 30v6" stroke="#f4e6cf" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M66 52h64l-5-5H71z" fill="#54331e"/>
+<rect x="216" y="28" width="24" height="24" rx="4" fill="#2f5d43"/><path d="M240 33h5q5 0 5 6t-5 6h-5" stroke="#2f5d43" stroke-width="4" fill="none"/><path d="M216 37h24" stroke="#f4e6cf" stroke-width="3"/>
+<path class="s" d="M223 24q-4-5 0-9t0-9M233 24q-4-5 0-9t0-9" stroke="#b99f85" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

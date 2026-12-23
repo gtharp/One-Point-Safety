@@ -1,5 +1,5 @@
 /* =========================================================
-   One-Point Safety — front end
+   One-Point Safety: front end
    Loads static JSON built by scripts/build_data.py (NFL, from
    nflverse play-by-play) or scripts/build_ncaa_data.py (college,
    from CollegeFootballData.com). No build step, no frameworks.
@@ -47,7 +47,7 @@ const PEN_SORTS = ["count_desc", "count_asc", "common", "rare"];
 function getPenSort() { try { const v = localStorage.getItem("ops-pen-sort"); return PEN_SORTS.includes(v) ? v : "count_desc"; } catch (err) { return "count_desc"; } }
 function setPenSort(v) { try { localStorage.setItem("ops-pen-sort", v); } catch (err) {} }
 let oddBoardEmpty = false;
-const S = { scope: "season", week: 1, day: "all", type: null, sub: null, odd: null, game: null, ap: false, penSort: getPenSort(), logAll: false, feedAll: false };
+const S = { scope: "season", week: 1, day: "all", type: null, sub: null, odd: null, game: null, ap: false, penSort: getPenSort(), logAll: false, feedAll: false, penAll: false };
 
 /* ---------- Load ---------- */
 async function loadJSON(path) {
@@ -113,7 +113,39 @@ async function boot() {
   $("updated").textContent = `Data updated ${fmtUpdated(META.last_updated)} · ${META.season} season`;
 
   renderWeather();
+  renderIntro();
   render();
+}
+
+/* ---------- Fireside intro ----------
+   A short note on the latest week with finished games, plus its three
+   strangest plays (one per kind, so three of the same call don't fill it). */
+function renderIntro() {
+  const played = GAMES.filter(g => g.final);
+  if (!$("hearth") || !played.length) return;
+  const wk = Math.max(...played.map(g => g.week));
+  const all = GAMES.filter(g => g.week === wk), done = all.filter(g => g.final).length;
+  const ev = EVENTS.filter(e => e.g.week === wk);
+  const flags = ev.filter(e => e.type === "pen").length;
+  const odd = ev.filter(e => e.tier).sort((a, b) => b.tier - a.tier || b.id - a.id);
+  const picks = [];
+  odd.forEach(e => { if (picks.length < 3 && !picks.some(p => titleOf(p) === titleOf(e))) picks.push(e); });
+  const count = (n, one, many) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  // Postseason games get added as matchups are set, so it's never called finished.
+  const start = !/^Week/.test(wkName(wk))
+    ? `The ${wkName(wk).toLowerCase()} is here, with ${count(done, "game", "games")} finished and ${count(flags, "flag", "flags")} so far.`
+    : done === all.length
+    ? `${wkName(wk)} is in the books: ${count(done, "game", "games")} and ${count(flags, "flag", "flags")}.`
+    : `${wkName(wk)} is underway, with ${done} of ${count(all.length, "game", "games")} finished and ${count(flags, "flag", "flags")} so far.`;
+  const rest = !odd.length ? " Nothing odd yet. We'll keep watching."
+    : picks.length === 1 ? ` ${count(odd.length, "play", "plays")} made our list. Here's the one to start with.`
+    : ` ${count(odd.length, "play", "plays")} made our list. Start with these.`;
+  $("introText").textContent = start + rest;
+  $("picks").innerHTML = picks.map(e => `<li><button data-e="${e.id}"><b>${esc(titleOf(e))}</b><span class="tier t${e.tier}">${TIER_NAME[e.tier]}</span>
+    <span class="m">${gameName(e.g)}, ${gDate(e.g)}</span></button></li>`).join("");
+  $("openWeek").hidden = false;
+  $("openWeek").dataset.week = wk;
+  $("openWeek").textContent = `Look through all of ${/^Week/.test(wkName(wk)) ? "" : "the "}${wkName(wk).toLowerCase()}`;
 }
 
 function fmtUpdated(iso) {
@@ -127,7 +159,7 @@ const rk = r => (r ? `#${r} ` : "");
 const gameName = g => `${rk(g.away_rank)}${g.away} @ ${rk(g.home_rank)}${g.home}`;
 const wkName = w => (META.week_labels && META.week_labels[w]) || `Week ${w}`;
 const wkShort = w => (META.week_labels && META.week_labels[w]) || `Wk ${w}`;
-const clock = s => (s == null ? "—" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
+const clock = s => (s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
 const qShort = q => (q == null ? "" : q >= 5 ? (q === 5 ? "OT" : `OT${q - 4}`) : "Q" + q);
 const qLong = q => (q == null ? "" : q >= 5 ? (q === 5 ? "Overtime" : `Overtime ${q - 4}`) : ["1st", "2nd", "3rd", "4th"][q - 1] + " quarter");
 
@@ -177,7 +209,7 @@ function rarityOf(e) {
   // daily job isn't running (the college offseason).
   const r = oid ? (ODD[oid].rarity || ODD_HIST[oid])
     : e.rare_penalty ? (RARE_PEN[e.penalty_type]?.rarity || PEN_HIST[e.penalty_type]) : null;
-  if (!r) return "Historical rarity not calculated yet.";
+  if (!r) return "We haven't counted past seasons for this one yet.";
   return `About ${r.avg_per_season} per season (last ${r.seasons} seasons${NCAA ? ", all of FBS" : ""})`;
 }
 
@@ -204,7 +236,7 @@ function renderHeader() {
   } else {
     const wk = GAMES.filter(g => g.week === S.week);
     const first = wk[0], last = wk[wk.length - 1];
-    $("subline").textContent = first ? `${wkName(S.week)} · ${gDate(first)} – ${gDate(last)} · ${gs.length} games` : wkName(S.week);
+    $("subline").textContent = first ? `${wkName(S.week)} · ${gDate(first)} to ${gDate(last)} · ${gs.length} games` : wkName(S.week);
   }
   if ($("apOnly")) { $("apOnly").classList.toggle("on", S.ap); $("apOnly").setAttribute("aria-pressed", String(S.ap)); }
 
@@ -241,11 +273,11 @@ function renderOdd() {
     const t = tierOfKey(k);
     return `<button class="tile k${t} ${S.odd === k ? "on" : ""}" data-o="${k}"><span class="tier t${t}">${TIER_NAME[t]}</span>
       <div class="n">${counts[k]}</div><div class="l">${esc(labelOfKey(k))}</div></button>`;
-  }).join("") : `<div class="empty">No oddities match the current filter — see the play log below.</div>`;
+  }).join("") : `<div class="empty">Nothing odd matches that filter. The play log below has the rest.</div>`;
 
   FEED = ev.filter(matchesOdd).sort((a, b) => (b.tier || 0) - (a.tier || 0) || b.id - a.id);
   const lim = S.feedAll ? FEED.length : 6;
-  $("feed").innerHTML = FEED.length ? FEED.slice(0, lim).map(oddCard).join("") : `<div class="empty">No oddities in this period yet.</div>`;
+  $("feed").innerHTML = FEED.length ? FEED.slice(0, lim).map(oddCard).join("") : `<div class="empty">Nothing odd here yet.</div>`;
   $("moreFeed").hidden = FEED.length <= 6;
   $("moreFeed").textContent = S.feedAll ? "Show fewer" : `Show all ${FEED.length}`;
 
@@ -254,7 +286,7 @@ function renderOdd() {
 
 function renderWaiting() {
   const waiting = Object.values(ODD).filter(o => o.tier === "wild" && o.count === 0).map(o => o.label);
-  $("waiting").textContent = waiting.length ? `Still waiting on: ${waiting.join(", ")}` : "";
+  $("waiting").textContent = waiting.length ? `Still waiting for our first of the season: ${waiting.join(", ")}.` : "";
 }
 
 let tvIdx = 0;
@@ -273,7 +305,7 @@ function renderCards() {
   $("cards").innerHTML = METRICS.map(([k, label]) => {
     const n = ev.filter(e => e.type === k).length;
     return `<button class="card ${S.type === k && !S.sub ? "on" : ""}" data-t="${k}"><div class="n">${n}</div>
-      <div class="l">${label}</div><div class="a">${(n / nG).toFixed(1)} per game</div></button>`;
+      <div class="l">${label}</div><div class="a">${(n / nG).toFixed(n && n / nG < 0.1 ? 2 : 1)} per game</div></button>`;
   }).join("");
 }
 
@@ -290,7 +322,7 @@ function wxUnit(key, r) {
   return `${r.temp}°F`;
 }
 function wxCard(key, r) {
-  return `<button class="card" data-gf="${esc(r.game_id)}"><div class="n">${esc(wxUnit(key, r))}</div>
+  return `<button class="card" data-gf="${esc(r.game_id)}"><div class="n${/\d/.test(wxUnit(key, r)) ? "" : " word"}">${esc(wxUnit(key, r))}</div>
     <div class="l">${WX_LABELS[key]}</div><div class="a">${esc(gameName({ away: r.away, home: r.home }))} · ${wkShort(r.week)}</div></button>`;
 }
 function renderWeather() {
@@ -301,8 +333,7 @@ function renderWeather() {
   const r = WEATHER.records;
   const order = ["coldest", "hottest", "muggiest", "driest", "windiest", "rainiest", "snowiest"];
   $("wxCards").innerHTML = order.filter(k => r[k]).map(k => wxCard(k, r[k])).join("");
-  const missing = order.filter(k => !r[k]).map(k => WX_LABELS[k].toLowerCase());
-  $("wxNote").textContent = missing.length ? `No ${missing.join("/")} games yet this season (outdoor games only, ${WEATHER.eligible_games} counted so far)` : `Outdoor games only, ${WEATHER.eligible_games} counted so far`;
+  $("wxNote").textContent = `From the ${WEATHER.eligible_games} outdoor games with a weather report so far.${r.snowiest ? "" : " No snow in them yet."}`;
 }
 
 /* ---------- Penalties ----------
@@ -316,6 +347,7 @@ function renderWeather() {
    rare set (same one the Oddities board uses); COMMON is anything called
    at least COMMON_PER_GAME times per game (~100 a season in the NFL). */
 const COMMON_PER_GAME = 0.35;
+const PEN_LIMIT = 14;
 const NFL_GAMES_PER_SEASON = 272;
 function penRate(p) {
   const h = PEN_HIST[p];
@@ -325,11 +357,11 @@ function penRate(p) {
   return (PEN_SEASON[p] || 0) / played;
 }
 function penTag(p) {
-  if (RARE_PEN[p]) return `<span class="rare" title="Called only a handful of times this season">RARE</span>`;
+  if (RARE_PEN[p]) return `<span class="rare" title="Called only a handful of times this season">Rare</span>`;
   const r = penRate(p);
   if (r >= COMMON_PER_GAME) {
     const per = PEN_HIST[p] ? `about ${Math.round(PEN_HIST[p].avg_per_season)} a season (last ${PEN_HIST[p].seasons} seasons)` : `about ${r.toFixed(1)} a game this season`;
-    return `<span class="common" title="Called ${per}">COMMON</span>`;
+    return `<span class="common" title="Called ${per}">Common</span>`;
   }
   return "";
 }
@@ -349,10 +381,15 @@ function renderPen() {
   const rows = Object.entries(counts).sort(cmp);
   const max = Math.max(1, ...rows.map(r => r[1]));
   $("penSort").value = S.penSort;
-  $("penalties").innerHTML = rows.length ? rows.map(([p, n]) => `
-    <div class="pen ${S.sub === p ? "on" : ""}" data-s="${esc(p)}"><div><div class="name">${esc(p)}${penTag(p)}</div>
-    <div class="bar" style="width:${Math.max(3, n / max * 100)}%"></div></div><div class="ct">${n}</div></div>`).join("")
-    : `<div class="empty">No penalties in this period.</div>`;
+  // Long tail stays folded, except on the big screen where the panel scrolls.
+  const all = S.penAll || document.body.classList.contains("tv") || rows.length <= PEN_LIMIT + 3;
+  const shown = all ? rows : rows.filter(([p], i) => i < PEN_LIMIT || p === S.sub);
+  $("morePen").hidden = rows.length <= PEN_LIMIT + 3 || document.body.classList.contains("tv");
+  $("morePen").textContent = S.penAll ? "Show fewer" : `Show all ${rows.length}`;
+  $("penalties").innerHTML = rows.length ? shown.map(([p, n]) => `
+    <button class="pen ${S.sub === p ? "on" : ""}" data-s="${esc(p)}"><div><div class="name">${esc(p)}${penTag(p)}</div>
+    <div class="bar" style="width:${Math.max(3, n / max * 100)}%"></div></div><div class="ct">${n}</div></button>`).join("")
+    : `<div class="empty">No flags here.</div>`;
 }
 
 /* ---------- Play log ---------- */
@@ -365,7 +402,7 @@ function renderLog() {
   else if (S.type) tags.push(S.sub || METRICS.find(m => m[0] === S.type)[1]);
   if (S.game !== null) { const g = GAMES_BY_ID.get(S.game); if (g) tags.push(gameName(g)); }
 
-  $("filterbar").innerHTML = `${ev.length} plays${tags.map(t => ` <span class="tag">${esc(t)}</span>`).join("")}${tags.length ? ` <button class="linkbtn" id="clear">Clear</button>` : " · tap any total, oddity, penalty or game to filter"}`;
+  $("filterbar").innerHTML = `${ev.length} plays${tags.map(t => ` <span class="tag">${esc(t)}</span>`).join("")}${tags.length ? ` <button class="linkbtn" id="clear">Clear</button>` : ". Tap any total, play, penalty or game to narrow this down."}`;
   const lim = S.logAll ? ev.length : 40;
   $("log").innerHTML = ev.slice(0, lim).map(e => {
     const t = e.tier || 0;
@@ -404,7 +441,7 @@ function renderGames() {
     const oddCount = odd.length + wxTags.length;
     const top = Math.max(0, ...odd.map(e => e.tier || 0), wxTags.length ? 1 : 0);
     const oddLabel = wxTags.length ? `${oddCount} odd (${wxTags.join(", ")})` : `${oddCount} odd`;
-    const score = g.final ? `${g.away_score}–${g.home_score}` : "—";
+    const score = g.final ? `${g.away_score}–${g.home_score}` : "";
     return `<button class="game ${S.game === g.id ? "on" : ""}" data-g="${esc(g.id)}"><div class="teams">${gameName(g)}</div>
       <div class="score">${score}</div>
       <div class="meta">${S.scope === "season" ? `${wkShort(g.week)} · ` : ""}${gDate(g)} · ${g.kickoff_ct || ""} · ${c("td")} TD · ${c("pen")} flags${oddCount ? ` · <span class="tier t${top}">${esc(oddLabel)}</span>` : ""}</div></button>`;
@@ -429,7 +466,7 @@ function openSheet(e) {
       <dt>Date</dt><dd>${gDate(g)} · ${wkName(g.week)} · kickoff ${g.kickoff_ct || "TBD"}</dd>
       ${g.notes ? `<dt>Note</dt><dd>${esc(g.notes)}</dd>` : ""}
       <dt>When</dt><dd>${qLong(e.qtr)}${e.clock_secs != null ? `, ${clock(e.clock_secs)} left` : ""}</dd>
-      <dt>Team</dt><dd>${esc(e.team || "—")}</dd>
+      ${e.team ? `<dt>Team</dt><dd>${esc(e.team)}</dd>` : ""}
       ${e.players.length ? `<dt>Players</dt><dd>${esc(e.players.join(", "))}</dd>` : ""}
       ${t ? `<dt>How rare</dt><dd>${esc(rarityOf(e))}</dd>` : ""}
     </dl>
@@ -439,7 +476,7 @@ function openSheet(e) {
       <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">Search YouTube</a>
       <button class="btn" data-gf="${esc(g.id)}">All plays this game</button>
     </div>
-    ${e.injury ? `<div class="note">Injury plays are detected from play text and may be approximate.${NCAA ? " College injuries are only tracked in games involving an AP Top 25 team." : ""}</div>` : ""}`;
+    ${e.injury ? `<div class="note">We spot injuries from the play-by-play text, so this may miss a few or catch a few extra.${NCAA ? " College injuries are only tracked in games involving an AP Top 25 team." : ""}</div>` : ""}`;
   $("sheet").classList.add("open"); $("scrim").classList.add("open");
 }
 function closeSheet() { $("sheet").classList.remove("open"); $("scrim").classList.remove("open"); }
@@ -450,6 +487,7 @@ function setTV(on) {
   document.body.classList.toggle("tv", on); document.documentElement.classList.toggle("tvroot", on);
   $("tvBtn").textContent = on ? "Exit big screen" : "Big screen";
   clearInterval(tvTimer);
+  renderPen();
   if (on) {
     try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (err) {}
     tvIdx = 0; renderFeatured(); tvTimer = setInterval(() => { tvIdx++; renderFeatured(); }, 8000);
@@ -459,7 +497,7 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
 
 /* ---------- Clicks ---------- */
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-scope],[data-wk],[data-day],[data-t],[data-s],[data-g],[data-o],[data-e],[data-gf],#apOnly,#clear,#resetAll,#moreLog,#moreFeed,#tvBtn,#sheetClose,#scrim");
+  const t = ev.target.closest("[data-scope],[data-wk],[data-day],[data-t],[data-s],[data-g],[data-o],[data-e],[data-gf],#openWeek,#morePen,#apOnly,#clear,#resetAll,#moreLog,#moreFeed,#tvBtn,#sheetClose,#scrim");
   if (!t) return;
   const d = t.dataset;
   if (d.e !== undefined) { openSheet(EVENTS[+d.e]); return; }
@@ -472,6 +510,11 @@ document.addEventListener("click", ev => {
     const g = GAMES_BY_ID.get(S.game);
     if (g && !gIn(g)) { S.scope = "week"; S.week = g.week; S.day = "all"; }
     closeSheet(); S.logAll = false; render(); $("logSec").scrollIntoView({ behavior: "smooth" }); return;
+  }
+  if (t.id === "morePen") { S.penAll = !S.penAll; renderPen(); return; }
+  if (t.id === "openWeek") {
+    S.scope = "week"; S.week = +d.week; S.day = "all"; S.type = S.sub = S.odd = null; S.game = null;
+    S.logAll = S.feedAll = false; render(); $("layout").scrollIntoView({ behavior: "smooth" }); return;
   }
   let drilledIn = false;
   if (d.scope) { S.scope = d.scope; S.game = null; }
