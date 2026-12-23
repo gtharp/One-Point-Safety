@@ -14,14 +14,15 @@ name: Update college data
 # fewer than 100 calls remain this month.
 on:
   schedule:
-    # Daily at 13:30 UTC, Aug-Jan, 30 minutes after update-data.yml (13:00)
+    # Daily at 13:13 UTC, Aug-Jan, 30 minutes after update-data.yml (12:43)
     # so the two jobs never race on git push.
-    - cron: "30 13 * 8-12,1 *"
+    - cron: "13 13 * 8-12,1 *"
     # Extra in-season runs (Sep-Jan) to pick up Saturday's games sooner:
-    # Sun 04:30 UTC (~10:30-11:30pm Central Sat) and Sun 08:30 UTC (after
-    # late West Coast kickoffs finish).
-    - cron: "30 4 * 9-12,1 0"
-    - cron: "30 8 * 9-12,1 0"
+    # Sun 04:43 UTC (10:43 or 11:43pm Central Sat) and Sun 08:43 UTC (after
+    # late West Coast kickoffs finish). The build step below matches these
+    # two strings to pick weekend mode, so change them in both places.
+    - cron: "43 4 * 9-12,1 0"
+    - cron: "43 8 * 9-12,1 0"
   workflow_dispatch:
     inputs:
       mode:
@@ -61,7 +62,7 @@ jobs:
         run: |
           MODE=daily
           case "$SCHEDULE" in
-            "30 4 * 9-12,1 0"|"30 8 * 9-12,1 0") MODE=weekend ;;
+            "43 4 * 9-12,1 0"|"43 8 * 9-12,1 0") MODE=weekend ;;
           esac
           if [ "$INPUT_MODE" = "weekend" ]; then MODE=weekend; fi
           python3 scripts/build_ncaa_data.py --out data/ncaa --mode "$MODE"

@@ -5,7 +5,7 @@ name: Update weather records
 # season wraps, plus manual dispatch any time.
 on:
   schedule:
-    - cron: "0 14 1 3 *" # March 1, 14:00 UTC (1hr after update-rarity.yml)
+    - cron: "13 14 1 3 *" # March 1, 14:13 UTC (1hr after update-rarity.yml)
   workflow_dispatch: {}
 
 permissions:
