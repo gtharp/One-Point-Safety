@@ -80,7 +80,10 @@ record). `parse_weather_text()` in `build_data.py` pulls humidity out
 with a regex, splits off the condition description, and ranks rain/snow
 severity by keyword (`RAIN_SEVERITY`/`SNOW_SEVERITY`) since the field
 almost never gives a quantitative rain amount and only sometimes gives
-one for snow (`SNOW_INCHES_RE`). `build_weather()` then picks a single
+one for snow (`SNOW_INCHES_RE`). Temperature and wind come from nflverse's
+`temp` and `wind` columns when filled, and from the text when they're
+blank (`temp_and_wind()`): nflverse stopped filling those columns after
+week 4 of 2026 while the text kept coming. `build_weather()` then picks a single
 record holder per category among that scope's *outdoor* games only (domes
 would make "coldest game" meaningless).
 
