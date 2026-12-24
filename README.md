@@ -566,8 +566,8 @@ The site should feel like reading on the couch with a fire going.
   a light (oatmeal paper) and dark (lamplight) set. The plaid header takes
   its color from `--wool`: pine for the NFL, denim for college, brick for
   history. Headings are Besley and text is Nunito Sans, both served from
-  `fonts/` (SIL Open Font License). `hearth.svg` is the fireplace; it holds
-  still for people who ask their device for less motion.
+  `fonts/` (SIL Open Font License). The coziness comes from color,
+  type and the plaid; skip literal props like fireplaces.
 - **Voice**: plain, friendly, specific sentences. No em dashes, no "it's
   not X, it's Y", no hype. Light jokes are fine about plays and weather.
   Stories about injuries and deaths stay plain and respectful, use the
