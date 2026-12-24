@@ -62,7 +62,7 @@ PAGES = {
         "changefreq": "daily",
         "priority": "1.0",
         "deps": [
-            "index.html", "app.js", "styles.css", "hearth.svg",
+            "index.html", "app.js", "styles.css",
             "data/meta.json", "data/games.json", "data/events.json",
             "data/oddities.json", "data/weather.json",
         ],

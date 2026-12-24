@@ -1,4 +1,4 @@
-/* Look: a den with the fire going. Oatmeal paper by day, lamplight on
+/* Look: a cozy den. Oatmeal paper by day, lamplight on
    dark wood at night, and a wool blanket across the top of every page.
    --wool is the blanket: pine for the NFL, denim for college, brick for
    the history page. */
@@ -183,7 +183,7 @@ body.tv .hrow,body.tv .hwrap{max-width:none}
 body.tv .layout{max-width:none;width:100%;flex:1;min-height:0;padding:1rem 1.25rem;
   grid-template-columns:1.25fr 1fr 1.15fr 1fr;grid-template-rows:auto minmax(0,1fr);
   grid-template-areas:"tot tot tot tot" "odd pen log games"}
-body.tv .hearth{display:none}
+body.tv .intro{display:none}
 body.tv section{min-height:0;display:flex;flex-direction:column}
 body.tv section>.panel,body.tv section>.scroll{flex:1;min-height:0;overflow:auto}
 body.tv .cards{grid-template-columns:repeat(8,1fr)}
@@ -195,19 +195,19 @@ body.tv .a-wx{display:none}
 .big .d{font-size:1rem}
 .big .m{font-size:.8rem;color:var(--muted);margin-top:.35rem}
 
-/* ---------- Fireside intro (NFL, college, history) ---------- */
-.hearth{max-width:1200px;margin:1.6rem auto 0;padding:0 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2.5rem;align-items:center}
-.hearth img{width:19rem;height:auto;display:block}
-.hearth h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5rem;display:block}
-.hearth p{font-size:1.08rem;line-height:1.6;max-width:38rem;margin:0 0 .8rem}
-.picks{list-style:none;margin:0 0 .9rem;padding:0;max-width:38rem}
+/* ---------- Opening note (NFL, college, history) ---------- */
+.intro{max-width:1200px;margin:1.8rem auto 0;padding:0 1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;align-items:center}
+.intro>:only-child{grid-column:1/-1}
+.intro h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5rem;display:block}
+.intro p{font-size:1.08rem;line-height:1.6;max-width:38rem;margin:0 0 .8rem}
+.picks{list-style:none;margin:0;padding:0}
+.picks li:first-child button{border-top:0}
 .picks button{width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;padding:.55rem .3rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;align-items:center}
 .picks button:hover{background:var(--card)}
 .picks b{font-family:var(--serif)}
 .picks .m{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
 @media (max-width:760px){
-  .hearth{grid-template-columns:minmax(0,1fr)}
-  .hearth img{width:11rem;margin:0 auto;order:-1}
+  .intro{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- History page ---------- */
@@ -276,7 +276,7 @@ body.tv .a-wx{display:none}
 @media print{
   :root,body[data-league],body[data-page]{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#ccc}
   header{position:static;background:none;color:#000}
-  .hearth img,.rail,.controls,.tvbtn,.linkbtn,.sortsel,.more,.sheet,.scrim,#featured{display:none!important}
+  .rail,.controls,.tvbtn,.linkbtn,.sortsel,.more,.sheet,.scrim,#featured{display:none!important}
   .layout{grid-template-columns:1fr!important;grid-template-areas:"odd" "tot" "wx" "pen" "log" "games"!important}
   .card,.panel,.game,.ocard,.tile{break-inside:avoid}
 }

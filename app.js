@@ -117,12 +117,12 @@ async function boot() {
   render();
 }
 
-/* ---------- Fireside intro ----------
+/* ---------- Opening note ----------
    A short note on the latest week with finished games, plus its three
    strangest plays (one per kind, so three of the same call don't fill it). */
 function renderIntro() {
   const played = GAMES.filter(g => g.final);
-  if (!$("hearth") || !played.length) return;
+  if (!$("intro") || !played.length) return;
   const wk = Math.max(...played.map(g => g.week));
   const all = GAMES.filter(g => g.week === wk), done = all.filter(g => g.final).length;
   const ev = EVENTS.filter(e => e.g.week === wk);
