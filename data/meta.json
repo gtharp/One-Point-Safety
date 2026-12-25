@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "has_data": true,
-  "current_week": 15,
+  "current_week": 16,
   "weeks": [
     1,
     2,
@@ -17,9 +17,10 @@
     12,
     13,
     14,
-    15
+    15,
+    16
   ],
-  "last_updated": "2026-12-24T19:15:18.700215+00:00",
+  "last_updated": "2026-12-25T19:00:20.133765+00:00",
   "source": "nflverse play-by-play (nflverse/nflverse-data)",
-  "games_count": 224
+  "games_count": 225
 }
