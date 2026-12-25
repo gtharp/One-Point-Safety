@@ -19,6 +19,8 @@
         "401874412",
         "401874413",
         "401874414",
+        "401874415",
+        "401874416",
         "401915245",
         "401932016"
       ],
@@ -183,6 +185,26 @@
           "safety": 0,
           "td": 5
         },
+        "401874415": {
+          "fg": 3,
+          "fum": 0,
+          "inj": 0,
+          "int": 0,
+          "pen": 13,
+          "sack": 4,
+          "safety": 0,
+          "td": 7
+        },
+        "401874416": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 3,
+          "safety": 0,
+          "td": 11
+        },
         "401915245": {
           "fg": 5,
           "fum": 1,
@@ -204,7 +226,7 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-24T19:30:15.952436+00:00",
+      "fetched_at": "2026-12-25T19:17:48.590155+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
@@ -222,6 +244,8 @@
         "401874412",
         "401874413",
         "401874414",
+        "401874415",
+        "401874416",
         "401915245",
         "401932016"
       ],
@@ -362,6 +386,24 @@
           "Pass Interference": 2,
           "Personal Foul": 2,
           "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874415": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 1,
+          "Illegal Block in Back": 1,
+          "Intentional Grounding": 1,
+          "Offside": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 2
+        },
+        "401874416": {
+          "Delay of Game": 1,
+          "False Start": 2,
+          "Holding": 3,
+          "Illegal Formation": 1,
+          "Pass Interference": 1,
           "Unsportsmanlike Conduct": 1
         },
         "401915245": {
