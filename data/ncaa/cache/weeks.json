@@ -21,6 +21,11 @@
         "401874414",
         "401874415",
         "401874416",
+        "401874417",
+        "401874418",
+        "401874419",
+        "401874420",
+        "401874422",
         "401915245",
         "401932016"
       ],
@@ -205,6 +210,56 @@
           "safety": 0,
           "td": 11
         },
+        "401874417": {
+          "fg": 2,
+          "fum": 0,
+          "inj": 0,
+          "int": 1,
+          "pen": 7,
+          "sack": 7,
+          "safety": 0,
+          "td": 4
+        },
+        "401874418": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 3,
+          "pen": 16,
+          "sack": 3,
+          "safety": 0,
+          "td": 6
+        },
+        "401874419": {
+          "fg": 0,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 9,
+          "sack": 1,
+          "safety": 0,
+          "td": 7
+        },
+        "401874420": {
+          "fg": 3,
+          "fum": 0,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 3,
+          "safety": 0,
+          "td": 8
+        },
+        "401874422": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 11,
+          "sack": 6,
+          "safety": 0,
+          "td": 3
+        },
         "401915245": {
           "fg": 5,
           "fum": 1,
@@ -226,7 +281,7 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-25T19:17:48.590155+00:00",
+      "fetched_at": "2026-12-27T11:25:40.233024+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
@@ -246,6 +301,11 @@
         "401874414",
         "401874415",
         "401874416",
+        "401874417",
+        "401874418",
+        "401874419",
+        "401874420",
+        "401874422",
         "401915245",
         "401932016"
       ],
@@ -405,6 +465,44 @@
           "Illegal Formation": 1,
           "Pass Interference": 1,
           "Unsportsmanlike Conduct": 1
+        },
+        "401874417": {
+          "False Start": 4,
+          "Holding": 1,
+          "Offside": 1,
+          "Pass Interference": 1
+        },
+        "401874418": {
+          "Delay of Game": 2,
+          "False Start": 5,
+          "Holding": 2,
+          "Illegal Forward Pass": 1,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 2,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874419": {
+          "False Start": 6,
+          "Holding": 1,
+          "Illegal Snap": 1,
+          "Ineligible Downfield on Pass": 1
+        },
+        "401874420": {
+          "False Start": 2,
+          "Holding": 2,
+          "Ineligible Downfield on Pass": 1,
+          "Offside": 2,
+          "Personal Foul": 1,
+          "Roughing the Passer": 1
+        },
+        "401874422": {
+          "False Start": 3,
+          "Holding": 4,
+          "Horse Collar Tackle": 1,
+          "Offside": 2,
+          "Running Into the Kicker": 1
         },
         "401915245": {
           "False Start": 3,
