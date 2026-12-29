@@ -47,7 +47,8 @@ const PEN_SORTS = ["count_desc", "count_asc", "common", "rare"];
 function getPenSort() { try { const v = localStorage.getItem("ops-pen-sort"); return PEN_SORTS.includes(v) ? v : "count_desc"; } catch (err) { return "count_desc"; } }
 function setPenSort(v) { try { localStorage.setItem("ops-pen-sort", v); } catch (err) {} }
 let oddBoardEmpty = false;
-const S = { scope: "season", week: 1, day: "all", type: null, sub: null, odd: null, game: null, ap: false, penSort: getPenSort(), logAll: false, feedAll: false, penAll: false };
+const LOG_STEP = 40, LOG_AUTO = 5; // the log loads this many rows at a time, and this many times before it waits for a tap
+const S = { scope: "season", week: 1, day: "all", type: null, sub: null, odd: null, game: null, ap: false, penSort: getPenSort(), feedAll: false, penAll: false };
 
 /* ---------- Load ---------- */
 async function loadJSON(path) {
@@ -109,43 +110,85 @@ async function boot() {
 
   S.week = META.current_week;
   $("loading").hidden = true;
-  $("layout").hidden = false;
+  $("layout").hidden = $("controlbar").hidden = false;
   $("updated").textContent = `Data updated ${fmtUpdated(META.last_updated)} · ${META.season} season`;
 
   renderWeather();
-  renderIntro();
   render();
+  startScene();
+  watchSections();
 }
 
-/* ---------- Opening note ----------
-   A short note on the latest week with finished games, plus its three
-   strangest plays (one per kind, so three of the same call don't fill it). */
-function renderIntro() {
+/* ---------- Pinned scene ----------
+   The NFL page walks through the latest week's oddest plays on a drawn
+   field (field.js). College sorts every flag of the season (flags.js),
+   then lists its latest oddest plays. All numbers come from the data. */
+const num = n => n.toLocaleString("en-US");
+const count = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const kickLen = e => +((e.detail.match(/(\d+) (?:yard|Yd) field goal/i) || [])[1] || 0);
+const headline = e => (primaryOddityId(e) === "fg_60" && kickLen(e) ? `${kickLen(e)}-yard field goal` : titleOf(e));
+
+// The oddest plays of a week, one per kind; the longest kick wins a tie.
+function oddest(wk, max) {
+  const out = [];
+  EVENTS.filter(e => e.g.week === wk && e.tier)
+    .sort((a, b) => b.tier - a.tier || kickLen(b) - kickLen(a) || b.id - a.id)
+    .forEach(e => { if (out.length < max && !out.some(p => titleOf(p) === titleOf(e))) out.push(e); });
+  return out;
+}
+const playMeta = e => `${gameName(e.g)} · ${gDate(e.g)} · ${qShort(e.qtr)} ${clock(e.clock_secs)}`;
+
+function startScene() {
   const played = GAMES.filter(g => g.final);
-  if (!$("intro") || !played.length) return;
-  const wk = Math.max(...played.map(g => g.week));
-  const all = GAMES.filter(g => g.week === wk), done = all.filter(g => g.final).length;
-  const ev = EVENTS.filter(e => e.g.week === wk);
-  const flags = ev.filter(e => e.type === "pen").length;
-  const odd = ev.filter(e => e.tier).sort((a, b) => b.tier - a.tier || b.id - a.id);
-  const picks = [];
-  odd.forEach(e => { if (picks.length < 3 && !picks.some(p => titleOf(p) === titleOf(e))) picks.push(e); });
-  const count = (n, one, many) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
-  // Postseason games get added as matchups are set, so it's never called finished.
-  const start = !/^Week/.test(wkName(wk))
-    ? `The ${wkName(wk).toLowerCase()} is here, with ${count(done, "game", "games")} finished and ${count(flags, "flag", "flags")} so far.`
-    : done === all.length
-    ? `${wkName(wk)} is in the books: ${count(done, "game", "games")} and ${count(flags, "flag", "flags")}.`
-    : `${wkName(wk)} is underway, with ${done} of ${count(all.length, "game", "games")} finished and ${count(flags, "flag", "flags")} so far.`;
-  const rest = !odd.length ? " Nothing odd yet. We'll keep watching."
-    : picks.length === 1 ? ` ${count(odd.length, "play", "plays")} made our list. Here's the one to start with.`
-    : ` ${count(odd.length, "play", "plays")} made our list. Start with these.`;
-  $("introText").textContent = start + rest;
-  $("picks").innerHTML = picks.map(e => `<li><button data-e="${e.id}"><b>${esc(titleOf(e))}</b><span class="tier t${e.tier}">${TIER_NAME[e.tier]}</span>
-    <span class="m">${gameName(e.g)}, ${gDate(e.g)}</span></button></li>`).join("");
+  if (!$("scene") || !played.length) return;
+  const wk = Math.max(...played.map(g => g.week)), all = GAMES.filter(g => g.week === wk);
+  const label = /^Week/.test(wkName(wk)) ? wkName(wk) : `the ${wkName(wk).toLowerCase()}`;
   $("openWeek").hidden = false;
   $("openWeek").dataset.week = wk;
-  $("openWeek").textContent = `Look through all of ${/^Week/.test(wkName(wk)) ? "" : "the "}${wkName(wk).toLowerCase()}`;
+  $("openWeek").textContent = `All ${/^Week/.test(wkName(wk)) ? wkName(wk) : wkName(wk).toLowerCase()} plays`;
+  (NCAA ? collegeScene : nflScene)(wk, all, label);
+}
+
+function nflScene(wk, all, label) {
+  const done = all.filter(g => g.final).length, ev = EVENTS.filter(e => e.g.week === wk);
+  const picks = oddest(wk, 5);
+  // A thin week (early playoffs) borrows from the weeks before it.
+  for (let w = wk - 1; picks.length < 3 && w >= META.weeks[0]; w--) {
+    oddest(w, 5).forEach(e => { if (picks.length < 3 && !picks.some(p => titleOf(p) === titleOf(e))) picks.push(e); });
+  }
+  $("introTitle").textContent = wkName(wk);
+  $("introText").textContent = `${done < all.length ? `${done} of ${count(all.length, "game", "games")} finished` : count(done, "game", "games")}, ` +
+    `${count(ev.filter(e => e.type === "pen").length, "flag", "flags")}, ${count(ev.filter(e => e.tier).length, "odd play", "odd plays")}.`;
+  $("caps").insertAdjacentHTML("beforeend", picks.map(e => `<div class="cap"><span class="tier t${e.tier}">${TIER_NAME[e.tier]}</span>
+    <h3>${esc(headline(e))}</h3><p class="d">${esc(e.detail)}</p><p class="m">${playMeta(e)}</p>
+    <div class="actions"><button class="btn" data-e="${e.id}">Details and replay</button></div></div>`).join(""));
+  Field.scene($("scene"), picks);
+}
+
+function collegeScene(wk, all, label) {
+  const sum = Flags.summarize(EVENTS, wkName), total = sum.pens.length;
+  if (!total) return;
+  const [topWk, topN] = sum.weeks.reduce((a, b) => (b[1] > a[1] ? b : a)), [topType, topTypeN] = sum.types[0];
+  const rareN = sum.rare.reduce((a, x) => a + x[1], 0);
+  const cap = (h, p) => `<div class="cap"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
+  $("introTitle").textContent = `${num(total)} flags`;
+  $("introText").textContent = `Every penalty in FBS this season, one square each.`;
+  $("caps").insertAdjacentHTML("beforeend",
+    cap(`${wkName(topWk)} had the most`, `${count(topN, "flag", "flags")} in ${count(GAMES.filter(g => g.week === topWk && g.final).length, "game", "games")}.`) +
+    cap(`${topType} leads`, `Called ${num(topTypeN)} times, ${Math.round(topTypeN / total * 100)}% of all flags.${rareN ? " The white squares are the rare types." : ""}`) +
+    (rareN ? cap(count(rareN, "rare flag", "rare flags"), `None of these was called more than ${count(sum.rare[0][1], "time", "times")} all season.`) : "") +
+    `<div class="cap wide"><h3>Oddest of ${esc(label)}</h3><ul class="picks">${oddest(wk, 4).map(e => `<li><button data-e="${e.id}"><b>${esc(headline(e))}</b>
+      <span class="tier t${e.tier}">${TIER_NAME[e.tier]}</span><span class="m">${playMeta(e)}</span></button></li>`).join("")}</ul></div>`);
+  Flags.scene($("scene"), sum);
+}
+
+/* Totals roll up and penalty bars grow the first time they come into view,
+   and the play log fetches its next rows as you get near the end of it. */
+function watchSections() {
+  const secs = [...document.querySelectorAll("main section")];
+  if (!OPS.still) document.querySelector(".a-pen").classList.add("wait");
+  OPS.onSeen(secs, s => { s.classList.remove("wait"); s.querySelectorAll(".card .n:not(.word), .tile .n").forEach(OPS.countUp); });
+  new IntersectionObserver(es => { if (es[0].isIntersecting) autoLog(); }, { rootMargin: "0px 0px 500px 0px" }).observe($("moreLog"));
 }
 
 function fmtUpdated(iso) {
@@ -209,7 +252,7 @@ function rarityOf(e) {
   // daily job isn't running (the college offseason).
   const r = oid ? (ODD[oid].rarity || ODD_HIST[oid])
     : e.rare_penalty ? (RARE_PEN[e.penalty_type]?.rarity || PEN_HIST[e.penalty_type]) : null;
-  if (!r) return "We haven't counted past seasons for this one yet.";
+  if (!r) return "No past seasons counted for this one yet.";
   return `About ${r.avg_per_season} per season (last ${r.seasons} seasons${NCAA ? ", all of FBS" : ""})`;
 }
 
@@ -268,16 +311,16 @@ function renderOdd() {
   const keys = Object.keys(counts).sort((a, b) => tierOfKey(b) - tierOfKey(a) || counts[a] - counts[b]);
 
   oddBoardEmpty = keys.length === 0;
-  $("oddCount").textContent = `${ev.length} this ${S.scope === "season" ? "season" : S.day === "all" ? "week" : "day"}`;
+  $("oddCount").textContent = `${num(ev.length)} this ${S.scope === "season" ? "season" : S.day === "all" ? "week" : "day"}`;
   $("board").innerHTML = keys.length ? keys.map(k => {
     const t = tierOfKey(k);
     return `<button class="tile k${t} ${S.odd === k ? "on" : ""}" data-o="${k}"><span class="tier t${t}">${TIER_NAME[t]}</span>
-      <div class="n">${counts[k]}</div><div class="l">${esc(labelOfKey(k))}</div></button>`;
-  }).join("") : `<div class="empty">Nothing odd matches that filter. The play log below has the rest.</div>`;
+      <div class="n">${num(counts[k])}</div><div class="l">${esc(labelOfKey(k))}</div></button>`;
+  }).join("") : `<div class="empty">Nothing odd matches that filter. Every play is in the log.</div>`;
 
   FEED = ev.filter(matchesOdd).sort((a, b) => (b.tier || 0) - (a.tier || 0) || b.id - a.id);
   const lim = S.feedAll ? FEED.length : 6;
-  $("feed").innerHTML = FEED.length ? FEED.slice(0, lim).map(oddCard).join("") : `<div class="empty">Nothing odd here yet.</div>`;
+  $("feed").innerHTML = FEED.length ? FEED.slice(0, lim).map(oddCard).join("") : `<div class="empty">None yet.</div>`;
   $("moreFeed").hidden = FEED.length <= 6;
   $("moreFeed").textContent = S.feedAll ? "Show fewer" : `Show all ${FEED.length}`;
 
@@ -286,7 +329,7 @@ function renderOdd() {
 
 function renderWaiting() {
   const waiting = Object.values(ODD).filter(o => o.tier === "wild" && o.count === 0).map(o => o.label);
-  $("waiting").textContent = waiting.length ? `Still waiting for our first of the season: ${waiting.join(", ")}.` : "";
+  $("waiting").textContent = waiting.length ? `Not seen yet this season: ${waiting.join(", ")}.` : "";
 }
 
 let tvIdx = 0;
@@ -304,7 +347,7 @@ function renderCards() {
   const nG = S.game !== null ? 1 : (GAMES.filter(gIn).length || 1);
   $("cards").innerHTML = METRICS.map(([k, label]) => {
     const n = ev.filter(e => e.type === k).length;
-    return `<button class="card ${S.type === k && !S.sub ? "on" : ""}" data-t="${k}"><div class="n">${n}</div>
+    return `<button class="card ${S.type === k && !S.sub ? "on" : ""}" data-t="${k}"><div class="n">${num(n)}</div>
       <div class="l">${label}</div><div class="a">${(n / nG).toFixed(n && n / nG < 0.1 ? 2 : 1)} per game</div></button>`;
   }).join("");
 }
@@ -388,13 +431,19 @@ function renderPen() {
   $("morePen").textContent = S.penAll ? "Show fewer" : `Show all ${rows.length}`;
   $("penalties").innerHTML = rows.length ? shown.map(([p, n]) => `
     <button class="pen ${S.sub === p ? "on" : ""}" data-s="${esc(p)}"><div><div class="name">${esc(p)}${penTag(p)}</div>
-    <div class="bar" style="width:${Math.max(3, n / max * 100)}%"></div></div><div class="ct">${n}</div></button>`).join("")
-    : `<div class="empty">No flags here.</div>`;
+    <div class="bar" style="width:${Math.max(3, n / max * 100)}%"></div></div><div class="ct">${num(n)}</div></button>`).join("")
+    : `<div class="empty">No flags.</div>`;
 }
 
-/* ---------- Play log ---------- */
+/* ---------- Play log ----------
+   Season view runs newest week first with a heading per week. Rows load in
+   steps as you scroll; after LOG_AUTO steps a button takes over, so the
+   footer stays reachable. */
+let LOG = [], logShown = 0, logAuto = 0;
 function renderLog() {
-  const ev = EVENTS.filter(e => inScope(e) && matchesTypeSub(e) && matchesOdd(e) && matchesAp(e));
+  LOG = EVENTS.filter(e => inScope(e) && matchesTypeSub(e) && matchesOdd(e) && matchesAp(e));
+  const byWeek = S.scope === "season" && S.game === null;
+  if (byWeek) LOG.sort((a, b) => b.g.week - a.g.week || a.id - b.id);
 
   const tags = [];
   if (S.ap) tags.push("AP Top 25");
@@ -402,14 +451,29 @@ function renderLog() {
   else if (S.type) tags.push(S.sub || METRICS.find(m => m[0] === S.type)[1]);
   if (S.game !== null) { const g = GAMES_BY_ID.get(S.game); if (g) tags.push(gameName(g)); }
 
-  $("filterbar").innerHTML = `${ev.length} plays${tags.map(t => ` <span class="tag">${esc(t)}</span>`).join("")}${tags.length ? ` <button class="linkbtn" id="clear">Clear</button>` : ". Tap any total, play, penalty or game to narrow this down."}`;
-  const lim = S.logAll ? ev.length : 40;
-  $("log").innerHTML = ev.slice(0, lim).map(e => {
-    const t = e.tier || 0;
-    return `<button class="row" data-e="${e.id}"><div class="a">${t ? `<span class="dot k${t}"></span>` : ""}<b>${esc(titleOf(e))}</b> · ${esc(e.detail)}</div>
+  $("filterbar").innerHTML = `${count(LOG.length, "play", "plays")}${tags.map(t => ` <span class="tag">${esc(t)}</span>`).join("")}${tags.length ? ` <button class="linkbtn" id="clear">Clear</button>` : ". Tap any total, play, penalty or game to narrow this down."}`;
+  $("log").innerHTML = "";
+  logShown = 0; logAuto = 0;
+  moreLog(true);
+}
+function moreLog(first) {
+  const byWeek = S.scope === "season" && S.game === null, from = logShown;
+  logShown = Math.min(LOG.length, logShown + LOG_STEP);
+  $("log").insertAdjacentHTML("beforeend", LOG.slice(from, logShown).map((e, i) => {
+    const t = e.tier || 0, prev = LOG[from + i - 1];
+    const head = byWeek && (!prev || prev.g.week !== e.g.week)
+      ? `<h3 class="wkmark">${esc(wkName(e.g.week))}<small>${count(LOG.reduce((n, x) => n + (x.g.week === e.g.week), 0), "play", "plays")}</small></h3>` : "";
+    return `${head}<button class="row${first ? "" : " new"}" style="--i:${Math.min(i, 14)}" data-e="${e.id}"><div class="a">${t ? `<span class="dot k${t}"></span>` : ""}<b>${esc(titleOf(e))}</b> · ${esc(e.detail)}</div>
       <div class="b">${gDate(e.g)} · ${gameName(e.g)} · ${qShort(e.qtr)} ${clock(e.clock_secs)} · ${esc(e.team || "")}${e.injury ? (NCAA ? " · approximate · AP Top 25 games only" : " · approximate") : ""}</div></button>`;
-  }).join("");
-  $("moreLog").hidden = ev.length <= lim;
+  }).join(""));
+  $("moreLog").hidden = logShown >= LOG.length;
+}
+function autoLog() {
+  if (logAuto >= LOG_AUTO || logShown >= LOG.length) return;
+  logAuto++;
+  moreLog();
+  // Still near the end (a tall screen)? Keep going.
+  requestAnimationFrame(() => { if (!$("moreLog").hidden && $("moreLog").getBoundingClientRect().top < innerHeight + 500) autoLog(); });
 }
 
 /* ---------- Games ---------- */
@@ -503,18 +567,18 @@ document.addEventListener("click", ev => {
   if (d.e !== undefined) { openSheet(EVENTS[+d.e]); return; }
   if (t.id === "sheetClose" || t.id === "scrim") { closeSheet(); return; }
   if (t.id === "tvBtn") { setTV(!document.body.classList.contains("tv")); return; }
-  if (t.id === "moreLog") { S.logAll = true; renderLog(); return; }
+  if (t.id === "moreLog") { logAuto = LOG_AUTO; moreLog(); return; }
   if (t.id === "moreFeed") { S.feedAll = !S.feedAll; renderOdd(); return; }
   if (d.gf !== undefined) {
     S.game = d.gf; S.type = S.sub = S.odd = null;
     const g = GAMES_BY_ID.get(S.game);
     if (g && !gIn(g)) { S.scope = "week"; S.week = g.week; S.day = "all"; }
-    closeSheet(); S.logAll = false; render(); $("logSec").scrollIntoView({ behavior: "smooth" }); return;
+    closeSheet(); render(); $("logSec").scrollIntoView({ behavior: "smooth" }); return;
   }
   if (t.id === "morePen") { S.penAll = !S.penAll; renderPen(); return; }
   if (t.id === "openWeek") {
     S.scope = "week"; S.week = +d.week; S.day = "all"; S.type = S.sub = S.odd = null; S.game = null;
-    S.logAll = S.feedAll = false; render(); $("layout").scrollIntoView({ behavior: "smooth" }); return;
+    S.feedAll = false; render(); $("layout").scrollIntoView({ behavior: "smooth" }); return;
   }
   let drilledIn = false;
   if (d.scope) { S.scope = d.scope; S.game = null; }
@@ -526,7 +590,7 @@ document.addEventListener("click", ev => {
   else if (d.g !== undefined) { S.game = S.game === d.g ? null : d.g; }
   else if (t.id === "apOnly") { S.ap = !S.ap; }
   else if (t.id === "clear" || t.id === "resetAll") { S.type = S.sub = S.odd = null; S.game = null; S.ap = false; }
-  S.logAll = false; S.feedAll = false; tvIdx = 0;
+  S.feedAll = false; tvIdx = 0;
   render();
   // Clicking a League total or penalty that isn't also an oddity leaves
   // the Oddities board empty while the plays it actually matched sit in
