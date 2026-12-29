@@ -225,9 +225,14 @@ def player_in(text, *regexes):
 END_CLOCK_RE = re.compile(r"clock (\d{1,2}):(\d{2})")
 FG_DIST_RE = re.compile(r"from (\d+) (?:yards|yds|yard)", re.I)
 
+# Some games write the team with spaces in it ("U of L17", "Jax St29").
+# Without this, "PENALTY U of L False Start" reads as team "U", penalty
+# "of L False Start".
+SPACED_TEAM = r"[A-Z][A-Za-z&]* (?:of [A-Z][A-Za-z&]*|St\b\.?)"
+
 # Modern CFBD text: "PENALTY ISU Pass Interference (#9 J.Singletary) 15 yards ..."
 NEW_PEN_RE = re.compile(
-    r"PENALTY\s+([^\s#]\S*)\s+(.+?)(?=\s+\(#|\s+\(\d|\s+\d+\s+yards?|\s+declined|\s+offsetting|\s+off-setting|\s+enforced|\s{2,}|[.,;]|$)"
+    r"PENALTY\s+(" + SPACED_TEAM + r"|[^\s#]\S*)\s+(.+?)(?=\s+\(#|\s+\(\d|\s+\d+\s+yards?|\s+declined|\s+offsetting|\s+off-setting|\s+enforced|\s{2,}|[.,;]|$)"
 )
 # Older terse text: "Iowa State Penalty, False Start (5 Yards) to the ISU 20"
 OLD_PEN_RE = re.compile(r"([A-Z][\w&'.\- ]*?)\s+Penalty,\s*(.+?)(?=\s*\(|\s+declined|\s+offsetting|[,;]|$)")
@@ -256,6 +261,8 @@ def parse_penalty(text):
 PENALTY_ALIASES = {
     "holding": "Holding",
     "passinterference": "Pass Interference",
+    "illegalforwardpass": "Illegal Forward Pass",
+    "roughingthepasser": "Roughing the Passer",
     "Offensive Holding": "Holding",
     "Defensive Holding": "Holding",
     "Defensive Offside": "Offside",
@@ -316,14 +323,16 @@ def _subseq(short, long):
 
 
 def abbr_matches(abbr, school, lookup):
-    a = abbr.upper()
+    a = re.sub(r"\s+(?:OF\s+)?", "", abbr.upper())  # "U of L" -> "UL"
     if a in lookup.get(school, set()):
         return True
     full = re.sub(r"[^A-Z]", "", school.upper())
     return bool(full) and a[0] == full[0] and _subseq(a, full)
 
 
-YARDLINE_TOKEN_RE = re.compile(r"\b(?:the|at|from|to)\s+([A-Z][A-Z&]{1,9})\s?\d{2}\b")
+YARDLINE_TOKEN_RE = re.compile(
+    r"\b(?:the|at|from|to)\s+(" + SPACED_TEAM.replace(r"St\b", "St") + r"|[A-Z][A-Z&]{1,9})\s?\d{2}\b"
+)
 
 
 def game_abbr_map(df, lookup):
@@ -347,7 +356,7 @@ def game_abbr_map(df, lookup):
             known_tok, known_school = next(iter(m.items()))
             other_tok = top[1] if top[0] == known_tok else top[0]
             m[other_tok] = away if known_school == home else home
-        out[gid] = m
+        out[gid] = {tok.upper(): school for tok, school in m.items()}
     return out
 
 

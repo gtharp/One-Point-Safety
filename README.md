@@ -560,14 +560,17 @@ those aren't in the same "transform" namespace CSS competes with.)
 
 ## Look and voice
 
-The site should feel like reading on the couch with a fire going.
+The site should feel like getting home at the end of a long day.
 
-- **Look**: every color is a CSS variable at the top of `styles.css`, with
-  a light (oatmeal paper) and dark (lamplight) set. The plaid header takes
-  its color from `--wool`: pine for the NFL, denim for college, brick for
-  history. Headings are Besley and text is Nunito Sans, both served from
-  `fonts/` (SIL Open Font License). The coziness comes from color,
-  type and the plaid; skip literal props like fireplaces.
+- **Look**: every page opens on an evening sky over low hills, with one
+  house whose lights are on, and the hills settle into the page. The hour
+  changes by section: golden hour for the NFL, blue hour for college, last
+  light for history. Every color is a CSS variable at the top of
+  `styles.css`, with a light and a dark set; `--sky-1` (also the header) to
+  `--sky-3` run from the top of the sky to the horizon. The hills are one
+  inline SVG (`.hills`), repeated in each page. Headings are Besley and text
+  is Nunito Sans, both served from `fonts/` (SIL Open Font License). Keep
+  the layout roomy: soft cards, few outlines, no patterns or textures.
 - **Voice**: plain, friendly, specific sentences. No em dashes, no "it's
   not X, it's Y", no hype. Light jokes are fine about plays and weather.
   Stories about injuries and deaths stay plain and respectful, use the
@@ -695,7 +698,6 @@ college jobs are running. Open items:
   but not built (see "Injuries (phase 1)").
 - **One-point safety, both leagues.** The detector has never matched a
   real play, so it's untested.
-- **`og-image.png`** is still the placeholder social preview image.
 
 ## SEO: head tags, sitemap.xml, robots.txt
 
@@ -720,5 +722,5 @@ old stylesheet. After editing `styles.css` or any `.js` file, run
   and their hash is stored in `scripts/sitemap_state.json`. The daily
   `update-data.yml` run calls `build_seo.py --sitemap-only` and commits the
   sitemap with the data. `meta.json`'s `last_updated` timestamp is ignored.
-- `og-image.png` (1200×630) is a placeholder social preview image. Replace
-  it with any 1200×630 PNG at the same path.
+- `og-image.png` (1200×630) is the social preview image, drawn to match the
+  NFL page. Replace it with any 1200×630 PNG at the same path.
