@@ -30,7 +30,7 @@ const Flags = (() => {
     const dot = s => (s < 4 ? s + 0.4 : s * 0.84);
     const blank = () => ({ x: new Float32Array(n), y: new Float32Array(n), s: new Float32Array(n) });
 
-    function resize(w, h) {
+    function resize(w, full, h) {
       C = { flag: cssVar("--flag"), rare: cssVar("--flag-rare"), text: cssVar("--stage-ink"), dim: cssVar("--stage-dim"), font: cssVar("--sans"), display: cssVar("--display") };
       const small = w < 700, pad = Math.max(16, (w - 1168) / 2), inner = w - pad * 2, base = h - (small ? 34 : 44), room = h * (small ? 0.56 : 0.56);
       stages = []; labels = [];
@@ -39,7 +39,7 @@ const Flags = (() => {
       const heap = blank(), sz = small ? 4.5 : 7;
       for (let i = 0; i < n; i++) {
         const [a, b, c] = R[i], hill = 0.32 + 0.68 * Math.exp(-(((a - 0.62) / 0.27) ** 2));
-        heap.x[i] = a * w; heap.y[i] = c > 0.985 ? h * (0.4 + b * 0.35) : h - (b ** 1.35) * h * 0.52 * hill; heap.s[i] = sz * (0.7 + c * 0.6);
+        heap.x[i] = a * w; heap.y[i] = c > 0.985 ? h * (0.4 + b * 0.35) : full - (b ** 1.35) * (full - h + h * 0.52 * hill); heap.s[i] = sz * (0.7 + c * 0.6);
       }
       stages.push(heap); labels.push([]);
 
@@ -72,7 +72,7 @@ const Flags = (() => {
         const count = new Map();
         for (let i = 0; i < n; i++) {
           const r = pick(i);
-          if (r < 0) { st.x[i] = R[i][0] * w; st.y[i] = h + 20 + R[i][1] * 200; st.s[i] = 3; continue; }
+          if (r < 0) { st.x[i] = R[i][0] * w; st.y[i] = full + 20 + R[i][1] * 200; st.s[i] = 3; continue; }
           const j = count.get(r) || 0; count.set(r, j + 1);
           st.x[i] = pad + Math.floor(r / lines) * across + lw + Math.floor(j / high) * q; st.y[i] = top + (r % lines) * rh + head + (band - high * q) / 2 + (j % high) * q; st.s[i] = dot(q);
         }
@@ -100,7 +100,7 @@ const Flags = (() => {
       const e = small ? 7 : 12, span = Math.max(1, isRare.reduce((a, b) => a + b, 0) - 1);
       for (let i = 0; i < n; i++) {
         end.x[i] = isRare[i] ? lerp(pad, w - pad - e, j++ / span) : R[i][0] * w;
-        end.y[i] = isRare[i] ? h - e - 16 : h + 20 + R[i][1] * 200; end.s[i] = isRare[i] ? e : 3;
+        end.y[i] = isRare[i] ? h - e - 16 : full + 20 + R[i][1] * 200; end.s[i] = isRare[i] ? e : 3;
       }
       stages.push(end); labels.push([]);
     }

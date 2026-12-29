@@ -22,7 +22,7 @@ body{
   --bg:#fff; --card:#f3f6f4; --ink:#0f1a14; --muted:#55635b; --line:#dbe2dd;
   --accent:#17693a; --accent-strong:#17693a; --accent-soft:#e3f0e7; --bar:#2f8a53;
   --head-bg:#fff; --head-ink:#0f1a14; --head-dim:#55635b; --head-on:#17693a; --track:#c9d3cc; --track-on:#2f8a53;
-  --field:#2f8a53; --field-2:#36945b; --chalk:#fff; --post:#e9ab00;
+  --field:#2f8a53; --field-2:#36945b; --stage-foot:var(--field); --chalk:#fff; --post:#e9ab00;
   --rule:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
 }
 /* ---------- College ---------- */
@@ -31,7 +31,7 @@ body[data-league="ncaa"]{
   --bg:#fff; --card:#f2f4f9; --ink:#131d38; --muted:#56607a; --line:#d9deea;
   --accent:#243f86; --accent-strong:#1b2f66; --accent-soft:#e4e9f6; --bar:#3a57a6;
   --head-bg:#121d3f; --head-ink:#fff; --head-dim:#b9c3e0; --head-on:#ffc928; --track:#3a4874; --track-on:#ffc928;
-  --stage-bg:#121d3f; --stage-ink:#fff; --stage-dim:#b9c3e0; --flag-rare:#fff;
+  --stage-bg:#121d3f; --stage-foot:#121d3f; --stage-ink:#fff; --stage-dim:#b9c3e0; --flag-rare:#fff;
   --rule:linear-gradient(var(--accent-strong) 0 3px,transparent 3px 5px,var(--flag) 5px 8px,transparent 8px);
   --scrim:rgba(8,13,30,.55);
 }
@@ -41,7 +41,7 @@ body[data-page="history"]{
   --bg:#fff; --card:#f7f3f0; --ink:#231712; --muted:#6b5a51; --line:#e5dcd6;
   --accent:#86401c; --accent-strong:#86401c; --accent-soft:#f5e7dd; --bar:#a65a30;
   --head-bg:#6f3519; --head-ink:#fff; --head-dim:#f0d6c6; --head-on:#fff; --track:#98593a; --track-on:#fff;
-  --leather:#7d3d1d; --leather-2:#6f3519; --lace:#fff; --spine:#d9c6ba;
+  --stage-bg:#381a0c; --stage-foot:#381a0c; --stage-ink:#fff; --stage-dim:#f0d6c6; --leather:#8a4522; --leather-2:#6f3519; --lace:#fff; --spine:#d9c6ba;
 }
 @media (prefers-color-scheme:dark){
   :root{--flag-soft:#46370c; --flag-soft-ink:#ffdf85; --scrim:rgba(0,0,0,.65)}
@@ -55,7 +55,7 @@ body[data-page="history"]{
   body[data-page="history"]{--bg:#15100d; --card:#201814; --ink:#f4ece7; --muted:#b5a296; --line:#382b24;
     --accent:#eaa57e; --accent-strong:#97502a; --accent-soft:#35221a; --bar:#a65a30;
     --head-bg:#5c2b13; --head-ink:#fff; --head-dim:#f0d6c6; --head-on:#fff; --track:#8a5335; --track-on:#fff;
-    --leather:#6b3216; --leather-2:#5c2b13; --spine:#4a382f}
+    --stage-bg:#2a130a; --stage-foot:#2a130a; --leather:#77391a; --leather-2:#5c2b13; --spine:#4a382f}
 }
 html{font-size:16px;scroll-padding-top:8.5rem}
 html:has(body[data-page="history"]){scroll-padding-top:5.5rem}
@@ -93,9 +93,10 @@ body[data-page="history"] .strip::after{bottom:-1px;background-image:url("data:i
 
 /* ---------- Pinned scene (scroll.js) ---------- */
 .scene{position:relative;background:var(--stage-bg,var(--bg));color:var(--stage-ink,var(--ink))}
-.stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));overflow:hidden}
+.stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100lvh - var(--hh));overflow:hidden;background-color:var(--stage-foot,var(--stage-bg,var(--bg)))}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.caps{position:absolute;inset:0;max-width:1200px;margin:0 auto;padding:0 1rem;pointer-events:none}
+/* The stage fills the screen behind Safari's toolbar; captions keep to the part that always shows. */
+.caps{position:absolute;inset:0 0 auto;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));max-width:1200px;margin:0 auto;padding:0 1rem;pointer-events:none}
 .cap{position:absolute;left:1rem;right:1rem;top:clamp(1.25rem,5vh,3.5rem);max-width:33rem;opacity:0;will-change:opacity,transform}
 .cap:first-child{opacity:1}
 .cap.on{pointer-events:auto}
@@ -118,12 +119,6 @@ body[data-page="history"] .strip::after{bottom:-1px;background-image:url("data:i
 .cap.wide{max-width:44rem}
 @media (max-width:760px){.cap .d{font-size:.94rem;line-height:1.45}.cap p{font-size:1rem}.cap .actions{margin-top:.8rem}}
 @media (max-height:640px){.cap .d{-webkit-line-clamp:2}.cap h2,.cap h3{font-size:2rem}}
-.scene.still .stage{position:relative;top:0;height:auto}
-.scene.still canvas{position:relative;height:55vh}
-.scene.still .caps,.scene.still .cap{position:static;max-width:1200px;opacity:1;pointer-events:auto}
-.scene.still .cap{padding:1.25rem 0;border-top:1px solid var(--track)}
-.scene.still .onhide{display:none}
-body[data-page="history"] .scene.still .cap{padding:2.5rem 45% 3.5rem 0;border:0}
 
 /* ---------- Controls ---------- */
 .controlbar{position:sticky;top:var(--hh);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem}
@@ -294,11 +289,9 @@ body.tv #featured{display:block;margin-bottom:1.2rem}
 .spotlight .sp-d{display:block;font-size:.95rem;color:var(--muted);margin-top:.15rem}
 
 /* ---------- History page ---------- */
-body[data-page="history"] .scene{background:var(--bg);color:var(--ink)}
-.stage svg.pigskin{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pigskin .hide{fill:var(--leather)}.pigskin .seam{stroke:var(--leather-2);stroke-width:5;fill:none}
-.pigskin .band{stroke:var(--lace);stroke-width:26;fill:none}.pigskin .lace{stroke:var(--lace);stroke-width:13;stroke-linecap:round;fill:none}
-.cap.onhide{color:#fff}
+.story p a{color:var(--accent)}
+.plate{display:block;width:100%;height:auto;margin:.9rem 0;border-radius:var(--radius)}
+@media (min-width:760px){.cap.wide:has(.plate){max-width:min(60rem,calc((100svh - 25rem)*2.17));min-width:min(33rem,100%)}.cap.wide:has(.plate) p{max-width:40rem}}
 .book{max-width:1200px;margin:0 auto;padding:3rem 1rem 3rem;display:grid;gap:1.5rem 4rem;grid-template-columns:minmax(0,1fr)}
 .rail{font-size:.98rem}
 .rail .seg{margin-bottom:1rem}
@@ -361,17 +354,8 @@ body[data-page="history"] .scene{background:var(--bg);color:var(--ink)}
   .rail ol{display:block}
   .year{font-size:5.4rem;margin:0 0 1.5rem -.03em}
 }
-/* Flying Wedge diagram */
-#wedgeSvg{width:100%;height:auto;display:block;border-radius:var(--radius)}
-.field{fill:#2f8a53}
-.los{stroke:rgba(255,255,255,.7);stroke-width:2}
-.fieldlabel{font-size:15px;fill:#fff;font-family:inherit}
-.wedge-x line{stroke:#fff;stroke-width:3.5;stroke-linecap:round}
-.wedge-o{fill:#ffc928}
-.wedge-ball{fill:#7d4424;stroke:#fff;stroke-width:2}
-.featured-actions{margin-top:1rem}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Set by scroll.js: reduced motion, unless the visitor chose the full version. */
+.calm *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 
 @media print{
   :root{color-scheme:light}
