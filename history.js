@@ -147,7 +147,7 @@ function watchStories() {
   stories = [...document.querySelectorAll(".story")].map(el => ({ el, year: years.get(el.id) }));
   reading = null;
   markReading();
-  if (OPS.still) return;
+  if (OPS.calm) return;
   stories.forEach(s => s.el.classList.add("wait"));
   laceSpy = OPS.onSeen(stories.map(s => s.el), el => el.classList.remove("wait"), "0px 0px -14% 0px");
 }
@@ -155,13 +155,14 @@ function watchStories() {
 /* ---------- Opening: laces to whole ball ---------- */
 OPS.scene({
   el: $("scene"),
-  draw(p, ctx, w, h) {
-    const box = $("scene").querySelector(".stage"), W = box.clientWidth, H = box.clientHeight, small = W < 760;
-    const t = OPS.still ? 1 : OPS.ease(p / 0.95), out = OPS.clamp((p - 1) / 0.4);
+  draw(p, ctx, w, h, seen) {
+    const box = $("scene").querySelector(".stage"), W = box.clientWidth, H = seen, all = box.clientHeight, small = W < 760;
+    const t = OPS.ease(p / 0.95), out = OPS.clamp((p - 1) / 0.4);
     // Start zoomed in until the leather fills the stage, end as a ball beside the words.
     // On a phone the ball stands on end so more of the laces fit.
-    const near = small ? Math.max(W / 170, H / 290) : Math.max(W, H * 1.4) / 190, far = Math.min(small ? W * 0.86 : W * 0.44, H * (small ? 0.62 : 0.9)) / 600;
-    const s = near * (far / near) ** t, x = OPS.lerp(W * 0.5, small ? W * 0.5 : W * 0.72, t), y = OPS.lerp(H * (small ? 0.58 : 0.62), small ? H * 0.7 : H * 0.5, t);
+    const near = small ? Math.max(W / 145, all / 290) : Math.max(W, all * 1.4) / 190, far = Math.min(small ? W * 0.86 : W * 0.44, H * (small ? 0.62 : 0.9)) / 600;
+    const s = near * (far / near) ** t, x = OPS.lerp(W * (small ? 0.55 : 0.5), small ? W * 0.5 : W * 0.72, t), y = OPS.lerp(H * (small ? 0.9 : 0.62), small ? H * 0.7 : H * 0.5, t);
+    $("ball").querySelector(".band").style.opacity = OPS.clamp((t - 0.2) / 0.3); // the stripes would cross the title up close
     $("ball").setAttribute("transform", `translate(${x} ${y - out * 30}) rotate(${OPS.lerp(small ? -84 : -8, -38 - out * 25, t)}) scale(${s})`);
   },
 });

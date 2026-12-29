@@ -69,7 +69,7 @@ const Field = (() => {
   }
 
   /* ---------- Drawing ---------- */
-  let C = {}, cam, W, H, F, HY, CX, low, ctx;
+  let C = {}, cam, F, HY, CX, low, ctx;
   function colors() {
     C = {};
     for (const n of ["field", "field-2", "chalk", "post", "ball", "flag", "ink", "bg"]) C[n] = cssVar("--" + n);
@@ -114,7 +114,7 @@ const Field = (() => {
 
   function posts() {
     if (POST_Y - cam.y < 3) return;
-    const bar = 3.33, up = 14, r = 3.08;
+    const bar = 3.33, up = low ? 12 : 14, r = 3.08; // shorter on phones, to clear the caption
     const pts = [[0, 0], [0, bar], [-r, bar], [-r, up], [r, bar], [r, up]].map(([x, z]) => px(x, POST_Y, z));
     ctx.strokeStyle = C.post; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.lineWidth = Math.max(2, pts[0][2] * 0.3);
@@ -242,10 +242,10 @@ const Field = (() => {
     const plays = [null, ...events.map(parsePlay)];
     colors();
     return OPS.scene({
-      el, resize: colors,
-      draw(p, c, w, h) {
-        ctx = c; W = w; H = h;
-        low = w < 760; HY = h * (low ? 0.56 : 0.47);
+      el, resize: colors, calmStep: p => p,
+      draw(p, c, w, full, h) {
+        ctx = c;
+        low = w < 760; HY = h * (low ? 0.59 : 0.47);
         // Wide screens: plays sit right of center, clear of the caption.
         CX = w * (low ? 0.5 : lerp(0.5, 0.64, ease(p / 0.8))); F = Math.max(h * 0.95, w * 0.5);
         const k = Math.min(plays.length - 1, Math.floor(p + 0.5));
@@ -253,7 +253,14 @@ const Field = (() => {
         const a = Math.min(plays.length - 1, Math.floor(p)), b = Math.min(plays.length - 1, a + 1), s = ease((p - a - 0.28) / 0.44);
         const A = camFor(plays[a], localU(p, a)), B = camFor(plays[b], localU(p, b));
         cam = { x: 0, y: lerp(A.y, B.y, s), z: lerp(A.z, B.z, s) + (a && b !== a ? Math.sin(Math.PI * s) * 9 : 0) };
-        const edge = clamp((Math.abs(p - Math.floor(p) - 0.5)) / 0.16);
+        if (OPS.calm) { // the camera holds still; only the ball moves
+          cam = camFor(plays[k], 0.45);
+          CX = w * (low || !k ? 0.5 : 0.64);
+        }
+        const edge = OPS.calm ? 1 : clamp((Math.abs(p - Math.floor(p) - 0.5)) / 0.16);
+        // Opaque, because the stage itself is green: iPhone Safari tints its
+        // toolbar with the color of whatever is pinned at the bottom edge.
+        ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, full);
         turf(plays[k] && plays[k].far, plays[k] && plays[k].near, plays[k] ? edge : 1);
         posts();
         if (plays[k]) play(plays[k], localU(p, k), k === plays.length - 1 && p > k ? 1 : edge);

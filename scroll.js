@@ -7,11 +7,18 @@
      history.js draw from. The page itself is never hijacked: it's a
      tall section with a sticky child, so scrolling works as usual.
    - OPS.countUp() rolls the totals up the first time they're seen.
-   Visitors who ask for reduced motion get one still picture with the
-   same captions listed under it.
+   Visitors whose device asks for reduced motion (common on iPhones) get
+   the "calm" version: scenes still pin and step as you scroll, but each
+   step fades in instead of flying there. A button in the opening switches
+   to the full version and remembers it.
    ========================================================= */
 const OPS = (() => {
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const MOTION_KEY = "ops-motion";
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let full = false;
+  try { full = localStorage.getItem(MOTION_KEY) === "full"; } catch (err) {}
+  const calm = reduce && !full;
+  document.documentElement.classList.toggle("calm", calm);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -34,46 +41,72 @@ const OPS = (() => {
 
   /* ---------- Pinned scene ----------
      el      the .scene section, holding .stage > (canvas or svg) + .caps
-     draw    draw(p, ctx, w, h): p is the step you're on, with fractions
-     STEP    how many stage heights of scrolling one step takes */
-  const STEP = 0.95, HOLD = 0.4;
-  function scene({ el, draw, resize }) {
+     draw    draw(p, ctx, w, h, seen): p is the step you're on, with
+             fractions. The stage runs behind Safari's toolbar, so h is the
+             full height and seen is the part that's never covered; keep
+             anything that matters above seen.
+     calm    what p to draw in the calm version (default: whole steps)
+     STEP    how many stage heights of scrolling one step takes
+     FADE    ms for a caption to fade out, and again for the next to fade in.
+             It runs on a timer, not on scroll, so wherever a swipe stops
+             the screen always ends on a finished caption. */
+  const STEP = 0.95, HOLD = 0.4, FADE = 150;
+  function motionButton(cap) {
+    let row = cap.querySelector(".actions");
+    if (!row) { row = document.createElement("div"); row.className = "actions"; cap.append(row); }
+    const b = document.createElement("button");
+    b.className = "btn"; b.textContent = calm ? "Play full animation" : "Reduce animation";
+    b.addEventListener("click", () => {
+      try { calm ? localStorage.setItem(MOTION_KEY, "full") : localStorage.removeItem(MOTION_KEY); } catch (err) {}
+      location.reload();
+    });
+    row.append(b);
+  }
+  function scene({ el, draw, resize, calmStep = p => Math.round(p) }) {
     const stage = el.querySelector(".stage"), canvas = el.querySelector("canvas"), box = el.querySelector(".caps");
-    const ctx = canvas && canvas.getContext("2d");
-    let caps = [], cur = null, last = 0, raf = 0, w = 0, h = 0;
+    const ctx = canvas && canvas.getContext("2d"), art = canvas || stage.querySelector("svg");
+    let caps = [], cur = null, at = null, vis = 1, last = 0, raf = 0, w = 0, h = 0, seen = 0, backdrop = "";
 
     function measure() {
       const r = (canvas || stage).getBoundingClientRect();
-      w = r.width; h = r.height;
+      w = r.width; h = r.height; seen = box.offsetHeight; backdrop = getComputedStyle(el).backgroundColor;
       if (canvas) {
         const dpr = Math.min(devicePixelRatio || 1, 2);
         canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      if (!still) el.style.height = `${Math.round(stage.offsetHeight * (1 + STEP * (caps.length - 1 + HOLD)))}px`;
-      if (resize) resize(w, h);
+      el.style.height = `${Math.round(stage.offsetHeight + seen * STEP * (caps.length - 1 + HOLD))}px`;
+      if (resize) resize(w, h, seen);
     }
     const top = () => el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top || 0);
-    const target = () => (still ? 0 : clamp((scrollY - top()) / (stage.offsetHeight * STEP), 0, caps.length - 1 + HOLD));
+    const target = () => clamp((scrollY - top()) / (seen * STEP), 0, caps.length - 1 + HOLD);
 
+    // at is the caption on show and vis how far it has faded in.
     function paint(p) {
-      if (!still) caps.forEach((c, k) => {
-        const off = k === 0 ? Math.max(0, p) : k === caps.length - 1 ? Math.max(0, k - p) : Math.abs(p - k);
-        const a = clamp((0.47 - off) / 0.13);
-        c.style.opacity = a;
-        c.style.transform = `translateY(${((k - p) * 26).toFixed(1)}px)`;
-        c.classList.toggle("on", a > 0.5);
+      caps.forEach((c, k) => {
+        c.style.opacity = k === at ? vis : 0;
+        if (!calm) c.style.transform = `translateY(${((k - p) * 26).toFixed(1)}px)`;
+        c.classList.toggle("on", k === at && vis > 0.5);
       });
       if (ctx) ctx.clearRect(0, 0, w, h);
-      draw(p, ctx, w, h);
+      draw(calm ? calmStep(clamp(p, at - 0.49, at + 0.49)) : p, ctx, w, h, seen);
+      if (!calm) return;
+      if (!ctx) art.style.opacity = vis;
+      else if (vis < 1) { // fade to the backdrop, not to whatever is behind the canvas
+        ctx.globalAlpha = 1 - vis; ctx.fillStyle = backdrop; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+      }
     }
     function frame(now) {
       raf = 0;
       const to = target(), dt = Math.min(64, now - last || 16);
       last = now;
       cur = cur === null || Math.abs(to - cur) < 0.0008 ? to : cur + (to - cur) * (1 - Math.exp(-dt / 95));
+      const want = Math.min(caps.length - 1, Math.round(cur));
+      if (at === null) { at = want; vis = 1; }
+      else if (at !== want) { vis = Math.max(0, vis - dt / FADE); if (!vis) at = want; }
+      else vis = Math.min(1, vis + dt / FADE);
       paint(cur);
-      if (cur !== to) raf = requestAnimationFrame(frame);
+      if (cur !== to || at !== want || vis < 1) raf = requestAnimationFrame(frame);
     }
     const ask = () => {
       if (raf || !el.offsetParent) return;
@@ -81,13 +114,13 @@ const OPS = (() => {
       if (r.bottom < -50 || r.top > innerHeight + 50) return;
       raf = requestAnimationFrame(frame);
     };
-    function refresh() { caps = [...box.children]; measure(); cur = null; ask(); }
+    function refresh() { caps = [...box.children]; measure(); cur = at = null; ask(); }
 
-    el.classList.toggle("still", still);
+    if (reduce) motionButton(box.children[0]);
     // Tabbing to a button in a caption scrolls to that step.
     box.addEventListener("focusin", ev => {
       const k = caps.findIndex(c => c.contains(ev.target));
-      if (!still && k >= 0 && Math.abs(target() - k) > 0.35) scrollTo({ top: top() + k * STEP * stage.offsetHeight });
+      if (k >= 0 && Math.abs(target() - k) > 0.35) scrollTo({ top: top() + k * STEP * seen });
     });
     addEventListener("scroll", ask, { passive: true });
     let lastW = innerWidth, lastH = innerHeight;
@@ -106,7 +139,7 @@ const OPS = (() => {
   /* ---------- First look ---------- */
   function countUp(node) {
     const to = +node.textContent.replace(/,/g, "");
-    if (still || !Number.isFinite(to) || to < 2) return;
+    if (calm || !Number.isFinite(to) || to < 2) return;
     const t0 = performance.now();
     (function tick(now) {
       if (!node.isConnected) return;
@@ -122,5 +155,5 @@ const OPS = (() => {
     nodes.forEach(n => io.observe(n));
     return io;
   }
-  return { still, clamp, lerp, ease, cssVar, scene, countUp, onSeen };
+  return { calm, clamp, lerp, ease, cssVar, scene, countUp, onSeen };
 })();

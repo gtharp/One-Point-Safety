@@ -577,8 +577,14 @@ opens with one thing that happens as you scroll.
 - **Scroll engine** (`scroll.js`): a pinned scene is a tall section with a
   sticky stage inside, so scrolling is never taken over. It also runs the
   yard strip under the header, and rolls the totals up on first view.
-  Visitors with reduced motion turned on get one still picture and the same
-  captions as a plain list. Check that mode after changing a scene.
+- **Reduced motion**: common on iPhones (Settings > Accessibility > Motion).
+  Those visitors get a calm version: the scene still pins and steps as you
+  scroll, but steps fade instead of flying. A "Play full animation" button in
+  the opening switches to the full version and remembers it. Check both.
+- **iPhone Safari**: the stage is `100lvh` tall so it runs behind the
+  toolbar, and captions stay inside `100svh`. Safari tints the toolbar with
+  the background color of whatever is pinned at the bottom edge, which is
+  what `--stage-foot` is for.
 - **NFL field**: `parsePlay()` in `field.js` reads yard lines out of the
   play-by-play text. The text doesn't say where a play was from side to
   side, so that part is made up (the footer says so). A play it can't place

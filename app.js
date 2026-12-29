@@ -186,7 +186,7 @@ function collegeScene(wk, all, label) {
    and the play log fetches its next rows as you get near the end of it. */
 function watchSections() {
   const secs = [...document.querySelectorAll("main section")];
-  if (!OPS.still) document.querySelector(".a-pen").classList.add("wait");
+  if (!OPS.calm) document.querySelector(".a-pen").classList.add("wait");
   OPS.onSeen(secs, s => { s.classList.remove("wait"); s.querySelectorAll(".card .n:not(.word), .tile .n").forEach(OPS.countUp); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) autoLog(); }, { rootMargin: "0px 0px 500px 0px" }).observe($("moreLog"));
 }
