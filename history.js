@@ -21,7 +21,7 @@ const ERAS = [
 ];
 const WEDGE_AFTER = "1892-flying-wedge-invented";
 
-let CATS = [], EVENTS = [], view = "topic", spy = null;
+let CATS = [], EVENTS = [], view = "topic";
 const wedge = $("wedgeFig"), wxFig = $("wxFig");
 
 async function loadJSON(path) {
@@ -38,7 +38,7 @@ async function boot() {
       loadJSON("data/weather_records.json").catch(() => null),
     ]);
   } catch (err) {
-    $("loading").textContent = "We couldn't open the history book. Try again in a minute.";
+    $("loading").textContent = "Couldn't load the stories. Try again in a minute.";
     return;
   }
   CATS = data.categories;
@@ -46,6 +46,7 @@ async function boot() {
   fillWeather(wr);
   $("loading").hidden = true;
   $("book").hidden = false;
+  $("histCount").textContent = `${EVENTS.length} stories, ${EVENTS[0].year} to ${EVENTS[EVENTS.length - 1].year}`;
   render();
   // Stories are drawn after load, so the browser can't find #hash itself.
   goToHash();
@@ -105,7 +106,7 @@ function render() {
   });
   $("toc").innerHTML = secs.map(s => `<li><a href="#${esc(s.id)}">${esc(s.short || s.label)}</a></li>`).join("");
   $("chapters").innerHTML = secs.map((s, i) => `
-    ${i === firstHeavy ? `<p class="pause">The last chapters are about serious injuries and deaths. They matter, and they're here when you want them. If tonight is for lighter reading, this is a good place to stop.</p>` : ""}
+    ${i === firstHeavy ? `<p class="pause">The chapters below are about serious injuries and deaths.</p>` : ""}
     <section class="chapter" id="${esc(s.id)}"><h2>${esc(s.label)}</h2>
       ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ""}
       ${s.events.map(storyHtml).join("")}</section>`).join("");
@@ -116,22 +117,54 @@ function render() {
   if (after) { after.after(wedge); wedge.hidden = false; }
   const wx = document.getElementById("weather_extremes");
   if (wx && wxFig.dataset.ready) { wx.append(wxFig); wxFig.hidden = false; }
-  watchChapters();
+  watchStories();
 }
 
-// Mark the chapter being read in the contents list.
-function watchChapters() {
-  if (spy) spy.disconnect();
-  spy = new IntersectionObserver(entries => {
-    const hit = entries.find(x => x.isIntersecting);
-    if (!hit) return;
-    $("toc").querySelectorAll("a").forEach(a => {
-      if (a.getAttribute("href") === "#" + hit.target.id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-25% 0px -70% 0px" });
-  document.querySelectorAll(".chapter").forEach(c => spy.observe(c));
+/* ---------- Year counter, contents list and laces ----------
+   Each story ties its stitch as it comes up. The story being read (the last
+   one above the 35% line) sets the year counter and marks its chapter. */
+let laceSpy = null, stories = [], reading = null, asked = false;
+$("year").innerHTML = "<i></i>".repeat(4);
+[...$("year").children].forEach(r => { r.innerHTML = "0123456789".split("").map(n => `<b>${n}</b>`).join(""); });
+function markReading() {
+  asked = false;
+  if (!stories.length) return;
+  const line = innerHeight * 0.35;
+  const now = stories.reduce((hit, s) => (s.el.getBoundingClientRect().top < line ? s : hit), stories[0]);
+  if (now === reading) return;
+  reading = now;
+  [...String(now.year)].forEach((n, i) => { $("year").children[i].style.transform = `translateY(-${n}em)`; });
+  const chapter = "#" + now.el.closest(".chapter").id;
+  $("toc").querySelectorAll("a").forEach(a => {
+    if (a.getAttribute("href") === chapter) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
 }
+addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(markReading); } }, { passive: true });
+function watchStories() {
+  if (laceSpy) laceSpy.disconnect();
+  const years = new Map(EVENTS.map(e => [e.id, e.year]));
+  stories = [...document.querySelectorAll(".story")].map(el => ({ el, year: years.get(el.id) }));
+  reading = null;
+  markReading();
+  if (OPS.still) return;
+  stories.forEach(s => s.el.classList.add("wait"));
+  laceSpy = OPS.onSeen(stories.map(s => s.el), el => el.classList.remove("wait"), "0px 0px -14% 0px");
+}
+
+/* ---------- Opening: laces to whole ball ---------- */
+OPS.scene({
+  el: $("scene"),
+  draw(p, ctx, w, h) {
+    const box = $("scene").querySelector(".stage"), W = box.clientWidth, H = box.clientHeight, small = W < 760;
+    const t = OPS.still ? 1 : OPS.ease(p / 0.95), out = OPS.clamp((p - 1) / 0.4);
+    // Start zoomed in until the leather fills the stage, end as a ball beside the words.
+    // On a phone the ball stands on end so more of the laces fit.
+    const near = small ? Math.max(W / 170, H / 290) : Math.max(W, H * 1.4) / 190, far = Math.min(small ? W * 0.86 : W * 0.44, H * (small ? 0.62 : 0.9)) / 600;
+    const s = near * (far / near) ** t, x = OPS.lerp(W * 0.5, small ? W * 0.5 : W * 0.72, t), y = OPS.lerp(H * (small ? 0.58 : 0.62), small ? H * 0.7 : H * 0.5, t);
+    $("ball").setAttribute("transform", `translate(${x} ${y - out * 30}) rotate(${OPS.lerp(small ? -84 : -8, -38 - out * 25, t)}) scale(${s})`);
+  },
+});
 
 /* ---------- Weather since 2002 (data/weather_records.json) ---------- */
 const WX_LABELS = {

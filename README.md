@@ -30,7 +30,7 @@ scripts/build_data.py               downloads pbp + schedule + roster,
 data/*.json                         committed back to the repo
             |
             v
-index.html / app.js / styles.css    fetches data/*.json, no build step
+index.html / app.js / field.js      fetches data/*.json, no build step
             |
             v
 GitHub Pages                        serves the repo root as-is
@@ -560,24 +560,39 @@ those aren't in the same "transform" namespace CSS competes with.)
 
 ## Look and voice
 
-The site should feel like getting home at the end of a long day.
+Clean, flat and about football. Each section has its own style, and each
+opens with one thing that happens as you scroll.
 
-- **Look**: every page opens on an evening sky over low hills, with one
-  house whose lights are on, and the hills settle into the page. The hour
-  changes by section: golden hour for the NFL, blue hour for college, last
-  light for history. Every color is a CSS variable at the top of
-  `styles.css`, with a light and a dark set; `--sky-1` (also the header) to
-  `--sky-3` run from the top of the sky to the horizon. The hills are one
-  inline SVG (`.hills`), repeated in each page. Headings are Besley and text
-  is Nunito Sans, both served from `fonts/` (SIL Open Font License). Keep
-  the layout roomy: soft cards, few outlines, no patterns or textures.
+| Section | Look | Type | On scroll |
+|---|---|---|---|
+| NFL | white page, green field | Archivo, condensed | You move down a drawn field while the latest week's oddest plays run in front of you (`field.js`) |
+| College | navy and gold | Graduate (varsity letters) | Every flag of the season, one square each, sorts by week, by type, then down to the rare ones (`flags.js`) |
+| History | leather brown, white laces | Besley | The view pulls back from the laces to the whole ball; a year counter rolls and each story ties a stitch (`history.js`) |
+
+- **Colors** are CSS variables at the top of `styles.css`, one block per
+  section, each with a light and a dark set. Penalty-flag yellow means
+  "rare" everywhere; don't use it for decoration.
+- **Type**: body text is Archivo everywhere. All fonts are served from
+  `fonts/` (SIL Open Font License).
+- **Scroll engine** (`scroll.js`): a pinned scene is a tall section with a
+  sticky stage inside, so scrolling is never taken over. It also runs the
+  yard strip under the header, and rolls the totals up on first view.
+  Visitors with reduced motion turned on get one still picture and the same
+  captions as a plain list. Check that mode after changing a scene.
+- **NFL field**: `parsePlay()` in `field.js` reads yard lines out of the
+  play-by-play text. The text doesn't say where a play was from side to
+  side, so that part is made up (the footer says so). A play it can't place
+  just shows the ball at the last yard line mentioned.
+- **Play log**: the season view runs newest week first and loads 40 rows at
+  a time as you scroll. After five loads a button takes over, so the footer
+  stays reachable.
 - **Voice**: plain, friendly, specific sentences. No em dashes, no "it's
   not X, it's Y", no hype. Light jokes are fine about plays and weather.
   Stories about injuries and deaths stay plain and respectful, use the
   person's name, and leave the jokes out.
-- The home page's opening note (`renderIntro()` in `app.js`) is written
-  from the data: the latest week with finished games and its three
-  strangest plays.
+- No slogans or mood-setting lines. Headings say what's there: the week, a
+  count, the name of the play. Scene captions are written from the data in
+  `startScene()` in `app.js`.
 
 ## Story pages and the college spotlight
 

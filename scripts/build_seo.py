@@ -54,15 +54,15 @@ PAGES = {
         "path": "/",
         "title": "One-Point Safety | Tracking the NFL's Rarest Plays",
         "description": (
-            "Settle in with the NFL's oddest calls of the week: strange scores, "
-            "rare penalties, wild finishes and rough weather, updated daily "
-            "from play-by-play data."
+            "The NFL's oddest plays of the week, drawn on the field: strange "
+            "scores, rare penalties, wild finishes and rough weather. Updated "
+            "daily from play-by-play."
         ),
         "og_type": "website",
         "changefreq": "daily",
         "priority": "1.0",
         "deps": [
-            "index.html", "app.js", "styles.css",
+            "index.html", "app.js", "scroll.js", "field.js", "styles.css",
             "data/meta.json", "data/games.json", "data/events.json",
             "data/oddities.json", "data/weather.json",
         ],
@@ -79,7 +79,7 @@ PAGES = {
         "changefreq": "daily",
         "priority": "0.9",
         "deps": [
-            "college.html", "app.js", "styles.css",
+            "college.html", "app.js", "scroll.js", "flags.js", "styles.css",
             "data/ncaa/meta.json", "data/ncaa/games.json", "data/ncaa/events/*.json",
             "data/ncaa/oddities.json",
         ],
@@ -88,15 +88,15 @@ PAGES = {
         "path": "/history.html",
         "title": "Football History Oddities & Banned Plays | One-Point Safety",
         "description": (
-            "Old football stories for a quiet evening: the Flying Wedge, the "
-            "Ice Bowl, banned plays, leather helmets, famous firsts and the "
-            "safety rules that followed."
+            "Football history from 1892 on: the Flying Wedge, the Ice Bowl, "
+            "banned plays, leather helmets, famous firsts and the safety "
+            "rules that followed, with sources."
         ),
         "og_type": "article",
         "changefreq": "weekly",
         "priority": "0.8",
         "deps": [
-            "history.html", "history.js", "flying-wedge.js", "styles.css",
+            "history.html", "history.js", "scroll.js", "flying-wedge.js", "styles.css",
             "data/history.json", "data/weather_records.json",
         ],
     },
@@ -111,7 +111,7 @@ PAGES = {
         "og_type": "article",
         "changefreq": "monthly",
         "priority": "0.8",
-        "deps": ["miami-ohio-video-board-goalposts-penalty.html", "styles.css"],
+        "deps": ["miami-ohio-video-board-goalposts-penalty.html", "scroll.js", "styles.css"],
     },
 }
 
