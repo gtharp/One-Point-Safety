@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#6f3519" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#5c2b13" media="(prefers-color-scheme:dark)">
 <!-- seo:start -->
-<title>Football History Oddities &amp; Banned Plays | One-Point Safety</title>
-<meta name="description" content="Football history from 1892 on: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed, with sources.">
+<title>The Flying Wedge, Animated &amp; Football History | One-Point Safety</title>
+<meta name="description" content="See how football&#x27;s Flying Wedge worked: Harvard&#x27;s 1892 kickoff against Yale, animated from an 1893 diagram. Plus banned plays and famous firsts.">
 <link rel="canonical" href="https://one-pointsafety.com/history.html">
 <meta property="og:site_name" content="One-Point Safety">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Football History Oddities &amp; Banned Plays | One-Point Safety">
-<meta property="og:description" content="Football history from 1892 on: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed, with sources.">
+<meta property="og:title" content="The Flying Wedge, Animated &amp; Football History | One-Point Safety">
+<meta property="og:description" content="See how football&#x27;s Flying Wedge worked: Harvard&#x27;s 1892 kickoff against Yale, animated from an 1893 diagram. Plus banned plays and famous firsts.">
 <meta property="og:url" content="https://one-pointsafety.com/history.html">
 <meta property="og:image" content="https://one-pointsafety.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,12 +20,12 @@
 <meta property="og:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Football History Oddities &amp; Banned Plays | One-Point Safety">
-<meta name="twitter:description" content="Football history from 1892 on: the Flying Wedge, the Ice Bowl, banned plays, leather helmets, famous firsts and the safety rules that followed, with sources.">
+<meta name="twitter:title" content="The Flying Wedge, Animated &amp; Football History | One-Point Safety">
+<meta name="twitter:description" content="See how football&#x27;s Flying Wedge worked: Harvard&#x27;s 1892 kickoff against Yale, animated from an 1893 diagram. Plus banned plays and famous firsts.">
 <meta name="twitter:image" content="https://one-pointsafety.com/og-image.png">
 <meta name="twitter:image:alt" content="One-Point Safety: tracking the NFL&#x27;s rarest plays">
 <!-- seo:end -->
-<link rel="stylesheet" href="styles.css?v=6307006d">
+<link rel="stylesheet" href="styles.css?v=200fe0fc">
 </head>
 <body data-page="history">
 <header>
@@ -40,25 +40,29 @@
   <div class="strip" id="strip" aria-hidden="true"></div>
 </header>
 
-<!-- Pinned opening: starts close on the laces, pulls back to the whole
-     ball. history.js moves it, scroll.js runs it. -->
-<section class="scene" id="scene" aria-label="Football history">
+<!-- Pinned opening: the Flying Wedge plays, then scrolling walks through it.
+     flying-wedge.js draws it, scroll.js runs it. -->
+<section class="scene" id="scene" aria-label="How the Flying Wedge worked">
   <div class="stage">
-    <svg class="pigskin" id="pigskin" aria-hidden="true" focusable="false">
-      <defs><clipPath id="hide"><path d="M-300 0C-215-118-112-163 0-163C112-163 215-118 300 0C215 118 112 163 0 163C-112 163-215 118-300 0z"/></clipPath></defs>
-      <g id="ball">
-        <path class="hide" d="M-300 0C-215-118-112-163 0-163C112-163 215-118 300 0C215 118 112 163 0 163C-112 163-215 118-300 0z"/>
-        <g clip-path="url(#hide)">
-          <path class="seam" d="M-300 0H300"/>
-          <path class="band" d="M-196-180Q-168 0-196 180M196-180Q168 0 196 180"/>
-        </g>
-        <path class="lace" d="M-118 0H118 M-105 -31v62 M-75 -31v62 M-45 -31v62 M-15 -31v62 M15 -31v62 M45 -31v62 M75 -31v62 M105 -31v62"/>
-      </g>
-    </svg>
+    <canvas aria-hidden="true"></canvas>
     <div class="caps" id="caps">
-      <div class="cap on"><h2>History</h2></div>
+      <div class="cap on"><h2>The Flying Wedge</h2>
+        <p>Harvard sprang it on Yale on November 19, 1892. Nobody filmed it, so we rebuilt the play from an 1893 diagram and reports of the game.</p>
+        <div class="actions"><button class="btn pri" id="wedgeRun">Run it again</button><a class="btn" href="#book">Skip to the stories</a></div></div>
+      <div class="cap"><h3>The lineup</h3>
+        <p>Trafford, the captain, has the ball at midfield to kick off the second half. Five of Harvard's heaviest men, led by William H. Lewis, start deep on the right. Four faster men start on the left. Brewer will carry it.</p></div>
+      <div class="cap"><h3>The run-up</h3>
+        <p>Trafford signals and both groups sprint at him. The ball isn't in play yet, so Yale has to stand still and watch them come.</p></div>
+      <div class="cap"><h3>The handoff</h3>
+        <p>Trafford touches the ball with his foot, which was enough to count as a kickoff, and hands it to Brewer. The two groups close into a V in front of them.</p></div>
+      <div class="cap"><h3>The hit</h3>
+        <p>All of it lands on one man, Wallis, near the end of Yale's line. Brewer cuts out through the gap and heads for open field. One account has him tackled at Yale's 25-yard line.</p></div>
+      <div class="cap wide"><h3>The real one</h3>
+        <img class="plate" src="flying-wedge-1892.jpg" width="1400" height="645" alt="Black and white photo from 1892. Two groups of Harvard players run side by side toward the camera while Yale players in the foreground charge at them. A packed grandstand is behind.">
+        <p>This is the play itself, in Springfield, Massachusetts, with Harvard running at the camera. Harvard still lost, 6-0. In 1894 a new rule made kickoffs travel 10 yards, which put a stop to this version of it.</p>
+        <div class="actions"><a class="btn" href="#1892-flying-wedge-invented">How we know</a></div></div>
       <div class="cap"><h3 id="histCount">Football stories</h3>
-        <p>The Flying Wedge, the Ice Bowl, the year the NFL banned plastic helmets. Every story lists its sources.</p>
+        <p>The Ice Bowl, banned plays, the year the NFL banned plastic helmets. Every story lists its sources.</p>
         <div class="actions"><a class="btn pri" href="#book">Start reading</a></div></div>
     </div>
   </div>
@@ -72,19 +76,6 @@
   </nav>
   <main id="chapters"></main>
 </div>
-
-<figure class="exhibit" id="wedgeFig" hidden>
-  <h3>How the wedge worked</h3>
-  <p>Two lines of players start wide and run at full speed until they meet in a V. The ball carrier tucks in behind the point, and all of them hit the same spot in the defense.</p>
-  <svg id="wedgeSvg" viewBox="0 100 800 320" role="img" aria-label="Animated diagram of the Flying Wedge formation">
-    <rect class="field" x="0" y="100" width="800" height="320"></rect>
-    <line class="los" x1="20" y1="212" x2="780" y2="212"></line>
-    <text class="fieldlabel" x="24" y="236">Line of scrimmage</text>
-    <g id="wedgeDefense"></g>
-    <g id="wedgeOffense"></g>
-  </svg>
-  <div class="featured-actions"><button class="btn pri" id="wedgeReplay">Run it again</button></div>
-</figure>
 
 <section class="exhibit" id="wxFig" hidden>
   <h3>The record book since 2002</h3>
@@ -100,9 +91,9 @@
   <div class="donate"><a href="https://georgetharp.org/tip-jar/" target="_blank" rel="noopener">Tip jar</a></div>
 </footer>
 
-<script src="scroll.js?v=e352d057"></script>
-<script src="flying-wedge.js?v=931d2bfc"></script>
-<script src="history.js?v=83a2e1ca"></script>
+<script src="scroll.js?v=b74b7af5"></script>
+<script src="flying-wedge.js?v=995a387e"></script>
+<script src="history.js?v=4882014c"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d3902bc33d3544aab51f12727f5c7ce0"}'></script>
 <!-- End Cloudflare Web Analytics -->

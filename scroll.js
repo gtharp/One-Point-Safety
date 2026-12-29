@@ -44,7 +44,8 @@ const OPS = (() => {
      draw    draw(p, ctx, w, h, seen): p is the step you're on, with
              fractions. The stage runs behind Safari's toolbar, so h is the
              full height and seen is the part that's never covered; keep
-             anything that matters above seen.
+             anything that matters above seen. Return true to be drawn again
+             next frame, for something that runs on a clock.
      calm    what p to draw in the calm version (default: whole steps)
      STEP    how many stage heights of scrolling one step takes
      FADE    ms for a caption to fade out, and again for the next to fade in.
@@ -65,7 +66,7 @@ const OPS = (() => {
   function scene({ el, draw, resize, calmStep = p => Math.round(p) }) {
     const stage = el.querySelector(".stage"), canvas = el.querySelector("canvas"), box = el.querySelector(".caps");
     const ctx = canvas && canvas.getContext("2d"), art = canvas || stage.querySelector("svg");
-    let caps = [], cur = null, at = null, vis = 1, last = 0, raf = 0, w = 0, h = 0, seen = 0, backdrop = "";
+    let caps = [], cur = null, at = null, vis = 1, busy = false, last = 0, raf = 0, w = 0, h = 0, seen = 0, backdrop = "";
 
     function measure() {
       const r = (canvas || stage).getBoundingClientRect();
@@ -89,7 +90,7 @@ const OPS = (() => {
         c.classList.toggle("on", k === at && vis > 0.5);
       });
       if (ctx) ctx.clearRect(0, 0, w, h);
-      draw(calm ? calmStep(clamp(p, at - 0.49, at + 0.49)) : p, ctx, w, h, seen);
+      busy = draw(calm ? calmStep(clamp(p, at - 0.49, at + 0.49)) : p, ctx, w, h, seen);
       if (!calm) return;
       if (!ctx) art.style.opacity = vis;
       else if (vis < 1) { // fade to the backdrop, not to whatever is behind the canvas
@@ -106,7 +107,7 @@ const OPS = (() => {
       else if (at !== want) { vis = Math.max(0, vis - dt / FADE); if (!vis) at = want; }
       else vis = Math.min(1, vis + dt / FADE);
       paint(cur);
-      if (cur !== to || at !== want || vis < 1) raf = requestAnimationFrame(frame);
+      if (busy || cur !== to || at !== want || vis < 1) raf = requestAnimationFrame(frame);
     }
     const ask = () => {
       if (raf || !el.offsetParent) return;
@@ -133,7 +134,7 @@ const OPS = (() => {
     matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refresh);
     if (document.fonts) document.fonts.ready.then(refresh);
     refresh();
-    return { refresh };
+    return { refresh, redraw: ask };
   }
 
   /* ---------- First look ---------- */

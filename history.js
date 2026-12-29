@@ -19,10 +19,10 @@ const ERAS = [
   { id: "era-4", to: 1999, label: "The replay years", short: "1980 to 1999" },
   { id: "era-5", to: 9999, label: "Not so long ago", short: "2000 to today" },
 ];
-const WEDGE_AFTER = "1892-flying-wedge-invented";
+const WEDGE = "1892-flying-wedge-invented";
 
 let CATS = [], EVENTS = [], view = "topic";
-const wedge = $("wedgeFig"), wxFig = $("wxFig");
+const wxFig = $("wxFig");
 
 async function loadJSON(path) {
   const res = await fetch(path, { cache: "no-store" });
@@ -77,6 +77,7 @@ function storyHtml(e) {
       <h3>${esc(e.title)}</h3>
       ${e.record ? `<div class="stamp">${esc(e.record.label)}: ${esc(e.record.value)}</div>` : ""}
       <p>${esc(e.summary)}</p>
+      ${e.id === WEDGE ? `<p><a href="#scene">Watch the play</a></p>` : ""}
       <details><summary>${e.disputed ? "Sources, and where they disagree" : "Sources"}</summary>
         ${e.note ? `<p>${esc(e.note)}</p>` : ""}
         ${facts.length ? `<p>${facts.join("<br>")}</p>` : ""}
@@ -111,10 +112,7 @@ function render() {
       ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ""}
       ${s.events.map(storyHtml).join("")}</section>`).join("");
 
-  // The two exhibits are live nodes from history.html, set back in place
-  // after each redraw so the wedge keeps its animation and listeners.
-  const after = document.getElementById(WEDGE_AFTER);
-  if (after) { after.after(wedge); wedge.hidden = false; }
+  // A live node from history.html, set back in place after each redraw.
   const wx = document.getElementById("weather_extremes");
   if (wx && wxFig.dataset.ready) { wx.append(wxFig); wxFig.hidden = false; }
   watchStories();
@@ -151,21 +149,6 @@ function watchStories() {
   stories.forEach(s => s.el.classList.add("wait"));
   laceSpy = OPS.onSeen(stories.map(s => s.el), el => el.classList.remove("wait"), "0px 0px -14% 0px");
 }
-
-/* ---------- Opening: laces to whole ball ---------- */
-OPS.scene({
-  el: $("scene"),
-  draw(p, ctx, w, h, seen) {
-    const box = $("scene").querySelector(".stage"), W = box.clientWidth, H = seen, all = box.clientHeight, small = W < 760;
-    const t = OPS.ease(p / 0.95), out = OPS.clamp((p - 1) / 0.4);
-    // Start zoomed in until the leather fills the stage, end as a ball beside the words.
-    // On a phone the ball stands on end so more of the laces fit.
-    const near = small ? Math.max(W / 145, all / 290) : Math.max(W, all * 1.4) / 190, far = Math.min(small ? W * 0.86 : W * 0.44, H * (small ? 0.62 : 0.9)) / 600;
-    const s = near * (far / near) ** t, x = OPS.lerp(W * (small ? 0.55 : 0.5), small ? W * 0.5 : W * 0.72, t), y = OPS.lerp(H * (small ? 0.9 : 0.62), small ? H * 0.7 : H * 0.5, t);
-    $("ball").querySelector(".band").style.opacity = OPS.clamp((t - 0.2) / 0.3); // the stripes would cross the title up close
-    $("ball").setAttribute("transform", `translate(${x} ${y - out * 30}) rotate(${OPS.lerp(small ? -84 : -8, -38 - out * 25, t)}) scale(${s})`);
-  },
-});
 
 /* ---------- Weather since 2002 (data/weather_records.json) ---------- */
 const WX_LABELS = {

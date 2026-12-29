@@ -47,19 +47,22 @@
     {
       "id": "1892-flying-wedge-invented",
       "year": 1892,
-      "date": null,
+      "date": "1892-11-19",
       "category": "outlawed_plays",
       "title": "Harvard unveils the Flying Wedge",
-      "summary": "Lorin Deland had never played football, but he reportedly borrowed the idea for the Flying Wedge from the way armies massed for an assault. Harvard sprang it on Yale to open the second half of their 1892 game. It gained good yardage before the runner was tripped up. Harvard lost anyway, 6-0.",
-      "people": ["Lorin F. Deland"],
+      "summary": "Lorin Deland had never played football, but he borrowed the idea from the way armies massed for an assault. Harvard ran it on the kickoff to open the second half against Yale. Two groups of players started well behind the ball and were at full speed before it was in play, while Yale had to stand still. Bernie Trafford handed the ball to Brewer, who followed the wedge deep into Yale's side of the field. Harvard lost anyway, 6-0.",
+      "people": ["Lorin F. Deland", "Bernie Trafford", "William H. Lewis"],
       "teams": ["Harvard", "Yale"],
       "disputed": true,
-      "note": "Accounts disagree on when Deland took up football (1890 or 1891) and on how the players lined up: two groups of five, a four-and-five split, or ten men with an eleventh holding the ball. Our animated diagram uses two wings of five and one ball carrier. It is pieced together from later descriptions, so take the exact spacing as a good guess.",
+      "note": "Our animation follows the diagram Stagg and Williams printed in 1893, checked against a 1993 study of the 1892 newspaper reports, Parke Davis's 1911 history and a 1924 drawing based on Percy Haughton's account. They agree on two groups running at the ball from behind and a slant to the left. They disagree on the rest. Davis has Trafford at Harvard's 45-yard line with both groups back on the 25; the others put him at midfield, with the left group closer in some versions. Stagg gives the right side four men, the newspapers and the drawing give it five. The Harvard Crimson later wrote that the first run was meant to go straight up the middle. The gain is given as anything from a dozen yards to a tackle at Yale's 25. The runner is called Charlie Brewer in some accounts and Art Brewer in others. Exact spacing and speed are our estimate.",
       "sources": [
-        { "label": "Lorin F. Deland (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lorin_F._Deland" },
-        { "label": "Harvard Crimson, 1926 retrospective", "url": "https://thecrimson.com/article/1926/11/5/flying-wedge-first-used-in-1892" },
-        { "label": "Creators.com", "url": "https://www.creators.com/read/terence-jeffrey/12/16/how-harvard-drove-a-wedge-into-football" },
-        { "label": "Eleven Warriors", "url": "https://www.elevenwarriors.com/2011/07/the-flying-wedge-and-the-big-ten" }
+        { "label": "Stagg and Williams, 1893: diagram and instructions", "url": "https://digilab.libs.uga.edu/scl/exhibits/show/covered_with_glory/item/926" },
+        { "label": "McQuilkin and Smith, The Rise and Fall of the Flying Wedge (Journal of Sport History, 1993)", "url": "https://jvlone.com/sportsdocs/wedge.pdf" },
+        { "label": "Parke Davis, Football, 1911 (pages 93 and 94)", "url": "https://archive.org/details/footballamerican00davirich" },
+        { "label": "Football Archaeology, with the 1924 drawing", "url": "https://www.footballarchaeology.com/p/todays-tidbit-shooting-down-the-flying" },
+        { "label": "The 1892 photo", "url": "https://en.wikipedia.org/wiki/File:Flying-Wedge-harvard-1892.jpg" },
+        { "label": "Harvard Crimson, 1926 retrospective", "url": "https://www.thecrimson.com/article/1926/11/5/flying-wedge-first-used-in-1892/" },
+        { "label": "Lorin F. Deland (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lorin_F._Deland" }
       ]
     },
     {

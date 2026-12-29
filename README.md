@@ -533,30 +533,25 @@ to be verified indirectly (search results, mirrors, other sites citing
 it) rather than fetched directly -- say so in the entry's `note` if that's
 what happened.
 
-### The Flying Wedge animation
+### The Flying Wedge opening
 
-`flying-wedge.js` draws the animated diagram that follows the Flying Wedge story on
-`history.html`
-(an inline SVG, animated with the Web Animations API — not a literal GIF;
-smaller, crisper, and automatically theme-aware via the site's existing
-CSS variables, at the cost of needing a modern browser). Formation
-geometry (wing positions, convergence point, which defenders get knocked
-back) is hardcoded as coordinate tables at the top of the file rather than
-pulled from `history.json`, since it's a one-off bespoke reconstruction,
-not list data. The figure's markup is in
-`history.html`; `history.js` moves it in after the
-`1892-flying-wedge-invented` story, and it plays once it scrolls into view.
+The wedge is the first thing on `history.html`. `flying-wedge.js` draws it on
+the pinned scene's canvas: it plays once on arrival, then scrolling walks
+through it (lineup, run-up, handoff, hit, the 1892 photo). With reduced motion
+on it waits for the "Run the play" button.
 
-One SVG gotcha worth knowing if you touch this file: animating the CSS
-`transform` property via `.animate()` on an element that *also* carries a
-`transform` XML attribute replaces that attribute's value instead of
-composing with it, so an element positioned only via `transform="translate(x,y)"`
-snaps to the SVG origin the instant it's animated. The fix used here is to
-wrap each such element in an outer `<g transform="...">` that sets the
-base position and is never animated, with an inner, attribute-free `<g>`
-as the actual animation target. (Elements positioned via real geometry
-attributes -- a `<circle>`'s `cx`/`cy` -- don't have this problem, since
-those aren't in the same "transform" namespace CSS competes with.)
+Positions are in yards, times in seconds, and every one traces to a source
+listed at the top of the file. The main one is the diagram Stagg and Williams
+printed in 1893. If you change a position, check it against those sources and
+keep the story's `note` in `data/history.json` in step, since that's where
+visitors read what is known and what is our estimate.
+
+It was a kickoff, not a play from scrimmage: in 1892 the kicking team could
+touch the ball with a foot and keep it. An earlier version of this diagram got
+that wrong.
+
+`flying-wedge-1892.jpg` is a photo of the play itself, published in Parke
+Davis's *Football* (1911). It's in the public domain in the United States.
 
 ## Look and voice
 
@@ -567,7 +562,7 @@ opens with one thing that happens as you scroll.
 |---|---|---|---|
 | NFL | white page, green field | Archivo, condensed | You move down a drawn field while the latest week's oddest plays run in front of you (`field.js`) |
 | College | navy and gold | Graduate (varsity letters) | Every flag of the season, one square each, sorts by week, by type, then down to the rare ones (`flags.js`) |
-| History | leather brown, white laces | Besley | The view pulls back from the laces to the whole ball; a year counter rolls and each story ties a stitch (`history.js`) |
+| History | leather brown, white laces | Besley | The Flying Wedge plays, then you scroll through it (`flying-wedge.js`); a year counter rolls and each story ties a stitch (`history.js`) |
 
 - **Colors** are CSS variables at the top of `styles.css`, one block per
   section, each with a light and a dark set. Penalty-flag yellow means

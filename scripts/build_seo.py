@@ -86,11 +86,11 @@ PAGES = {
     },
     "history.html": {
         "path": "/history.html",
-        "title": "Football History Oddities & Banned Plays | One-Point Safety",
+        "title": "The Flying Wedge, Animated & Football History | One-Point Safety",
         "description": (
-            "Football history from 1892 on: the Flying Wedge, the Ice Bowl, "
-            "banned plays, leather helmets, famous firsts and the safety "
-            "rules that followed, with sources."
+            "See how football's Flying Wedge worked: Harvard's 1892 kickoff "
+            "against Yale, animated from an 1893 diagram. Plus banned plays "
+            "and famous firsts."
         ),
         "og_type": "article",
         "changefreq": "weekly",

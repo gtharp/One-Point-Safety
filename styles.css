@@ -289,9 +289,9 @@ body.tv #featured{display:block;margin-bottom:1.2rem}
 .spotlight .sp-d{display:block;font-size:.95rem;color:var(--muted);margin-top:.15rem}
 
 /* ---------- History page ---------- */
-.stage svg.pigskin{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pigskin .hide{fill:var(--leather)}.pigskin .seam{stroke:var(--leather-2);stroke-width:5;fill:none}
-.pigskin .band{stroke:var(--lace);stroke-width:26;fill:none}.pigskin .lace{stroke:var(--lace);stroke-width:13;stroke-linecap:round;fill:none}
+.story p a{color:var(--accent)}
+.plate{display:block;width:100%;height:auto;margin:.9rem 0;border-radius:var(--radius)}
+@media (min-width:760px){.cap.wide:has(.plate){max-width:min(60rem,calc((100svh - 25rem)*2.17));min-width:min(33rem,100%)}.cap.wide:has(.plate) p{max-width:40rem}}
 .book{max-width:1200px;margin:0 auto;padding:3rem 1rem 3rem;display:grid;gap:1.5rem 4rem;grid-template-columns:minmax(0,1fr)}
 .rail{font-size:.98rem}
 .rail .seg{margin-bottom:1rem}
@@ -354,16 +354,6 @@ body.tv #featured{display:block;margin-bottom:1.2rem}
   .rail ol{display:block}
   .year{font-size:5.4rem;margin:0 0 1.5rem -.03em}
 }
-/* Flying Wedge diagram */
-#wedgeSvg{width:100%;height:auto;display:block;border-radius:var(--radius)}
-.field{fill:#2f8a53}
-.los{stroke:rgba(255,255,255,.7);stroke-width:2}
-.fieldlabel{font-size:15px;fill:#fff;font-family:inherit}
-.wedge-x line{stroke:#fff;stroke-width:3.5;stroke-linecap:round}
-.wedge-o{fill:#ffc928}
-.wedge-ball{fill:#7d4424;stroke:#fff;stroke-width:2}
-.featured-actions{margin-top:1rem}
-
 /* Set by scroll.js: reduced motion, unless the visitor chose the full version. */
 .calm *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 
