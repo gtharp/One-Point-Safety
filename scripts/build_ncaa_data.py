@@ -917,9 +917,9 @@ def main():
             print("Quota running low; not fetching more weeks this run.")
             break
         print(f"Fetching plays: {stype} week {wk} ({reason})...")
-        params = {"year": season, "week": wk, "classification": "fbs"}
-        if stype == "postseason":
-            params["seasonType"] = "postseason"
+        # Always name the season type: without it, regular week 1 also returns
+        # every bowl game (postseason week 1), which then counts twice.
+        params = {"year": season, "week": wk, "classification": "fbs", "seasonType": stype}
         try:
             plays = api.get("/plays", params)
         except (RuntimeError, requests.HTTPError) as exc:

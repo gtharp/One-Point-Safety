@@ -15,7 +15,7 @@ name: Update college data
 on:
   schedule:
     # Daily at 13:13 UTC, Aug-Jan, 30 minutes after update-data.yml (12:43)
-    # so the two jobs never race on git push.
+    # (both pull before pushing, since GitHub often starts them hours late).
     - cron: "13 13 * 8-12,1 *"
     # Extra in-season runs (Sep-Jan) to pick up Saturday's games sooner:
     # Sun 04:43 UTC (10:43 or 11:43pm Central Sat) and Sun 08:43 UTC (after
@@ -26,8 +26,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily (default) or weekend (current week only)"
+        description: "daily, weekend (current week only) or refetch-all (every week, ~20 calls; use after changing a rule)"
         required: false
+        type: choice
+        options: [daily, weekend, refetch-all]
         default: daily
 
 permissions:
@@ -42,10 +44,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -65,7 +67,9 @@ jobs:
             "43 4 * 9-12,1 0"|"43 8 * 9-12,1 0") MODE=weekend ;;
           esac
           if [ "$INPUT_MODE" = "weekend" ]; then MODE=weekend; fi
-          python3 scripts/build_ncaa_data.py --out data/ncaa --mode "$MODE"
+          EXTRA=""
+          if [ "$INPUT_MODE" = "refetch-all" ]; then EXTRA="--refetch-all"; fi
+          python3 scripts/build_ncaa_data.py --out data/ncaa --mode "$MODE" $EXTRA
 
       - name: Regenerate sitemap
         run: python3 scripts/build_seo.py --sitemap-only
