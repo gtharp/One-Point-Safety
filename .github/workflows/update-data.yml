@@ -2,12 +2,10 @@ name: Update data
 
 on:
   schedule:
-    # 12:43 UTC daily -> 6:43 or 7:43am Central depending on daylight
-    # saving. Off the hour on purpose: GitHub delays scheduled runs most
-    # at busy times like :00 and :30.
-    # Runs year-round (not just in-season); build_data.py handles the
-    # offseason case on its own, so there's nothing extra to schedule.
-    - cron: "43 12 * * *"
+    # Every hour, all year. GitHub starts these 4-22 hours late, so no single
+    # trigger can be on time. Instead scripts/update_due.py lets a run through
+    # only when nflverse has new data (or the last build is a day old).
+    - cron: "17 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -23,8 +21,19 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not when this run was triggered: a run
+          # that waited behind another must see what that one committed.
+          ref: ${{ github.ref_name }}
+
+      # Scheduled runs only. "Run workflow" always builds.
+      - name: Check whether an update is due
+        id: due
+        if: github.event_name == 'schedule'
+        run: python3 scripts/update_due.py nfl
 
       - name: Set up Python
+        if: steps.due.outputs.run != 'false'
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -32,17 +41,21 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
 
       - name: Install dependencies
+        if: steps.due.outputs.run != 'false'
         run: pip install -r scripts/requirements.txt
 
       - name: Build data
+        if: steps.due.outputs.run != 'false'
         run: python3 scripts/build_data.py --out data
 
       # Bumps <lastmod> only for pages whose source/data actually changed
       # (meta.json's last_updated timestamp alone doesn't count).
       - name: Regenerate sitemap
+        if: steps.due.outputs.run != 'false'
         run: python3 scripts/build_seo.py --sitemap-only
 
       - name: Commit and push if changed
+        if: steps.due.outputs.run != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
