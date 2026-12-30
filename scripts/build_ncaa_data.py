@@ -235,7 +235,7 @@ NEW_PEN_RE = re.compile(
     r"PENALTY\s+(" + SPACED_TEAM + r"|[^\s#]\S*)\s+(.+?)(?=\s+\(#|\s+\(\d|\s+\d+\s+yards?|\s+declined|\s+offsetting|\s+off-setting|\s+enforced|\s{2,}|[.,;]|$)"
 )
 # Older terse text: "Iowa State Penalty, False Start (5 Yards) to the ISU 20"
-OLD_PEN_RE = re.compile(r"([A-Z][\w&'.\- ]*?)\s+Penalty,\s*(.+?)(?=\s*\(|\s+declined|\s+offsetting|[,;]|$)")
+OLD_PEN_RE = re.compile(r"([A-Z][\w&'.\- ]*?)\s+Penalty,\s*(.+?)(?=\s*\(|\s+declined|\s+off-?setting|[,;]|$)")
 
 # Phase 1 injury flag: same idea as the NFL side's INJURY_RE. CFBD writes
 # "#9 J.Singletary injured on the play".
@@ -251,31 +251,101 @@ def parse_penalty(text):
         return m.group(1).strip(), clean_penalty(m.group(2))
     for m in OLD_PEN_RE.finditer(text):
         tail = text[m.end(): m.end() + 30].lower()
-        if "declined" in tail or "offsetting" in tail:
+        if "declined" in tail or "offsetting" in tail or "off-setting" in tail:
             continue
         return m.group(1).strip(), clean_penalty(m.group(2))
     return None, None
 
 
-# Same foul, different spellings across CFBD's text formats.
-PENALTY_ALIASES = {
-    "holding": "Holding",
-    "passinterference": "Pass Interference",
-    "illegalforwardpass": "Illegal Forward Pass",
-    "roughingthepasser": "Roughing the Passer",
-    "Offensive Holding": "Holding",
-    "Defensive Holding": "Holding",
-    "Defensive Offside": "Offside",
-    "Roughing Passer": "Roughing the Passer",
-    "Sideline Inteference": "Sideline Interference",
-}
+UNSPECIFIED_PENALTY = "Penalty (unspecified)"
+
+# One name per foul. CFBD's text has changed style over the years ("false
+# start", "FALSE START", "False Start (Smith, J", "falsestart"), so a parsed
+# name is lowercased, stripped to letters and digits, and searched for these
+# patterns. The match that starts earliest wins; ties go to the one listed
+# first, so keep specific patterns above general ones.
+PENALTY_NAMES = [(re.compile(pat), name) for pat, name in (
+    (r"targeting", "Targeting"),
+    (r"unsportsmanlike", "Unsportsmanlike Conduct"),
+    (r"unnecessaryroughness", "Unnecessary Roughness"),
+    (r"personalfoul", "Personal Foul"),
+    (r"roughing(the)?passer", "Roughing the Passer"),
+    (r"roughing(the)?kicker", "Roughing the Kicker"),
+    (r"runninginto(the)?kicker", "Running Into the Kicker"),
+    (r"roughing(the)?holder", "Roughing Holder"),
+    (r"kickcatch(ing)?interference", "Kick Catch Interference"),
+    (r"faircatchinterference", "Fair Catch Interference"),
+    (r"(illegal|invalid)faircatchsignal", "Illegal Fair Catch Signal"),
+    (r"(offensive|defensive)?passinterference", "Pass Interference"),
+    (r"(offensive|defensive)?holding", "Holding"),
+    (r"falsestart", "False Start"),
+    (r"(offensive|defensive)?offside", "Offside"),
+    (r"delayofgame", "Delay of Game"),
+    (r"facemask", "Face Mask"),
+    (r"illegalblockafterfc", "Illegal Block After FC Signal"),
+    # Older text says just "Illegal Block". Blocks below the waist, chop
+    # blocks and so on have names of their own, so this is a block in the back.
+    (r"illegalblock", "Illegal Block in Back"),
+    (r"blockbelow(the)?waist", "Block Below Waist"),
+    (r"chopblock", "Chop Block"),
+    (r"(illegal)?crackback", "Illegal Crackback"),
+    (r"illegalcut", "Illegal Cut"),
+    (r"illegalwedge", "Illegal Wedge"),
+    (r"illegalformation", "Illegal Formation"),
+    (r"illegalshift", "Illegal Shift"),
+    (r"illegalmotion", "Illegal Motion"),
+    (r"illegalsnap", "Illegal Snap"),
+    (r"illegalsubstitution|substitutioninfraction", "Illegal Substitution"),
+    (r"12men", "12 Men on the Field"),
+    (r"ineli?gible(receiver)?downfieldonkick", "Ineligible Downfield on Kick"),
+    (r"ineli?gible(receiver)?downfield", "Ineligible Downfield on Pass"),
+    (r"intentionalgrounding|^grounding", "Intentional Grounding"),
+    (r"illegaltouchpass", "Illegal Touch-Pass"),
+    (r"illegaltouch(of)?kick", "Illegal Touch of Kick"),
+    (r"illegaltouching", "Illegal Touching"),
+    (r"illegaluseof(the)?hands", "Illegal Use of Hands"),
+    (r"illegalforwardpass", "Illegal Forward Pass"),
+    (r"illegalprocedure", "Illegal Procedure"),
+    (r"illegalparticipation", "Illegal Participation"),
+    (r"illegalhelmetcontact", "Illegal Helmet Contact"),
+    (r"illegalcontactwithsnapper", "Illegal Contact With Snapper"),
+    (r"illegalcontact", "Illegal Contact"),
+    (r"illegalbat", "Illegal Bat"),
+    (r"illegalkick", "Illegal Kicking"),
+    (r"horsecollar", "Horse Collar Tackle"),
+    (r"sidelineinter?ference", "Sideline Interference"),
+    (r"tripping", "Tripping"),
+    (r"clipping", "Clipping"),
+    (r"encroachment", "Encroachment"),
+    (r"neutralzoneinfraction", "Neutral Zone Infraction"),
+    (r"leaping", "Leaping"),
+    (r"leverage", "Leverage"),
+    (r"disconcerting", "Disconcerting Signals"),
+    (r"kickoffoutofbounds", "Kickoff Out of Bounds"),
+    (r"blockingoutofbounds", "Blocking Out of Bounds"),
+    (r"returnfromoutofbounds", "Return From Out of Bounds"),
+    (r"disqualification", "Disqualification"),
+    (r"equipment", "Equipment Violation"),
+    (r"(helping|assisting)(the)?runner", "Helping the Runner"),
+)]
+
+
+def known_penalty(name):
+    """The standard name for a parsed penalty, or None if it isn't a foul we
+    recognize (often a player or team name the text left in its place)."""
+    key = re.sub(r"[^a-z0-9]", "", name.split("(")[0].lower())
+    hits = [(m.start(), i, label) for i, (rx, label) in enumerate(PENALTY_NAMES) if (m := rx.search(key))]
+    return min(hits)[2] if hits else None
 
 
 def clean_penalty(name):
-    """Normalize a parsed penalty name: drop the "ST " (special teams) and
-    "UNS:"/"UNR:" prefixes and a trailing player fragment ("Face Mask #12 B",
-    "Intentional Grounding on LUSTER"), and tidy capitalization."""
-    name = name.strip()
+    """Standard name if we know the foul. Otherwise the text itself, tidied
+    (no "ST "/"UNS:" prefix or trailing player), so a foul we haven't seen
+    before still shows up under its own name."""
+    known = known_penalty(name)
+    if known:
+        return known
+    name = name.split("(")[0].strip()
     name = re.sub(r"^(?:ST|St)\s+", "", name)
     name = re.sub(r"^[A-Z]{2,4}:\s*", "", name)
     name = re.sub(r"\s+#\d+.*$", "", name)
@@ -283,7 +353,7 @@ def clean_penalty(name):
     small = {"of", "the", "in", "on", "to", "a"}
     words = name.split()
     name = " ".join(w.lower() if i and w.lower() in small else w for i, w in enumerate(words))
-    return PENALTY_ALIASES.get(name, name)
+    return name or UNSPECIFIED_PENALTY
 
 
 def first(regex, text):
@@ -611,7 +681,7 @@ def process_week(plays, team_lookup, ap_games):
             "fum": int(is_fum[idx].sum()),
             "sack": int(is_sack[idx].sum()),
         }
-        pc = pen_type[idx][is_pen[idx]].fillna("Penalty (unspecified)").value_counts().to_dict()
+        pc = pen_type[idx][is_pen[idx]].fillna(UNSPECIFIED_PENALTY).value_counts().to_dict()
         penalties[gid] = {k: int(v) for k, v in pc.items()}
     return {
         "events": events,
@@ -927,7 +997,7 @@ def main():
             if gid in games_by_id:
                 pen_counts.update(pc)
     threshold = max(RARE_PENALTY_MIN_COUNT, round(RARE_PENALTY_PER_100_GAMES * len(games) / 100))
-    rare_penalty_types = {k for k, v in pen_counts.items() if v <= threshold and k != "Penalty (unspecified)"}
+    rare_penalty_types = {k for k, v in pen_counts.items() if v <= threshold and k != UNSPECIFIED_PENALTY}
 
     odd_tier = {o["id"]: TIER_RANK[o["tier"]] for o in ODDITIES}
     for e in events:
