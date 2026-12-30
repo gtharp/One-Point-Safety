@@ -27,6 +27,8 @@
         "401874420",
         "401874422",
         "401874423",
+        "401874424",
+        "401874425",
         "401915245",
         "401915453",
         "401932016"
@@ -272,6 +274,26 @@
           "safety": 0,
           "td": 7
         },
+        "401874424": {
+          "fg": 2,
+          "fum": 2,
+          "inj": 0,
+          "int": 2,
+          "pen": 12,
+          "sack": 5,
+          "safety": 0,
+          "td": 8
+        },
+        "401874425": {
+          "fg": 5,
+          "fum": 0,
+          "inj": 0,
+          "int": 3,
+          "pen": 10,
+          "sack": 6,
+          "safety": 0,
+          "td": 7
+        },
         "401915245": {
           "fg": 5,
           "fum": 1,
@@ -303,7 +325,7 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-29T20:45:17.807565+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
@@ -329,6 +351,8 @@
         "401874420",
         "401874422",
         "401874423",
+        "401874424",
+        "401874425",
         "401915245",
         "401915453",
         "401932016"
@@ -532,6 +556,24 @@
           "Illegal Substitution": 1,
           "Offside": 1,
           "Personal Foul": 2
+        },
+        "401874424": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 2,
+          "Ineligible Downfield on Pass": 1,
+          "Offside": 1,
+          "Personal Foul": 2,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874425": {
+          "Delay of Game": 1,
+          "Face Mask": 2,
+          "False Start": 1,
+          "Ineligible Downfield on Pass": 2,
+          "Pass Interference": 1,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 2
         },
         "401915245": {
           "False Start": 3,
@@ -1651,9 +1693,299 @@
           "sack": 3,
           "safety": 0,
           "td": 9
+        },
+        "401874295": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 3,
+          "pen": 8,
+          "sack": 4,
+          "safety": 0,
+          "td": 7
+        },
+        "401874296": {
+          "fg": 3,
+          "fum": 2,
+          "inj": 3,
+          "int": 2,
+          "pen": 7,
+          "sack": 0,
+          "safety": 0,
+          "td": 6
+        },
+        "401874297": {
+          "fg": 3,
+          "fum": 2,
+          "inj": 3,
+          "int": 0,
+          "pen": 11,
+          "sack": 3,
+          "safety": 0,
+          "td": 8
+        },
+        "401874298": {
+          "fg": 4,
+          "fum": 0,
+          "inj": 7,
+          "int": 2,
+          "pen": 15,
+          "sack": 10,
+          "safety": 0,
+          "td": 8
+        },
+        "401874403": {
+          "fg": 3,
+          "fum": 1,
+          "inj": 0,
+          "int": 0,
+          "pen": 18,
+          "sack": 4,
+          "safety": 0,
+          "td": 6
+        },
+        "401874404": {
+          "fg": 4,
+          "fum": 0,
+          "inj": 0,
+          "int": 6,
+          "pen": 9,
+          "sack": 4,
+          "safety": 0,
+          "td": 10
+        },
+        "401874405": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 14,
+          "sack": 7,
+          "safety": 0,
+          "td": 8
+        },
+        "401874406": {
+          "fg": 5,
+          "fum": 1,
+          "inj": 0,
+          "int": 0,
+          "pen": 11,
+          "sack": 2,
+          "safety": 0,
+          "td": 7
+        },
+        "401874407": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 3,
+          "sack": 3,
+          "safety": 0,
+          "td": 7
+        },
+        "401874408": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 1,
+          "pen": 11,
+          "sack": 4,
+          "safety": 1,
+          "td": 10
+        },
+        "401874409": {
+          "fg": 1,
+          "fum": 2,
+          "inj": 0,
+          "int": 2,
+          "pen": 14,
+          "sack": 6,
+          "safety": 0,
+          "td": 5
+        },
+        "401874410": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 0,
+          "pen": 27,
+          "sack": 6,
+          "safety": 0,
+          "td": 4
+        },
+        "401874411": {
+          "fg": 3,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 16,
+          "sack": 7,
+          "safety": 0,
+          "td": 8
+        },
+        "401874412": {
+          "fg": 2,
+          "fum": 0,
+          "inj": 0,
+          "int": 5,
+          "pen": 8,
+          "sack": 3,
+          "safety": 0,
+          "td": 7
+        },
+        "401874413": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 9,
+          "sack": 0,
+          "safety": 0,
+          "td": 5
+        },
+        "401874414": {
+          "fg": 6,
+          "fum": 0,
+          "inj": 0,
+          "int": 1,
+          "pen": 15,
+          "sack": 3,
+          "safety": 0,
+          "td": 5
+        },
+        "401874415": {
+          "fg": 3,
+          "fum": 0,
+          "inj": 0,
+          "int": 0,
+          "pen": 13,
+          "sack": 4,
+          "safety": 0,
+          "td": 7
+        },
+        "401874416": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 3,
+          "safety": 0,
+          "td": 11
+        },
+        "401874417": {
+          "fg": 2,
+          "fum": 0,
+          "inj": 0,
+          "int": 1,
+          "pen": 7,
+          "sack": 7,
+          "safety": 0,
+          "td": 4
+        },
+        "401874418": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 3,
+          "pen": 16,
+          "sack": 3,
+          "safety": 0,
+          "td": 6
+        },
+        "401874419": {
+          "fg": 0,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 9,
+          "sack": 1,
+          "safety": 0,
+          "td": 7
+        },
+        "401874420": {
+          "fg": 3,
+          "fum": 0,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 3,
+          "safety": 0,
+          "td": 8
+        },
+        "401874422": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 11,
+          "sack": 6,
+          "safety": 0,
+          "td": 3
+        },
+        "401874423": {
+          "fg": 1,
+          "fum": 0,
+          "inj": 0,
+          "int": 1,
+          "pen": 5,
+          "sack": 2,
+          "safety": 0,
+          "td": 7
+        },
+        "401874424": {
+          "fg": 2,
+          "fum": 2,
+          "inj": 0,
+          "int": 2,
+          "pen": 12,
+          "sack": 5,
+          "safety": 0,
+          "td": 8
+        },
+        "401874425": {
+          "fg": 5,
+          "fum": 0,
+          "inj": 0,
+          "int": 3,
+          "pen": 10,
+          "sack": 6,
+          "safety": 0,
+          "td": 7
+        },
+        "401915245": {
+          "fg": 5,
+          "fum": 1,
+          "inj": 0,
+          "int": 4,
+          "pen": 8,
+          "sack": 1,
+          "safety": 0,
+          "td": 10
+        },
+        "401915453": {
+          "fg": 1,
+          "fum": 2,
+          "inj": 0,
+          "int": 0,
+          "pen": 12,
+          "sack": 3,
+          "safety": 0,
+          "td": 5
+        },
+        "401932016": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 9,
+          "sack": 5,
+          "safety": 0,
+          "td": 7
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856634",
         "401856635",
@@ -1753,7 +2085,36 @@
         "401869142",
         "401869960",
         "401870763",
-        "401870790"
+        "401870790",
+        "401874295",
+        "401874296",
+        "401874297",
+        "401874298",
+        "401874403",
+        "401874404",
+        "401874405",
+        "401874406",
+        "401874407",
+        "401874408",
+        "401874409",
+        "401874410",
+        "401874411",
+        "401874412",
+        "401874413",
+        "401874414",
+        "401874415",
+        "401874416",
+        "401874417",
+        "401874418",
+        "401874419",
+        "401874420",
+        "401874422",
+        "401874423",
+        "401874424",
+        "401874425",
+        "401915245",
+        "401915453",
+        "401932016"
       ],
       "penalties": {
         "401856634": {
@@ -2113,7 +2474,7 @@
           "Face Mask": 2,
           "False Start": 1,
           "Holding": 2,
-          "Illegal Block": 2,
+          "Illegal Block in Back": 2,
           "Offside": 1,
           "Penalty (unspecified)": 1
         },
@@ -2638,6 +2999,247 @@
           "Offside": 2,
           "Roughing the Passer": 1,
           "Unsportsmanlike Conduct": 2
+        },
+        "401874295": {
+          "Face Mask": 2,
+          "False Start": 1,
+          "Holding": 1,
+          "Intentional Grounding": 2,
+          "Pass Interference": 1,
+          "Tripping": 1
+        },
+        "401874296": {
+          "False Start": 2,
+          "Holding": 2,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874297": {
+          "Delay of Game": 1,
+          "False Start": 4,
+          "Holding": 2,
+          "Illegal Formation": 1,
+          "Kick Catch Interference": 1,
+          "Pass Interference": 1,
+          "Roughing the Passer": 1
+        },
+        "401874298": {
+          "Face Mask": 1,
+          "False Start": 3,
+          "Holding": 3,
+          "Illegal Shift": 1,
+          "Ineligible Downfield on Pass": 1,
+          "Pass Interference": 3,
+          "Personal Foul": 1,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874403": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 6,
+          "Illegal Formation": 1,
+          "Ineligible Downfield on Pass": 1,
+          "Pass Interference": 1,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 3
+        },
+        "401874404": {
+          "Delay of Game": 1,
+          "False Start": 4,
+          "Intentional Grounding": 1,
+          "Pass Interference": 3
+        },
+        "401874405": {
+          "Delay of Game": 1,
+          "Face Mask": 2,
+          "False Start": 3,
+          "Illegal Formation": 2,
+          "Illegal Use of Hands": 1,
+          "Offside": 1,
+          "Pass Interference": 2,
+          "Unsportsmanlike Conduct": 2
+        },
+        "401874406": {
+          "Delay of Game": 1,
+          "False Start": 2,
+          "Holding": 2,
+          "Illegal Block in Back": 1,
+          "Illegal Substitution": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874407": {
+          "False Start": 1,
+          "Holding": 1,
+          "Personal Foul": 1
+        },
+        "401874408": {
+          "Delay of Game": 1,
+          "False Start": 4,
+          "Holding": 5,
+          "Kick Catch Interference": 1
+        },
+        "401874409": {
+          "Delay of Game": 3,
+          "False Start": 3,
+          "Holding": 4,
+          "Offside": 2,
+          "Pass Interference": 1,
+          "Personal Foul": 1
+        },
+        "401874410": {
+          "Block Below Waist": 1,
+          "Face Mask": 2,
+          "False Start": 6,
+          "Holding": 5,
+          "Kick Catch Interference": 1,
+          "Offside": 3,
+          "Pass Interference": 3,
+          "Personal Foul": 3,
+          "Roughing the Passer": 2,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874411": {
+          "False Start": 1,
+          "Holding": 2,
+          "Horse Collar Tackle": 1,
+          "Illegal Formation": 1,
+          "Ineligible Downfield on Pass": 1,
+          "Offside": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 5,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874412": {
+          "False Start": 2,
+          "Holding": 2,
+          "Illegal Block in Back": 1,
+          "Personal Foul": 2,
+          "Roughing the Passer": 1
+        },
+        "401874413": {
+          "False Start": 4,
+          "Illegal Formation": 1,
+          "Personal Foul": 3,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874414": {
+          "Delay of Game": 3,
+          "False Start": 2,
+          "Holding": 2,
+          "Offside": 2,
+          "Pass Interference": 2,
+          "Personal Foul": 2,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874415": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 1,
+          "Illegal Block in Back": 1,
+          "Intentional Grounding": 1,
+          "Offside": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 2
+        },
+        "401874416": {
+          "Delay of Game": 1,
+          "False Start": 2,
+          "Holding": 3,
+          "Illegal Formation": 1,
+          "Pass Interference": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874417": {
+          "False Start": 4,
+          "Holding": 1,
+          "Offside": 1,
+          "Pass Interference": 1
+        },
+        "401874418": {
+          "Delay of Game": 2,
+          "False Start": 5,
+          "Holding": 2,
+          "Illegal Forward Pass": 1,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 2,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874419": {
+          "False Start": 6,
+          "Holding": 1,
+          "Illegal Snap": 1,
+          "Ineligible Downfield on Pass": 1
+        },
+        "401874420": {
+          "False Start": 2,
+          "Holding": 2,
+          "Ineligible Downfield on Pass": 1,
+          "Offside": 2,
+          "Personal Foul": 1,
+          "Roughing the Passer": 1
+        },
+        "401874422": {
+          "False Start": 3,
+          "Holding": 4,
+          "Horse Collar Tackle": 1,
+          "Offside": 2,
+          "Running Into the Kicker": 1
+        },
+        "401874423": {
+          "Holding": 1,
+          "Illegal Substitution": 1,
+          "Offside": 1,
+          "Personal Foul": 2
+        },
+        "401874424": {
+          "Face Mask": 1,
+          "False Start": 4,
+          "Holding": 2,
+          "Ineligible Downfield on Pass": 1,
+          "Offside": 1,
+          "Personal Foul": 2,
+          "Unsportsmanlike Conduct": 1
+        },
+        "401874425": {
+          "Delay of Game": 1,
+          "Face Mask": 2,
+          "False Start": 1,
+          "Ineligible Downfield on Pass": 2,
+          "Pass Interference": 1,
+          "Roughing the Passer": 1,
+          "Unsportsmanlike Conduct": 2
+        },
+        "401915245": {
+          "False Start": 3,
+          "Holding": 2,
+          "Illegal Formation": 1,
+          "Offside": 1,
+          "Personal Foul": 1
+        },
+        "401915453": {
+          "False Start": 2,
+          "Holding": 3,
+          "Illegal Substitution": 1,
+          "Ineligible Downfield on Pass": 2,
+          "Offside": 1,
+          "Personal Foul": 2,
+          "Unnecessary Roughness": 1
+        },
+        "401932016": {
+          "False Start": 4,
+          "Holding": 1,
+          "Kick Catch Interference": 1,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 1
         }
       }
     },
@@ -3592,7 +4194,7 @@
           "td": 9
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856670",
         "401856671",
@@ -5289,7 +5891,7 @@
           "td": 6
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856685",
         "401856686",
@@ -6842,7 +7444,7 @@
           "td": 4
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856696",
         "401856697",
@@ -8222,7 +8824,7 @@
           "td": 12
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856705",
         "401856706",
@@ -9444,7 +10046,7 @@
           "td": 12
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856712",
         "401856713",
@@ -10740,7 +11342,7 @@
           "td": 3
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856719",
         "401856720",
@@ -11984,7 +12586,7 @@
           "td": 5
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856727",
         "401856728",
@@ -13165,7 +13767,7 @@
           "td": 8
         }
       },
-      "fetched_at": "2026-11-07T22:11:38.313190+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856733",
         "401856734",
@@ -13782,7 +14384,7 @@
       "counts": {
         "401856738": {
           "fg": 5,
-          "fum": 0,
+          "fum": 1,
           "inj": 0,
           "int": 1,
           "pen": 10,
@@ -13803,7 +14405,7 @@
         "401856740": {
           "fg": 3,
           "fum": 0,
-          "inj": 1,
+          "inj": 2,
           "int": 1,
           "pen": 11,
           "sack": 6,
@@ -13843,7 +14445,7 @@
         "401856744": {
           "fg": 4,
           "fum": 1,
-          "inj": 1,
+          "inj": 4,
           "int": 0,
           "pen": 14,
           "sack": 5,
@@ -13853,7 +14455,7 @@
         "401856745": {
           "fg": 4,
           "fum": 2,
-          "inj": 2,
+          "inj": 7,
           "int": 1,
           "pen": 13,
           "sack": 5,
@@ -13883,7 +14485,7 @@
         "401856851": {
           "fg": 2,
           "fum": 1,
-          "inj": 1,
+          "inj": 4,
           "int": 0,
           "pen": 16,
           "sack": 1,
@@ -13975,7 +14577,7 @@
           "fum": 1,
           "inj": 0,
           "int": 2,
-          "pen": 7,
+          "pen": 8,
           "sack": 5,
           "safety": 0,
           "td": 10
@@ -13985,7 +14587,7 @@
           "fum": 0,
           "inj": 0,
           "int": 3,
-          "pen": 12,
+          "pen": 14,
           "sack": 1,
           "safety": 0,
           "td": 7
@@ -13995,15 +14597,15 @@
           "fum": 0,
           "inj": 0,
           "int": 2,
-          "pen": 20,
+          "pen": 19,
           "sack": 2,
           "safety": 0,
           "td": 11
         },
         "401858291": {
           "fg": 2,
-          "fum": 0,
-          "inj": 1,
+          "fum": 1,
+          "inj": 2,
           "int": 1,
           "pen": 12,
           "sack": 2,
@@ -14043,7 +14645,7 @@
         "401858512": {
           "fg": 4,
           "fum": 1,
-          "inj": 2,
+          "inj": 8,
           "int": 2,
           "pen": 10,
           "sack": 1,
@@ -14065,7 +14667,7 @@
           "fum": 0,
           "inj": 0,
           "int": 1,
-          "pen": 13,
+          "pen": 11,
           "sack": 2,
           "safety": 0,
           "td": 9
@@ -14125,7 +14727,7 @@
           "fum": 0,
           "inj": 0,
           "int": 0,
-          "pen": 10,
+          "pen": 9,
           "sack": 4,
           "safety": 0,
           "td": 3
@@ -14185,7 +14787,7 @@
           "fum": 0,
           "inj": 0,
           "int": 2,
-          "pen": 6,
+          "pen": 5,
           "sack": 6,
           "safety": 0,
           "td": 9
@@ -14205,7 +14807,7 @@
           "fum": 2,
           "inj": 0,
           "int": 1,
-          "pen": 12,
+          "pen": 11,
           "sack": 3,
           "safety": 0,
           "td": 4
@@ -14245,7 +14847,7 @@
           "fum": 2,
           "inj": 0,
           "int": 1,
-          "pen": 12,
+          "pen": 13,
           "sack": 5,
           "safety": 0,
           "td": 5
@@ -14255,10 +14857,10 @@
           "fum": 0,
           "inj": 0,
           "int": 2,
-          "pen": 20,
+          "pen": 19,
           "sack": 6,
           "safety": 0,
-          "td": 7
+          "td": 8
         },
         "401866455": {
           "fg": 2,
@@ -14285,7 +14887,7 @@
           "fum": 1,
           "inj": 0,
           "int": 1,
-          "pen": 9,
+          "pen": 10,
           "sack": 8,
           "safety": 0,
           "td": 4
@@ -14335,7 +14937,7 @@
           "fum": 0,
           "inj": 0,
           "int": 0,
-          "pen": 21,
+          "pen": 20,
           "sack": 4,
           "safety": 0,
           "td": 9
@@ -14375,8 +14977,8 @@
           "fum": 1,
           "inj": 0,
           "int": 2,
-          "pen": 18,
-          "sack": 6,
+          "pen": 17,
+          "sack": 5,
           "safety": 0,
           "td": 3
         },
@@ -14392,13 +14994,13 @@
         },
         "401871076": {
           "fg": 3,
-          "fum": 0,
+          "fum": 1,
           "inj": 0,
           "int": 0,
           "pen": 10,
           "sack": 2,
           "safety": 0,
-          "td": 11
+          "td": 12
         },
         "401871098": {
           "fg": 3,
@@ -14411,7 +15013,7 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-11-08T11:27:20.279444+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856738",
         "401856739",
@@ -14641,6 +15243,7 @@
           "Holding": 3,
           "Offside": 1,
           "Pass Interference": 1,
+          "Targeting": 1,
           "Unsportsmanlike Conduct": 1
         },
         "401858289": {
@@ -14651,12 +15254,12 @@
           "Offside": 1,
           "Pass Interference": 1,
           "Personal Foul": 1,
-          "Unsportsmanlike Conduct": 1
+          "Unsportsmanlike Conduct": 3
         },
         "401858290": {
           "Delay of Game": 1,
           "Face Mask": 1,
-          "False Start": 3,
+          "False Start": 2,
           "Holding": 4,
           "Illegal Block in Back": 1,
           "Illegal Substitution": 1,
@@ -14718,9 +15321,9 @@
           "Face Mask": 1,
           "False Start": 4,
           "Holding": 2,
-          "Illegal Snap": 2,
+          "Illegal Snap": 1,
           "Offside": 1,
-          "Roughing the Passer": 2
+          "Roughing the Passer": 1
         },
         "401858515": {
           "False Start": 1,
@@ -14760,7 +15363,7 @@
           "Roughing the Passer": 1
         },
         "401860913": {
-          "False Start": 3,
+          "False Start": 2,
           "Holding": 2,
           "Offside": 1,
           "Pass Interference": 3,
@@ -14783,7 +15386,7 @@
           "Kick Catch Interference": 1,
           "Offside": 2,
           "Pass Interference": 3,
-          "Targeting": 1
+          "Penalty (unspecified)": 1
         },
         "401862819": {
           "Delay of Game": 1,
@@ -14815,7 +15418,7 @@
           "False Start": 2,
           "Holding": 1,
           "Illegal Touch-Pass": 1,
-          "Offside": 2
+          "Offside": 1
         },
         "401862823": {
           "False Start": 1,
@@ -14825,7 +15428,7 @@
           "Face Mask": 2,
           "False Start": 1,
           "Holding": 2,
-          "Illegal Snap": 2,
+          "Illegal Snap": 1,
           "Illegal Substitution": 1,
           "Offside": 1,
           "Personal Foul": 1,
@@ -14862,24 +15465,25 @@
           "Illegal Formation": 1,
           "Illegal Substitution": 1,
           "Ineligible Downfield on Pass": 1,
-          "Personal Foul": 1,
+          "Personal Foul": 2,
           "Roughing the Passer": 1,
           "Sideline Interference": 1,
           "Unsportsmanlike Conduct": 1
         },
         "401866454": {
           "False Start": 4,
-          "Holding": 3,
+          "Holding": 2,
           "Offside": 3,
           "Pass Interference": 8,
           "Personal Foul": 2
         },
         "401866455": {
           "Face Mask": 1,
-          "False Start": 8,
+          "False Start": 7,
           "Holding": 2,
           "Ineligible Downfield on Pass": 1,
           "Pass Interference": 4,
+          "Penalty (unspecified)": 1,
           "Roughing the Passer": 1
         },
         "401866456": {
@@ -14896,7 +15500,8 @@
           "Illegal Block in Back": 1,
           "Illegal Formation": 1,
           "Offside": 2,
-          "Pass Interference": 1
+          "Pass Interference": 1,
+          "Targeting": 1
         },
         "401869927": {
           "Delay of Game": 1,
@@ -14935,7 +15540,7 @@
         "401869964": {
           "Delay of Game": 1,
           "Face Mask": 1,
-          "False Start": 4,
+          "False Start": 3,
           "Holding": 5,
           "Illegal Snap": 1,
           "Offside": 1,
@@ -14973,7 +15578,7 @@
         },
         "401871074": {
           "False Start": 3,
-          "Holding": 4,
+          "Holding": 3,
           "Illegal Formation": 1,
           "Intentional Grounding": 1,
           "Offside": 2,
@@ -14984,9 +15589,10 @@
         "401871075": {
           "Delay of Game": 1,
           "Face Mask": 3,
-          "False Start": 4,
+          "False Start": 3,
           "Holding": 4,
           "Illegal Block in Back": 1,
+          "Kick Catch Interference": 1,
           "Offside": 1,
           "Pass Interference": 1
         },
@@ -15751,7 +16357,7 @@
           "td": 5
         }
       },
-      "fetched_at": "2026-11-16T22:57:30.701414+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856857",
         "401856858",
@@ -16467,7 +17073,7 @@
           "fum": 0,
           "inj": 0,
           "int": 0,
-          "pen": 11,
+          "pen": 12,
           "sack": 2,
           "safety": 1,
           "td": 6
@@ -16485,7 +17091,7 @@
         "401856748": {
           "fg": 6,
           "fum": 2,
-          "inj": 2,
+          "inj": 3,
           "int": 0,
           "pen": 10,
           "sack": 5,
@@ -16517,7 +17123,7 @@
           "fum": 1,
           "inj": 0,
           "int": 5,
-          "pen": 13,
+          "pen": 14,
           "sack": 2,
           "safety": 0,
           "td": 5
@@ -16527,7 +17133,7 @@
           "fum": 1,
           "inj": 0,
           "int": 2,
-          "pen": 16,
+          "pen": 14,
           "sack": 4,
           "safety": 0,
           "td": 5
@@ -16535,7 +17141,7 @@
         "401856753": {
           "fg": 4,
           "fum": 0,
-          "inj": 3,
+          "inj": 4,
           "int": 1,
           "pen": 11,
           "sack": 4,
@@ -16545,9 +17151,9 @@
         "401856754": {
           "fg": 4,
           "fum": 5,
-          "inj": 2,
+          "inj": 5,
           "int": 1,
-          "pen": 27,
+          "pen": 26,
           "sack": 10,
           "safety": 0,
           "td": 4
@@ -16565,7 +17171,7 @@
         "401856865": {
           "fg": 2,
           "fum": 2,
-          "inj": 1,
+          "inj": 2,
           "int": 1,
           "pen": 15,
           "sack": 6,
@@ -16575,7 +17181,7 @@
         "401856866": {
           "fg": 6,
           "fum": 3,
-          "inj": 2,
+          "inj": 4,
           "int": 2,
           "pen": 0,
           "sack": 4,
@@ -16595,7 +17201,7 @@
         "401856868": {
           "fg": 3,
           "fum": 0,
-          "inj": 0,
+          "inj": 3,
           "int": 0,
           "pen": 12,
           "sack": 2,
@@ -16616,7 +17222,7 @@
           "fg": 5,
           "fum": 0,
           "inj": 0,
-          "int": 1,
+          "int": 2,
           "pen": 8,
           "sack": 4,
           "safety": 0,
@@ -16625,7 +17231,7 @@
         "401856871": {
           "fg": 3,
           "fum": 1,
-          "inj": 1,
+          "inj": 2,
           "int": 2,
           "pen": 9,
           "sack": 6,
@@ -16635,7 +17241,7 @@
         "401856872": {
           "fg": 2,
           "fum": 0,
-          "inj": 0,
+          "inj": 1,
           "int": 1,
           "pen": 18,
           "sack": 8,
@@ -16645,7 +17251,7 @@
         "401858302": {
           "fg": 4,
           "fum": 0,
-          "inj": 1,
+          "inj": 3,
           "int": 2,
           "pen": 7,
           "sack": 4,
@@ -16707,7 +17313,7 @@
           "fum": 1,
           "inj": 0,
           "int": 0,
-          "pen": 17,
+          "pen": 15,
           "sack": 1,
           "safety": 0,
           "td": 10
@@ -16716,7 +17322,7 @@
           "fg": 5,
           "fum": 0,
           "inj": 0,
-          "int": 0,
+          "int": 1,
           "pen": 20,
           "sack": 4,
           "safety": 0,
@@ -16725,7 +17331,7 @@
         "401858310": {
           "fg": 0,
           "fum": 4,
-          "inj": 0,
+          "inj": 1,
           "int": 0,
           "pen": 16,
           "sack": 1,
@@ -16735,7 +17341,7 @@
         "401858527": {
           "fg": 3,
           "fum": 1,
-          "inj": 1,
+          "inj": 4,
           "int": 2,
           "pen": 9,
           "sack": 2,
@@ -16757,7 +17363,7 @@
           "fum": 0,
           "inj": 0,
           "int": 1,
-          "pen": 17,
+          "pen": 14,
           "sack": 4,
           "safety": 0,
           "td": 7
@@ -16775,7 +17381,7 @@
         "401858531": {
           "fg": 1,
           "fum": 1,
-          "inj": 1,
+          "inj": 3,
           "int": 1,
           "pen": 14,
           "sack": 2,
@@ -16805,7 +17411,7 @@
         "401858534": {
           "fg": 2,
           "fum": 0,
-          "inj": 1,
+          "inj": 3,
           "int": 3,
           "pen": 12,
           "sack": 1,
@@ -16815,7 +17421,7 @@
         "401858535": {
           "fg": 3,
           "fum": 0,
-          "inj": 0,
+          "inj": 5,
           "int": 1,
           "pen": 5,
           "sack": 6,
@@ -16827,8 +17433,8 @@
           "fum": 1,
           "inj": 0,
           "int": 1,
-          "pen": 21,
-          "sack": 0,
+          "pen": 20,
+          "sack": 1,
           "safety": 0,
           "td": 12
         },
@@ -16837,7 +17443,7 @@
           "fum": 0,
           "inj": 0,
           "int": 2,
-          "pen": 12,
+          "pen": 13,
           "sack": 5,
           "safety": 0,
           "td": 7
@@ -16867,10 +17473,10 @@
           "fum": 0,
           "inj": 0,
           "int": 1,
-          "pen": 17,
+          "pen": 16,
           "sack": 4,
           "safety": 0,
-          "td": 7
+          "td": 6
         },
         "401862830": {
           "fg": 3,
@@ -16914,10 +17520,10 @@
         },
         "401862834": {
           "fg": 3,
-          "fum": 2,
+          "fum": 3,
           "inj": 0,
           "int": 1,
-          "pen": 12,
+          "pen": 11,
           "sack": 5,
           "safety": 0,
           "td": 9
@@ -16967,7 +17573,7 @@
           "fum": 0,
           "inj": 0,
           "int": 3,
-          "pen": 9,
+          "pen": 8,
           "sack": 5,
           "safety": 0,
           "td": 7
@@ -17007,7 +17613,7 @@
           "fum": 0,
           "inj": 0,
           "int": 1,
-          "pen": 16,
+          "pen": 15,
           "sack": 4,
           "safety": 0,
           "td": 8
@@ -17037,7 +17643,7 @@
           "fum": 1,
           "inj": 0,
           "int": 0,
-          "pen": 11,
+          "pen": 12,
           "sack": 8,
           "safety": 0,
           "td": 1
@@ -17057,7 +17663,7 @@
           "fum": 1,
           "inj": 0,
           "int": 1,
-          "pen": 6,
+          "pen": 7,
           "sack": 6,
           "safety": 0,
           "td": 4
@@ -17074,13 +17680,13 @@
         },
         "401869946": {
           "fg": 2,
-          "fum": 1,
+          "fum": 2,
           "inj": 0,
           "int": 2,
           "pen": 5,
-          "sack": 5,
+          "sack": 4,
           "safety": 0,
-          "td": 7
+          "td": 8
         },
         "401869953": {
           "fg": 1,
@@ -17163,7 +17769,7 @@
           "td": 10
         }
       },
-      "fetched_at": "2026-11-22T12:46:53.529616+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856746",
         "401856747",
@@ -17244,7 +17850,7 @@
           "Illegal Block in Back": 1,
           "Offside": 1,
           "Pass Interference": 2,
-          "Targeting": 1,
+          "Targeting": 2,
           "Unnecessary Roughness": 1
         },
         "401856747": {
@@ -17289,6 +17895,7 @@
           "Illegal Formation": 1,
           "Illegal Snap": 1,
           "Illegal Substitution": 1,
+          "Kick Catch Interference": 1,
           "Offside": 1,
           "Pass Interference": 2,
           "Unnecessary Roughness": 1
@@ -17301,8 +17908,7 @@
           "Pass Interference": 2,
           "Personal Foul": 1,
           "Roughing the Passer": 2,
-          "Unnecessary Roughness": 3,
-          "Unsportsmanlike Conduct": 1
+          "Unnecessary Roughness": 2
         },
         "401856753": {
           "Delay of Game": 1,
@@ -17325,7 +17931,6 @@
           "Offside": 2,
           "Pass Interference": 3,
           "Personal Foul": 1,
-          "Targeting": 1,
           "Unsportsmanlike Conduct": 1
         },
         "401856755": {
@@ -17354,7 +17959,8 @@
           "False Start": 4,
           "Holding": 1,
           "Illegal Formation": 1,
-          "Offside": 2,
+          "Kick Catch Interference": 1,
+          "Offside": 1,
           "Roughing the Passer": 1,
           "Unnecessary Roughness": 1
         },
@@ -17453,9 +18059,9 @@
           "False Start": 4,
           "Holding": 3,
           "Kick Catch Interference": 1,
-          "Offside": 2,
+          "Offside": 1,
           "Pass Interference": 1,
-          "Personal Foul": 5,
+          "Personal Foul": 4,
           "Unsportsmanlike Conduct": 1
         },
         "401858309": {
@@ -17495,14 +18101,14 @@
           "Pass Interference": 1
         },
         "401858529": {
-          "Delay of Game": 2,
-          "False Start": 4,
+          "Delay of Game": 1,
+          "False Start": 3,
           "Holding": 4,
           "Illegal Shift": 1,
           "Illegal Snap": 1,
           "Offside": 1,
           "Pass Interference": 1,
-          "Unsportsmanlike Conduct": 3
+          "Unsportsmanlike Conduct": 2
         },
         "401858530": {
           "Encroachment": 1,
@@ -17554,14 +18160,16 @@
           "Unsportsmanlike Conduct": 1
         },
         "401860918": {
-          "Delay of Game": 2,
-          "False Start": 7,
+          "Delay of Game": 1,
+          "False Start": 6,
           "Holding": 3,
           "Illegal Touch of Kick": 1,
+          "Intentional Grounding": 1,
           "Pass Interference": 1,
           "Penalty (unspecified)": 1,
           "Personal Foul": 1,
-          "Roughing the Passer": 2,
+          "Roughing the Passer": 1,
+          "Targeting": 1,
           "Unnecessary Roughness": 1,
           "Unsportsmanlike Conduct": 2
         },
@@ -17571,7 +18179,7 @@
           "Illegal Motion": 1,
           "Ineligible Downfield on Pass": 1,
           "Offside": 2,
-          "Pass Interference": 3,
+          "Pass Interference": 4,
           "Personal Foul": 1,
           "Unnecessary Roughness": 1,
           "Unsportsmanlike Conduct": 1
@@ -17594,7 +18202,7 @@
         },
         "401861968": {
           "Face Mask": 1,
-          "False Start": 5,
+          "False Start": 4,
           "Holding": 4,
           "Illegal Block in Back": 1,
           "Illegal Formation": 2,
@@ -17634,7 +18242,7 @@
           "Personal Foul": 1
         },
         "401862834": {
-          "Delay of Game": 4,
+          "Delay of Game": 3,
           "False Start": 3,
           "Holding": 2,
           "Offside": 1,
@@ -17679,7 +18287,7 @@
           "Unsportsmanlike Conduct": 1
         },
         "401864543": {
-          "Delay of Game": 2,
+          "Delay of Game": 1,
           "False Start": 3,
           "Holding": 1,
           "Pass Interference": 2,
@@ -17715,8 +18323,7 @@
           "Ineligible Downfield on Pass": 1,
           "Pass Interference": 2,
           "Personal Foul": 1,
-          "Roughing the Passer": 2,
-          "Unsportsmanlike Conduct": 1
+          "Roughing the Passer": 2
         },
         "401866466": {
           "Delay of Game": 1,
@@ -17741,6 +18348,7 @@
           "Delay of Game": 3,
           "False Start": 3,
           "Holding": 3,
+          "Kick Catch Interference": 1,
           "Offside": 1,
           "Roughing the Passer": 1
         },
@@ -17755,6 +18363,7 @@
           "False Start": 1,
           "Holding": 3,
           "Illegal Snap": 1,
+          "Kick Catch Interference": 1,
           "Pass Interference": 1
         },
         "401869938": {
@@ -17814,9 +18423,10 @@
           "Illegal Formation": 2,
           "Illegal Snap": 1,
           "Illegal Touch-Pass": 1,
-          "Ineligible Downfield on Pass": 3,
+          "Ineligible Downfield on Pass": 2,
           "Offside": 2,
           "Pass Interference": 3,
+          "Penalty (unspecified)": 1,
           "Personal Foul": 1,
           "Unsportsmanlike Conduct": 2
         },
@@ -17846,7 +18456,8 @@
           "Illegal Formation": 1,
           "Illegal Use of Hands": 1,
           "Pass Interference": 4,
-          "Unnecessary Roughness": 3
+          "Penalty (unspecified)": 1,
+          "Unnecessary Roughness": 2
         }
       }
     },
@@ -18614,7 +19225,7 @@
           "td": 4
         }
       },
-      "fetched_at": "2026-11-29T21:24:21.652566+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401856756",
         "401856757",
@@ -19302,7 +19913,7 @@
         "401858318": {
           "fg": 3,
           "fum": 0,
-          "inj": 0,
+          "inj": 2,
           "int": 1,
           "pen": 7,
           "sack": 3,
@@ -19322,9 +19933,9 @@
         "401869533": {
           "fg": 2,
           "fum": 0,
-          "inj": 0,
+          "inj": 1,
           "int": 1,
-          "pen": 11,
+          "pen": 10,
           "sack": 10,
           "safety": 0,
           "td": 9
@@ -19400,7 +20011,7 @@
           "td": 6
         }
       },
-      "fetched_at": "2026-12-06T13:50:09.232020+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401858318",
         "401869532",
@@ -19431,7 +20042,7 @@
         },
         "401869533": {
           "Delay of Game": 1,
-          "False Start": 6,
+          "False Start": 5,
           "Holding": 2,
           "Illegal Substitution": 1,
           "Pass Interference": 1
@@ -19514,7 +20125,7 @@
           "td": 6
         }
       },
-      "fetched_at": "2026-12-13T05:18:38.938761+00:00",
+      "fetched_at": "2026-12-30T03:54:23.515239+00:00",
       "games_with_plays": [
         "401862844"
       ],
