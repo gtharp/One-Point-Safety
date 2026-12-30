@@ -14,15 +14,11 @@ name: Update college data
 # fewer than 100 calls remain this month.
 on:
   schedule:
-    # Daily at 13:13 UTC, Aug-Jan, 30 minutes after update-data.yml (12:43)
-    # (both pull before pushing, since GitHub often starts them hours late).
-    - cron: "13 13 * 8-12,1 *"
-    # Extra in-season runs (Sep-Jan) to pick up Saturday's games sooner:
-    # Sun 04:43 UTC (10:43 or 11:43pm Central Sat) and Sun 08:43 UTC (after
-    # late West Coast kickoffs finish). The build step below matches these
-    # two strings to pick weekend mode, so change them in both places.
-    - cron: "43 4 * 9-12,1 0"
-    - cron: "43 8 * 9-12,1 0"
+    # Every hour, Aug-Jan. GitHub starts these 4-22 hours late, so no single
+    # trigger can be on time. Instead scripts/update_due.py holds the real
+    # schedule (daily 12:00 UTC, plus Sunday 04:30 and 08:30 UTC in season)
+    # and lets one run through for each. The others stop before any API call.
+    - cron: "47 * * 8-12,1 *"
   workflow_dispatch:
     inputs:
       mode:
@@ -45,8 +41,19 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not when this run was triggered: a run
+          # that waited behind another must see what that one committed.
+          ref: ${{ github.ref_name }}
+
+      # Scheduled runs only. "Run workflow" always builds.
+      - name: Check whether an update is due
+        id: due
+        if: github.event_name == 'schedule'
+        run: python3 scripts/update_due.py ncaa
 
       - name: Set up Python
+        if: steps.due.outputs.run != 'false'
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -54,27 +61,26 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
 
       - name: Install dependencies
+        if: steps.due.outputs.run != 'false'
         run: pip install -r scripts/requirements.txt
 
       - name: Build college data
+        if: steps.due.outputs.run != 'false'
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
-          SCHEDULE: ${{ github.event.schedule }}
-          INPUT_MODE: ${{ github.event.inputs.mode }}
+          # Set by the check above on a schedule, or by "Run workflow".
+          MODE: ${{ steps.due.outputs.mode || github.event.inputs.mode || 'daily' }}
         run: |
-          MODE=daily
-          case "$SCHEDULE" in
-            "43 4 * 9-12,1 0"|"43 8 * 9-12,1 0") MODE=weekend ;;
-          esac
-          if [ "$INPUT_MODE" = "weekend" ]; then MODE=weekend; fi
           EXTRA=""
-          if [ "$INPUT_MODE" = "refetch-all" ]; then EXTRA="--refetch-all"; fi
+          if [ "$MODE" = "refetch-all" ]; then MODE=daily; EXTRA="--refetch-all"; fi
           python3 scripts/build_ncaa_data.py --out data/ncaa --mode "$MODE" $EXTRA
 
       - name: Regenerate sitemap
+        if: steps.due.outputs.run != 'false'
         run: python3 scripts/build_seo.py --sitemap-only
 
       - name: Commit and push if changed
+        if: steps.due.outputs.run != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

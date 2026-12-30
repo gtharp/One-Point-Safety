@@ -20,7 +20,7 @@ See [College football](#college-football-ncaa-fbs) below.
 ## How it fits together
 
 ```
-.github/workflows/update-data.yml   cron (daily) + manual trigger
+.github/workflows/update-data.yml   hourly check + manual trigger
             |
             v
 scripts/build_data.py               downloads pbp + schedule + roster,
@@ -226,7 +226,7 @@ Not affiliated with the NCAA or any school. College data from
 under its free tier. FBS games only (games with at least one FBS team).
 
 ```
-.github/workflows/update-ncaa-data.yml   cron (daily + Sat-night/Sun in season)
+.github/workflows/update-ncaa-data.yml   hourly check + manual trigger
             |
             v
 scripts/build_ncaa_data.py               CFBD API -> oddity rules -> JSON
@@ -310,7 +310,7 @@ around that:
 | `/teams/fbs` only when `cache/teams.json` is missing or from another season | ~1 a year |
 
 A daily run is typically 1–2 calls (3 on the day a new poll is due); the
-in-season weekend runs (Sun 04:43 and 08:43 UTC, `--mode weekend`)
+in-season weekend runs (Sun 04:30 and 08:30 UTC, `--mode weekend`)
 refetch only the current week and never fetch rankings, so 1–2 calls each.
 That's roughly 70–80 calls a month in season. The daily schedule only runs
 August through January, so the offseason costs nothing (use **Run
@@ -319,9 +319,9 @@ Every response's `X-CallLimit-Remaining` header is logged, there's a hard
 ceiling of 10 calls per run, and if `/info` reports fewer than 100 calls
 left the run keeps the existing data and exits without spending anything.
 
-The daily job runs at 13:13 UTC (Aug–Jan), 30 minutes after the NFL job. GitHub
-often starts scheduled runs hours late, so every job does a
-`git pull --rebase` before pushing in case another one just pushed.
+The daily update is due at 12:00 UTC (Aug–Jan); see
+[When updates run](#when-updates-run). Every job does a `git pull --rebase`
+before pushing in case another one just pushed.
 
 ```bash
 export CFBD_API_KEY=...                       # never commit this
@@ -632,8 +632,9 @@ Each story page has:
   after the `<!-- seo:end -->` marker (keep the FAQ JSON-LD in sync with
   the visible FAQ on the page);
 - a link from the static `<aside class="spotlight">` banner near the top
-  of `college.html`. Swap or remove the banner when the story goes stale;
-  the story page itself stays up.
+  of `college.html`. The Miami (OH) story is billed as the oddest penalty of
+  the year and stays up until the 2027 season starts, unless there's an
+  actual one-point safety first. The story page itself stays up for good.
 
 ## Running locally
 
@@ -646,6 +647,24 @@ python3 -m http.server 8000              # serve the repo root
 Then open `http://localhost:8000`. `--season YYYY` overrides season
 detection (useful for testing against a past season); `--out DIR` changes
 the output directory.
+
+## When updates run
+
+GitHub starts scheduled workflows late: 4 to 22 hours late for this repo in
+fall 2026, whatever time was asked for, and a few never started. So the two
+data workflows trigger every hour, and `scripts/update_due.py` decides
+whether each run has anything to do. Most stop there after a few seconds.
+
+- **NFL**: builds when nflverse has published new play-by-play (about 10:04
+  UTC daily, plus several times on game days), or when the last build is over
+  a day old.
+- **College**: builds once for each due time: 12:00 UTC daily August through
+  January, plus Sunday 04:30 and 08:30 UTC from September. Skipped runs make
+  no API calls, so the budget is the same as with one trigger per update.
+
+To change when college updates run, edit the times in `update_due.py`, not the
+cron lines. If updates are still late, the next step is starting the workflows
+from outside GitHub, since manually started runs begin within seconds.
 
 ## Triggering a manual refresh
 
