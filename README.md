@@ -319,9 +319,9 @@ Every response's `X-CallLimit-Remaining` header is logged, there's a hard
 ceiling of 10 calls per run, and if `/info` reports fewer than 100 calls
 left the run keeps the existing data and exits without spending anything.
 
-The daily job runs at 13:13 UTC (Aug–Jan), 30 minutes after the NFL job, so the two
-never race on `git push`. It has its own concurrency group and does a
-`git pull --rebase` before pushing.
+The daily job runs at 13:13 UTC (Aug–Jan), 30 minutes after the NFL job. GitHub
+often starts scheduled runs hours late, so every job does a
+`git pull --rebase` before pushing in case another one just pushed.
 
 ```bash
 export CFBD_API_KEY=...                       # never commit this
@@ -532,11 +532,9 @@ is sourced. The current entries were researched via web search with
 citations, not pulled from memory — do the same for new ones rather than
 trusting recalled dates, especially death tolls and "first ever" claims,
 which are exactly the kind of thing that turns out to be disputed across
-sources. Note: this sandbox's network policy blocks youtube.com and
-wikipedia.org entirely, so a source video or Wikipedia page sometimes has
-to be verified indirectly (search results, mirrors, other sites citing
-it) rather than fetched directly -- say so in the entry's `note` if that's
-what happened.
+sources. If a source can't be opened directly and has to be confirmed
+secondhand (search results, mirrors, other sites citing it), say so in the
+entry's `note`.
 
 ### The Flying Wedge opening
 
@@ -653,8 +651,9 @@ the output directory.
 
 Actions tab → **Update data** → **Run workflow**. Runs the same script
 the cron job does and commits `data/*.json` only if something changed.
-For college: **Update college data** → **Run workflow** (mode `daily` or
-`weekend`), which commits `data/ncaa/`.
+For college: **Update college data** → **Run workflow** (mode `daily`,
+`weekend` or `refetch-all`), which commits `data/ncaa/`. Use `refetch-all`
+after changing a college rule or the penalty names; it costs about 20 calls.
 
 ## Computing real rarity numbers
 
@@ -727,10 +726,6 @@ college jobs are running. Open items:
   in 2018 (23, vs 1-10 in other years). None of them would change tier,
   but they're worth a look with the ESPN-data check described in the
   name-parsing commit.
-- **Live college season (optional).** The current season's events were
-  built with the old parsing. Its text is the current style, which mostly
-  parsed fine, but the pooch-punt fix changes fake punt/FG TD counts. A
-  local `build_ncaa_data.py --refetch-all` (~16 calls) would rebuild it.
 - **College injuries phase 2.** Pre-game availability reports are planned
   but not built (see "Injuries (phase 1)").
 - **One-point safety, both leagues.** The detector has never matched a

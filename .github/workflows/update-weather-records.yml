@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -41,4 +41,7 @@ jobs:
           fi
           git add data/weather_records.json
           git commit -m "Update weather records ($(date -u +'%Y-%m-%d'))"
-          git push
+          # Pick up anything another job pushed meanwhile. GitHub starts
+          # scheduled runs hours late, so the gaps between them don't hold.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
