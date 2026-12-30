@@ -26,7 +26,7 @@
    Time is in seconds from Trafford's signal.
    ========================================================= */
 const FlyingWedge = (() => {
-  const { clamp, lerp, ease } = OPS;
+  const { clamp, lerp, ease } = OPS, view = OPS.fieldView();
   const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
   const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
 
@@ -66,11 +66,12 @@ const FlyingWedge = (() => {
     return [0, 1].map(k => lerp(a[k], b[k], h) + AIM[k] * v);
   };
 
+  const HARVARD = "#d5344a", YALE = "#5b9bf0";
   const men = [];
   // A man in one of the two groups: start, bend, his place in the V, and who he ends up blocking.
   function flyer(start, slot, c, end, name) {
     const place = t => add(tip(t), slot), path = bend(start, add(place(MEET), c), place(MEET));
-    men.push({ side: "h", name, path, at: t => t < MEET ? path.go(windUp(clamp(t / MEET), path.total)) : t < HIT ? place(t) : coast(place(HIT), end, t - HIT, 1.7) });
+    men.push({ color: HARVARD, name, path, at: t => t < MEET ? path.go(windUp(clamp(t / MEET), path.total)) : t < HIT ? place(t) : coast(place(HIT), end, t - HIT, 1.7) });
   }
   [[-11.3, 12.6], [-8.6, 12.3], [-6.2, 11.6], [-3.8, 10.7], [-1.5, 9.8]].forEach((end, i) =>
     flyer([16.5 + 1.25 * i, -16.5 - 1.25 * i], RIGHT.map(v => v * 1.65 * i), [3.6 - 0.3 * i, -0.4 - 0.5 * i], end, i ? "" : "Lewis"));
@@ -83,7 +84,7 @@ const FlyingWedge = (() => {
   const cut = through([behind(HIT, 5.2), [-10, 8.4], [-13.2, 12], [-14.3, 19], [-12.6, 29.5]]);
   const END = HIT + cut.total / 7.4;
   const brewer = t => t < MEET ? mix(wait, take, clamp((t - MEET + 1.2) / 1.2) ** 2) : t < HIT ? behind(t, 5.2) : cut.go((t - HIT) * 7.4);
-  men.push({ side: "h", name: "Trafford", at: trafford }, { side: "h", name: "Brewer", at: brewer, down: END - 0.12 });
+  men.push({ color: HARVARD, name: "Trafford", at: trafford }, { color: HARVARD, name: "Brewer", at: brewer, down: END - 0.12 });
 
   // Yale: may not move until the ball is in play.
   [ [WALLIS, [-11.4, 14.4], "Wallis"],
@@ -91,7 +92,7 @@ const FlyingWedge = (() => {
     [[-6.5, 18], [-10.5, 16.9]], [[6, 18], [-4.5, 20]], [[-9, 33], [-13.2, 30.9]], [[8, 35], [-9.6, 30.6]],
   ].forEach(([from, to, name], i) => {
     const late = i > 8 ? END - 0.1 : HIT + 0.7;
-    men.push({ side: "y", name, down: name ? HIT + 0.25 : 0, at: t => name
+    men.push({ color: YALE, name, down: name ? HIT + 0.25 : 0, at: t => name
       ? add(mix(from, to, 1 - (1 - clamp((t - HIT) / 0.7)) ** 2), BACK, 0.8 * ease((t - MEET) / 1.2) * (1 - clamp((t - HIT) / 0.4)))
       : mix(from, to, ease((t - MEET - 0.15) / (late - MEET - 0.15))) });
   });
@@ -103,18 +104,7 @@ const FlyingWedge = (() => {
   }
 
   /* ---------- Drawing ---------- */
-  let ctx, C = {}, cam = {};
-  const HARVARD = "#d5344a", YALE = "#5b9bf0";
-  function colors() {
-    const bg = OPS.cssVar("--stage-bg"); // a six-digit hex, so adding 00 makes it see-through
-    C = { bg, clear: bg + "00", ink: "#fff", leather: OPS.cssVar("--leather"), seam: OPS.cssVar("--leather-2"), font: getComputedStyle(document.body).fontFamily };
-  }
-  // Overhead view, tipped back a little so the far end narrows.
-  const TILT = 0.76;
-  function put(x, y, z = 0) {
-    const s = cam.s / Math.max(0.35, 1 + (y - cam.y) * 0.0105);
-    return [cam.cx + (x - cam.x) * s, cam.cy - (y - cam.y) * s * TILT - z * s * 0.8, s];
-  }
+  let ctx, C;
   const VIEWS = [ // time, what the camera centers on, and how many yards it takes in
     [0, 1.5, -3.5, 54, 44], [MEET - 1.4, 0, -2.5, 42, 36], [MEET, -1, 1.5, 27, 27], [HIT, -8, 10, 27, 27], [END, -10.5, 19, 36, 35],
   ];
@@ -128,17 +118,13 @@ const FlyingWedge = (() => {
       const a = VIEWS[i - 1], b = VIEWS[i], k = ease((t - a[0]) / (b[0] - a[0]));
       v = a.map((n, j) => lerp(n, b[j], k));
     }
-    cam = { x: v[1], y: v[2], s: Math.min(box[2] / v[3], box[3] / (v[4] * TILT)), cx: box[0] + box[2] / 2, cy: box[1] + box[3] / 2 };
+    view.aim(box, ...v.slice(1));
   }
-  function line(a, b) { const p = put(...a), q = put(...b); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
   function ground() {
-    ctx.strokeStyle = C.ink; ctx.lineCap = "butt";
-    ctx.globalAlpha = 0.3; ctx.lineWidth = 1.5; ctx.beginPath();
-    for (let y = -45; y <= 55; y += 5) line([-26.7, y], [26.7, y]);
-    line([-26.7, -45], [-26.7, 55]); line([26.7, -45], [26.7, 55]); ctx.stroke();
+    view.ground(-45, 55);
     ctx.globalAlpha = 0.42; ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     for (let y = -30; y <= 40; y += 5) for (const x of [-24.4, 24.4]) {
-      const p = put(x, y + 1.2); ctx.font = `600 ${Math.max(9, 1.5 * p[2]).toFixed(1)}px ${C.font}`; ctx.fillText(55 - Math.abs(y), p[0], p[1]);
+      const p = view.put(x, y + 1.2); ctx.font = `600 ${Math.max(9, 1.5 * p[2]).toFixed(1)}px ${C.font}`; ctx.fillText(55 - Math.abs(y), p[0], p[1]);
     }
     ctx.globalAlpha = 1;
   }
@@ -148,61 +134,19 @@ const FlyingWedge = (() => {
     ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = ctx.fillStyle = "#ffd98a"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
     for (const m of [men[0], men[5]]) {
       ctx.beginPath();
-      for (let i = 0; i <= 30; i++) { const p = put(...m.path.go(m.path.total * i / 30)); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+      for (let i = 0; i <= 30; i++) { const p = view.put(...m.path.go(m.path.total * i / 30)); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
       ctx.stroke();
     }
-    ctx.beginPath(); line(tip(MEET), add(WALLIS, BACK, 1.8)); ctx.stroke(); ctx.setLineDash([]);
-    const a = put(...add(WALLIS, BACK, 1.2)), b = put(...add(WALLIS, BACK, 3)), r = Math.atan2(a[1] - b[1], a[0] - b[0]);
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); for (const k of [2.6, -2.6]) ctx.lineTo(a[0] + Math.cos(r + k) * 11, a[1] + Math.sin(r + k) * 11); ctx.fill();
+    ctx.beginPath(); view.line(tip(MEET), add(WALLIS, BACK, 1.8)); ctx.stroke(); ctx.setLineDash([]);
+    view.arrow(add(WALLIS, BACK, 1.2), add(WALLIS, BACK, 3));
     ctx.restore();
   }
-  function man(m, t) {
-    const [x, y] = m.at(t), was = m.at(t - 0.05), v = Math.hypot(x - was[0], y - was[1]) / 0.05;
-    const p = put(x, y), u = Math.max(p[2], 7.5), flat = m.down && t > m.down;
-    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(p[0], p[1], u * (flat ? 1.1 : 0.72), u * 0.34, 0, 0, 7); ctx.fill();
-    const color = m.side === "h" ? HARVARD : YALE;
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.lineCap = "round";
-    if (flat) { ctx.translate(0, -u * 0.3); ctx.rotate(-1.45); ctx.translate(0, u * 0.9); }
-    const swing = v > 0.6 && !flat ? Math.sin(t * 15 + x * 1.7 + y) * Math.min(1, v / 4) : 0;
-    ctx.strokeStyle = C.ink; ctx.lineWidth = u * 0.26; ctx.beginPath();
-    ctx.moveTo(-u * 0.17, -u * 0.75); ctx.lineTo(-u * 0.2, -u * (0.06 + Math.max(0, swing) * 0.38));
-    ctx.moveTo(u * 0.17, -u * 0.75); ctx.lineTo(u * 0.2, -u * (0.06 + Math.max(0, -swing) * 0.38)); ctx.stroke();
-    // Body and cap in one color, with a thin white edge so men stay apart in the pile.
-    for (const [c, g] of [[C.ink, 0.13], [color, 0]]) {
-      ctx.strokeStyle = ctx.fillStyle = c;
-      ctx.lineWidth = u * (0.72 + g * 2); ctx.beginPath(); ctx.moveTo(0, -u * 0.92); ctx.lineTo(0, -u * 1.22); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, -u * 1.92, u * (0.32 + g), 0, 7); ctx.fill();
-    }
-    ctx.restore();
-  }
-  function ball(t) {
-    const [x, y, z] = ballAt(t), p = put(x, y, z), u = Math.max(p[2], 8) * 0.42;
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-0.6);
-    ctx.fillStyle = "#e9a15f"; ctx.strokeStyle = C.ink; ctx.lineWidth = Math.max(1, u * 0.24);
-    ctx.beginPath(); ctx.ellipse(0, 0, u * 1.25, u * 0.8, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
-  }
-  function tag(name, t, alpha) {
-    if (alpha <= 0) return;
-    const m = men.find(q => q.name === name), p = put(...m.at(t)), u = Math.max(p[2], 7.5), size = clamp(cam.s * 1.15, 12.5, 17);
-    ctx.globalAlpha = alpha; ctx.font = `600 ${size}px ${C.font}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
-    ctx.strokeStyle = C.bg; ctx.lineWidth = 5; ctx.fillStyle = C.ink;
-    const yy = p[1] - u * 2.65; ctx.strokeText(name, p[0], yy); ctx.fillText(name, p[0], yy); ctx.globalAlpha = 1;
-  }
-  function dust(t) {
-    const k = (t - HIT) / 0.8; if (k <= 0 || k >= 1) return;
-    ctx.fillStyle = C.ink;
-    for (let i = 0; i < 16; i++) {
-      const a = i * 2.4, r = (1 + i % 4) * 0.9 * (1 - (1 - k) ** 2), p = put(WALLIS[0] + Math.cos(a) * r, WALLIS[1] + 0.6 + Math.sin(a) * r, k * (i % 3));
-      ctx.globalAlpha = (1 - k) * 0.6; ctx.beginPath(); ctx.arc(p[0], p[1], p[2] * (0.1 + 0.05 * (i % 3)), 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
+  function tag(name, t, alpha) { view.tag(men.find(q => q.name === name), t, alpha); }
   function play(t, w, full, h, p) {
     aim(t, w, h, Math.round(p)); ground();
     const plan = 1 - clamp(t / 0.9);
     routes(plan * 0.9);
-    men.map(m => [m.at(t)[1], m]).sort((a, b) => b[0] - a[0]).forEach(([, m]) => man(m, t));
-    ball(t); dust(t);
+    view.crowd(men, t); view.ball(ballAt(t)); view.dust([WALLIS[0], WALLIS[1] + 0.6], (t - HIT) / 0.8);
     const early = 1 - clamp((t - MEET + 1) / 0.4);
     tag("Lewis", t, early); tag("Trafford", t, early); tag("Wallis", t, 1 - clamp((t - HIT - 0.9) / 0.4)); tag("Brewer", t, early || clamp((t - HIT - 1.2) / 0.4));
     // Fade the field out behind the words.
@@ -238,7 +182,7 @@ const FlyingWedge = (() => {
   let started = null, scene = null;
   function run() { started = performance.now(); if (scene) scene.redraw(); }
   function draw(p, c, w, full, h) {
-    ctx = c;
+    ctx = view.ctx = c; C = view.C;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, full);
     // The opening runs on the clock; scrolling on from it winds the play back to the lineup.
     const clock = started === null ? 0 : clamp((performance.now() - started - LEAD) / 1000 * RATE, 0, END);
@@ -253,6 +197,6 @@ const FlyingWedge = (() => {
   const again = document.getElementById("wedgeRun");
   again.addEventListener("click", () => { again.textContent = "Run it again"; run(); });
   if (OPS.calm) again.textContent = "Run the play"; else started = performance.now();
-  scene = OPS.scene({ el: document.getElementById("scene"), resize: colors, calmStep: p => p, draw });
+  scene = OPS.scene({ el: document.getElementById("scene"), resize: view.colors, calmStep: p => p, draw });
   return { run, MEET, HIT, END, men };
 })();

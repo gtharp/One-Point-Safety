@@ -553,6 +553,22 @@ that wrong.
 `flying-wedge-1892.jpg` is a photo of the play itself, published in Parke
 Davis's *Football* (1911). It's in the public domain in the United States.
 
+### Banned plays inside their stories
+
+`banned-plays.js` draws two more plays, each inside its own story: Guards Back
+(1897, from above, sharing `field-view.js` with the wedge) and the flying
+hurdle (1900, from the side). Each runs once when it scrolls into view and
+stops at every step long enough to read the line under it. With reduced motion
+on it shows a still per step and waits for the "Play it" button.
+
+The sources for each are listed at the top of the file. To add one, write a
+`draw(t, step, ctx, w, h)` and a list of steps, and add it to `plays` under its
+story's id; `history.js` does the rest. In the browser console,
+`BannedPlays.plays["1900-flying-hurdle"].show(2, 3.2)` jumps to a moment.
+
+`guards-back-1897.jpg` and `flying-hurdle-1900.jpg` are also from Davis's 1911
+book and in the public domain in the United States.
+
 ## Look and voice
 
 Clean, flat and about football. Each section has its own style, and each
@@ -562,7 +578,7 @@ opens with one thing that happens as you scroll.
 |---|---|---|---|
 | NFL | white page, green field | Archivo, condensed | You move down a drawn field while the latest week's oddest plays run in front of you (`field.js`) |
 | College | navy and gold | Graduate (varsity letters) | Every flag of the season, one square each, sorts by week, by type, then down to the rare ones (`flags.js`) |
-| History | leather brown, white laces | Besley | The Flying Wedge plays, then you scroll through it (`flying-wedge.js`); a year counter rolls and each story ties a stitch (`history.js`) |
+| History | leather brown, white laces | Besley | The Flying Wedge plays, then you scroll through it (`flying-wedge.js`); two more banned plays run in their stories (`banned-plays.js`); a year counter rolls and each story ties a stitch (`history.js`) |
 
 - **Colors** are CSS variables at the top of `styles.css`, one block per
   section, each with a light and a dark set. Penalty-flag yellow means

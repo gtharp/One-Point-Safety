@@ -89,14 +89,15 @@ PAGES = {
         "title": "The Flying Wedge, Animated & Football History | One-Point Safety",
         "description": (
             "See how football's Flying Wedge worked: Harvard's 1892 kickoff "
-            "against Yale, animated from an 1893 diagram. Plus banned plays "
-            "and famous firsts."
+            "against Yale, animated from an 1893 diagram. Plus the flying "
+            "hurdle and Guards Back."
         ),
         "og_type": "article",
         "changefreq": "weekly",
         "priority": "0.8",
         "deps": [
-            "history.html", "history.js", "scroll.js", "flying-wedge.js", "styles.css",
+            "history.html", "history.js", "scroll.js", "field-view.js",
+            "flying-wedge.js", "banned-plays.js", "styles.css",
             "data/history.json", "data/weather_records.json",
         ],
     },
