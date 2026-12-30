@@ -378,7 +378,7 @@ as many games: wild under ~8 a season, rare under ~31, uncommon above.
 The first re-tier (Nov 2026) moved 60+ yard field goal, the overtime
 2-point shootout and the offensive fumble-recovery TD from Rare to Wild,
 and the walk-off score from Wild to Rare (about 14 a season). Non-QB TD
-pass measures ~41 a season but stays Rare, because that count includes
+pass measures ~39 a season but stays Rare, because that count includes
 backup quarterbacks the heuristic can't tell apart.
 
 ### College rarity numbers
@@ -722,8 +722,8 @@ college jobs are running. Open items:
   are set, but a few rules still read very differently before and after
   2021, which looks like CFBD text or play-type changes rather than real
   swings: onside recovered (~4 a season 2016-2020, ~20 after), blocked
-  punt/FG TD (2-12 vs 14-23), and an offensive fumble-recovery TD spike
-  in 2018 (23, vs 1-10 in other years). None of them would change tier,
+  punt/FG TD (2-10 vs 14-23), and an offensive fumble-recovery TD spike
+  in 2018 (21, vs 1-10 in other years). None of them would change tier,
   but they're worth a look with the ESPN-data check described in the
   name-parsing commit.
 - **College injuries phase 2.** Pre-game availability reports are planned

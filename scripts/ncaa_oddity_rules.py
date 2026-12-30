@@ -358,7 +358,7 @@ ODDITIES = [
         "detect": detect_off_fumble_rec_td,
     },
     {
-        # Measured ~41 a season, over the ~31 cutoff, but that includes
+        # Measured ~39 a season, over the ~31 cutoff, but that includes
         # backup QBs who throw once and also run (no roster data to tell
         # them apart), so the true rate sits near the line. Kept at rare.
         "id": "non_qb_td_pass",
