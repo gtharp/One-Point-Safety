@@ -292,6 +292,19 @@ body.tv #featured{display:block;margin-bottom:1.2rem}
 .story p a{color:var(--accent)}
 .plate{display:block;width:100%;height:auto;margin:.9rem 0;border-radius:var(--radius)}
 @media (min-width:760px){.cap.wide:has(.plate){max-width:min(60rem,calc((100svh - 25rem)*2.17));min-width:min(33rem,100%)}.cap.wide:has(.plate) p{max-width:40rem}}
+/* An old play drawn inside its story (banned-plays.js). */
+.oldplay{margin:1.2rem 0 .4rem}
+.oldplay canvas{display:block;width:100%;aspect-ratio:16/10.5;background:var(--stage-bg);border-radius:var(--radius)}
+.oldplay .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:.8rem 0 .7rem}
+.oldplay .go{min-width:8.2rem}
+.oldplay .say{display:grid}
+.oldplay .say p{grid-area:1/1;visibility:hidden}
+.oldplay .say p.on{visibility:visible}
+.oldplay .key{display:flex;gap:1.2rem;margin:.5rem 0 0;font-size:.92rem;color:var(--muted)}
+.oldplay .key i{display:inline-block;width:.75em;height:.75em;margin-right:.4em;border-radius:50%;box-shadow:0 0 0 1px var(--muted)}
+.oldplay .plate{margin:1.3rem 0 .5rem}
+.oldplay figcaption{font-size:.95rem;line-height:1.5;color:var(--muted)}
+@media (max-width:640px){.oldplay{margin-left:-24px}.oldplay canvas{aspect-ratio:5/4}.oldplay .seg button{padding:.45rem .68rem}.oldplay .go{min-width:6.9rem;padding-inline:.5rem}}
 .book{max-width:1200px;margin:0 auto;padding:3rem 1rem 3rem;display:grid;gap:1.5rem 4rem;grid-template-columns:minmax(0,1fr)}
 .rail{font-size:.98rem}
 .rail .seg{margin-bottom:1rem}
@@ -361,7 +374,7 @@ body.tv #featured{display:block;margin-bottom:1.2rem}
   :root{color-scheme:light}
   body,body[data-league],body[data-page]{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#ccc}
   header{position:static;background:none;color:#000}
-  .scene,.strip,.yearbox{display:none!important}
+  .scene,.strip,.yearbox,.oldplay>:not(.plate,figcaption){display:none!important}
   .rail,.controlbar,.tvbtn,.linkbtn,.sortsel,.more,.sheet,.scrim,#featured{display:none!important}
   .wkmark{position:static}
   .layout{grid-template-columns:1fr!important;grid-template-areas:"odd" "tot" "wx" "pen" "games" "log"!important}

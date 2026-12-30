@@ -1,7 +1,7 @@
 {
   "meta": {
     "note": "Hand-curated, not auto-generated. See README.md for how to add an entry and scripts/validate_history.py to check it.",
-    "last_updated": "2026-12-23"
+    "last_updated": "2026-12-29"
   },
   "categories": [
     {
@@ -63,6 +63,51 @@
         { "label": "The 1892 photo", "url": "https://en.wikipedia.org/wiki/File:Flying-Wedge-harvard-1892.jpg" },
         { "label": "Harvard Crimson, 1926 retrospective", "url": "https://www.thecrimson.com/article/1926/11/5/flying-wedge-first-used-in-1892/" },
         { "label": "Lorin F. Deland (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lorin_F._Deland" }
+      ]
+    },
+    {
+      "id": "1897-guards-back",
+      "year": 1897,
+      "date": "1897-11-20",
+      "category": "outlawed_plays",
+      "title": "Guards Back turns linemen into a battering ram",
+      "summary": "Penn's coach, George Woodruff, pulled both guards off the line, stood them in the backfield and ran them straight at the other team with everyone else pushing. Penn went 15-0 with it in 1897 and outscored its opponents 517 to 20. Harvard finally worked out how to stop it in 1898, with a defense from William H. Lewis, who had led one side of the Flying Wedge. Coaches kept inventing plays like it, players kept getting hurt, and in 1906 the rules stopped guards from dropping back this way.",
+      "people": ["George Woodruff", "T. Truxtun Hare", "Josiah McCracken", "Jack Minds", "William H. Lewis"],
+      "teams": ["Penn", "Harvard"],
+      "disputed": true,
+      "note": "The play we drew comes from the New York Times report of the game: Penn about 10 yards out, Hare through the middle for five, then Minds, who was soon pushed over the line. Accounts of the lineup differ. The Times, Walter Camp and Parke Davis have both guards dropping back. A Boston Herald piece the Harvard Crimson reprinted in 1926 has only the right guard going back while a halfback takes his spot. We drew two guards, and took the handoff and the pushing from the Herald piece. It says Lewis got the idea for his defense from Napoleon at Austerlitz. In 1906 the five middle linemen were barred from dropping back unless they stood at least five yards deep and a teammate took their place on the line. Pushing the runner was banned in 1910. Exact spacing and speed are our estimate.",
+      "sources": [
+        { "label": "New York Times, November 21, 1897: Penn 15, Harvard 6", "url": "https://archive.org/details/per_new-york-times-magazine_the-new-york-times_1897-11-21_47_14433" },
+        { "label": "New York Times, November 6, 1898: Harvard 10, Penn 0", "url": "https://archive.org/details/sim_new-york-times_1898-11-06_48_15233" },
+        { "label": "Harvard Crimson, 1926: how the play worked and how Lewis stopped it", "url": "https://www.thecrimson.com/article/1926/10/25/famous-football-formation-of-late-nineties/" },
+        { "label": "Parke Davis, Football, 1911 (photo and history)", "url": "https://archive.org/details/footballamerican00davirich" },
+        { "label": "Walter Camp, The Book of Foot-Ball, 1910", "url": "https://archive.org/details/bookoffootball00camp" },
+        { "label": "Percy Haughton, Football and How to Watch It, 1922", "url": "https://archive.org/details/footballhowtowat00haugrich" },
+        { "label": "The 1906 rules (Harvard Crimson)", "url": "https://www.thecrimson.com/article/1906/4/23/football-rules-for-1906-pthe-american" },
+        { "label": "The 1910 rules (Harvard Crimson)", "url": "https://www.thecrimson.com/article/1910/3/28/new-football-rules-pthe-intercollegiate-football/" }
+      ]
+    },
+    {
+      "id": "1900-flying-hurdle",
+      "year": 1900,
+      "date": "1900-11-06",
+      "category": "outlawed_plays",
+      "title": "The Flying Hurdle throws a man over the line",
+      "summary": "If you can't get through the line, go over it. Columbia's Harold Weekes ran at his own teammates, went up on their shoulders and was launched over the defense feet first. Columbia beat Princeton 6-5 the day the photo below was taken. One magazine writer counted a gashed head and three dazed players that season who no longer knew which goal was theirs. The 1906 rules banned hurdling, and also banned shoving the heel of your hand in a runner's face, which was how defenders had been stopping it.",
+      "people": ["Harold Weekes", "Foster Sanford", "John Dana", "Bill Morley"],
+      "teams": ["Columbia", "Princeton"],
+      "disputed": true,
+      "note": "No account we found spells out how Columbia lined up for the hurdle. The photo, Parke Davis's report that Wright was pulled behind the line, and the Hall of Fame's description of Weekes being launched from his teammates' shoulders are what we worked from. Who boosted him, the spacing and the speed are our estimate. Newspapers mostly credit the hurdle with two to four yards, though in 1901 the New York Times had him riding on top of the pile for nearly five and landing on his feet. The story about Dana is from Bill Edwards's 1916 memoir. He doesn't give the date, but Dana is in the lineup for this game. Some write-ups suggest the hurdle won Columbia's famous 1899 game against Yale. The Times report from that week describes Weekes running back a punt.",
+      "sources": [
+        { "label": "Parke Davis, Football, 1911 (photo and history)", "url": "https://archive.org/details/footballamerican00davirich" },
+        { "label": "William H. Edwards, Football Days, 1916 (the Dana story)", "url": "https://www.gutenberg.org/ebooks/18048" },
+        { "label": "Outing, January 1901: the call to ban it", "url": "https://archive.org/details/sim_outing-sport-adventure-travel-fiction_1901-01_37_4" },
+        { "label": "New York Times, October 20, 1901: riding on top of the bunch", "url": "https://archive.org/details/sim_new-york-times_1901-10-20_51_16157" },
+        { "label": "New York Times, November 3, 1901: hurdles for two and three yards", "url": "https://archive.org/details/sim_new-york-times_1901-11-03_51_16169" },
+        { "label": "New York Times, October 29, 1899: the Yale game", "url": "https://archive.org/details/per_new-york-times-magazine_the-new-york-times_1899-10-29_49_15539" },
+        { "label": "Spalding's How to Play Foot Ball, 1906: hurdling and the heel of the hand banned", "url": "https://archive.org/details/spaldingshowtopl05camp" },
+        { "label": "Harold Weekes (Wikipedia, quoting the College Football Hall of Fame)", "url": "https://en.wikipedia.org/wiki/Harold_Weekes" },
+        { "label": "Football Archaeology", "url": "https://www.footballarchaeology.com/p/todays-tidbit-facing-a-one-year-suspension" }
       ]
     },
     {

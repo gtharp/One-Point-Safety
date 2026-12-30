@@ -77,6 +77,7 @@ function storyHtml(e) {
       <h3>${esc(e.title)}</h3>
       ${e.record ? `<div class="stamp">${esc(e.record.label)}: ${esc(e.record.value)}</div>` : ""}
       <p>${esc(e.summary)}</p>
+      ${BannedPlays.plays[e.id] ? `<div data-play="${esc(e.id)}"></div>` : ""}
       ${e.id === WEDGE ? `<p><a href="#scene">Watch the play</a></p>` : ""}
       <details><summary>${e.disputed ? "Sources, and where they disagree" : "Sources"}</summary>
         ${e.note ? `<p>${esc(e.note)}</p>` : ""}
@@ -112,7 +113,8 @@ function render() {
       ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ""}
       ${s.events.map(storyHtml).join("")}</section>`).join("");
 
-  // A live node from history.html, set back in place after each redraw.
+  // Live nodes, set back in place after each redraw.
+  BannedPlays.mount();
   const wx = document.getElementById("weather_extremes");
   if (wx && wxFig.dataset.ready) { wx.append(wxFig); wxFig.hidden = false; }
   watchStories();
