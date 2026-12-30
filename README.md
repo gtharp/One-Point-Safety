@@ -367,7 +367,10 @@ Rare penalties use the same dynamic idea as the NFL side, but FBS plays
 about 7× as many games, so a penalty type is rare when it's been called at
 most `RARE_PENALTY_PER_100_GAMES` (1.0) times per 100 games played so far,
 minimum 3. Penalty names are normalized across CFBD's text formats
-("ST Holding", "Offensive Holding" and "holding" all become "Holding").
+("ST Holding", "holding" and "Holding (Smith" all become "Holding") by the
+`PENALTY_NAMES` patterns in `build_ncaa_data.py`. A foul with no pattern
+shows under its own name in the live season but is left out of the
+historical rates, so add a pattern when a new one appears.
 
 Tiers come from the real 2016-2025 FBS rates in `data/ncaa/rarity.json`
 (below), using the NFL tiers' cutoffs per game, since FBS plays about 3.3x
@@ -403,6 +406,8 @@ several runs:
 - Seasons already in `rarity.json` are never refetched. After the first
   fill, each year costs only the newly completed season, and a run with
   nothing to do spends 0 calls.
+- After changing `PENALTY_NAMES`, just run the script: it merges the names
+  already saved in `rarity.json`, with 0 calls and no API key.
 - After adding or changing a college oddity rule, delete
   `data/ncaa/rarity.json` (and the progress file) to recount past seasons.
   Otherwise they count the new rule as 0.

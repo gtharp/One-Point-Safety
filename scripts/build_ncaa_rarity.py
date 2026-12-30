@@ -39,12 +39,15 @@ import collections
 import datetime
 import json
 import pathlib
+import re
 import sys
 
 import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_ncaa_data import CFBD, current_season, process_week, read_json, team_matcher, week_key, write_json
+from build_ncaa_data import (
+    CFBD, UNSPECIFIED_PENALTY, current_season, known_penalty, process_week, read_json, team_matcher, week_key, write_json,
+)
 from ncaa_oddity_rules import ODDITIES
 
 CALLS_PER_SEASON_ESTIMATE = 17
@@ -78,13 +81,26 @@ def week_counts(api, season, stype, week, lookup, valid_ids):
     for gid, pc in processed["penalties"].items():
         if gid in valid_ids:
             pen.update(pc)
-    pen.pop("Penalty (unspecified)", None)
+    pen.pop(UNSPECIFIED_PENALTY, None)
     return {"oddities": dict(odd), "penalties": dict(pen),
             "games_with_plays": len(set(processed["games_with_plays"]) & valid_ids)}
 
 
+def merge_penalties(counts):
+    """Combine every spelling of a foul under its standard name. Names that
+    aren't a known foul are left out: in past seasons they're nearly all
+    player or team names. So are offsetting fouls, which aren't counted."""
+    merged = collections.Counter()
+    for name, n in counts.items():
+        known = known_penalty(name)
+        if known and not re.search(r"off-?setting", name, re.I):
+            merged[known] += n
+    return dict(merged)
+
+
 def summarize(seasons_done):
     """{season: {"games", "oddities", "penalties"}} -> the rarity.json body."""
+    seasons_done = {s: {**v, "penalties": merge_penalties(v["penalties"])} for s, v in seasons_done.items()}
     used = sorted(seasons_done, key=int)
     n = len(used) or 1
     games_total = sum(seasons_done[s]["games"] for s in used) or 1
@@ -154,7 +170,10 @@ def main():
     todo = [s for s in reversed(wanted) if s not in done]  # newest first
     print(f"Window {wanted[0]}-{wanted[-1]}: {len(done)} seasons done, {len(todo)} to go {todo}")
 
-    if not todo and sorted(map(int, done)) == existing.get("seasons_used"):
+    # Names saved by an older version of the parser get merged in place, which
+    # needs no API calls (or key).
+    stale_names = any(known_penalty(p) != p for p in existing.get("penalties", {}))
+    if not todo and not stale_names and sorted(map(int, done)) == existing.get("seasons_used"):
         print("Nothing to fetch; rarity.json is complete for this window.")
         return
 
