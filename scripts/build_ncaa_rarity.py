@@ -68,9 +68,8 @@ def fbs_games(api, season):
 
 def week_counts(api, season, stype, week, lookup, valid_ids):
     """Oddity and penalty counts for one week of one season."""
-    params = {"year": season, "week": week, "classification": "fbs"}
-    if stype == "postseason":
-        params["seasonType"] = "postseason"
+    # Without seasonType, regular week 1 also returns every bowl game.
+    params = {"year": season, "week": week, "classification": "fbs", "seasonType": stype}
     plays = api.get("/plays", params)
     processed = process_week(plays, lookup, set())
     odd = collections.Counter()
