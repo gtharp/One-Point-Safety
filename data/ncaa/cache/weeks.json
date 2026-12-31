@@ -7,6 +7,7 @@
         "401874296",
         "401874297",
         "401874298",
+        "401874299",
         "401874403",
         "401874404",
         "401874405",
@@ -30,6 +31,8 @@
         "401874424",
         "401874425",
         "401874426",
+        "401874427",
+        "401874428",
         "401915245",
         "401915453",
         "401932016"
@@ -74,6 +77,16 @@
           "sack": 10,
           "safety": 0,
           "td": 8
+        },
+        "401874299": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 15,
+          "sack": 5,
+          "safety": 0,
+          "td": 7
         },
         "401874403": {
           "fg": 3,
@@ -305,6 +318,26 @@
           "safety": 0,
           "td": 6
         },
+        "401874427": {
+          "fg": 3,
+          "fum": 3,
+          "inj": 0,
+          "int": 0,
+          "pen": 6,
+          "sack": 3,
+          "safety": 0,
+          "td": 10
+        },
+        "401874428": {
+          "fg": 4,
+          "fum": 2,
+          "inj": 0,
+          "int": 4,
+          "pen": 13,
+          "sack": 4,
+          "safety": 0,
+          "td": 5
+        },
         "401915245": {
           "fg": 5,
           "fum": 1,
@@ -336,12 +369,13 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-30T12:19:54.127232+00:00",
+      "fetched_at": "2026-12-31T16:47:35.711684+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
         "401874297",
         "401874298",
+        "401874299",
         "401874403",
         "401874404",
         "401874405",
@@ -365,6 +399,8 @@
         "401874424",
         "401874425",
         "401874426",
+        "401874427",
+        "401874428",
         "401915245",
         "401915453",
         "401932016"
@@ -404,6 +440,14 @@
           "Personal Foul": 1,
           "Roughing the Passer": 1,
           "Unsportsmanlike Conduct": 1
+        },
+        "401874299": {
+          "False Start": 8,
+          "Holding": 3,
+          "Ineligible Downfield on Pass": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 1,
+          "Roughing the Passer": 1
         },
         "401874403": {
           "Face Mask": 1,
@@ -594,6 +638,23 @@
           "Illegal Substitution": 2,
           "Pass Interference": 1,
           "Unsportsmanlike Conduct": 1
+        },
+        "401874427": {
+          "False Start": 1,
+          "Holding": 1,
+          "Intentional Grounding": 1,
+          "Offside": 1,
+          "Pass Interference": 1,
+          "Personal Foul": 1
+        },
+        "401874428": {
+          "Delay of Game": 2,
+          "Face Mask": 1,
+          "False Start": 1,
+          "Holding": 5,
+          "Intentional Grounding": 1,
+          "Pass Interference": 2,
+          "Unnecessary Roughness": 1
         },
         "401915245": {
           "False Start": 3,
