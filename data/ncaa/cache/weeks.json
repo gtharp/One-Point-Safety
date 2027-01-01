@@ -8,6 +8,7 @@
         "401874297",
         "401874298",
         "401874299",
+        "401874396",
         "401874403",
         "401874404",
         "401874405",
@@ -33,6 +34,9 @@
         "401874426",
         "401874427",
         "401874428",
+        "401874429",
+        "401874430",
+        "401874431",
         "401915245",
         "401915453",
         "401932016"
@@ -87,6 +91,16 @@
           "sack": 5,
           "safety": 0,
           "td": 7
+        },
+        "401874396": {
+          "fg": 3,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 10,
+          "sack": 8,
+          "safety": 0,
+          "td": 3
         },
         "401874403": {
           "fg": 3,
@@ -338,6 +352,36 @@
           "safety": 0,
           "td": 5
         },
+        "401874429": {
+          "fg": 3,
+          "fum": 2,
+          "inj": 0,
+          "int": 0,
+          "pen": 4,
+          "sack": 3,
+          "safety": 1,
+          "td": 4
+        },
+        "401874430": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 11,
+          "sack": 3,
+          "safety": 0,
+          "td": 8
+        },
+        "401874431": {
+          "fg": 2,
+          "fum": 1,
+          "inj": 0,
+          "int": 1,
+          "pen": 16,
+          "sack": 1,
+          "safety": 0,
+          "td": 8
+        },
         "401915245": {
           "fg": 5,
           "fum": 1,
@@ -369,13 +413,14 @@
           "td": 7
         }
       },
-      "fetched_at": "2026-12-31T16:47:35.711684+00:00",
+      "fetched_at": "2027-01-01T13:15:08.672914+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
         "401874297",
         "401874298",
         "401874299",
+        "401874396",
         "401874403",
         "401874404",
         "401874405",
@@ -401,6 +446,9 @@
         "401874426",
         "401874427",
         "401874428",
+        "401874429",
+        "401874430",
+        "401874431",
         "401915245",
         "401915453",
         "401932016"
@@ -448,6 +496,14 @@
           "Pass Interference": 1,
           "Personal Foul": 1,
           "Roughing the Passer": 1
+        },
+        "401874396": {
+          "False Start": 3,
+          "Illegal Block in Back": 1,
+          "Illegal Touch-Pass": 1,
+          "Intentional Grounding": 1,
+          "Pass Interference": 2,
+          "Personal Foul": 2
         },
         "401874403": {
           "Face Mask": 1,
@@ -655,6 +711,27 @@
           "Intentional Grounding": 1,
           "Pass Interference": 2,
           "Unnecessary Roughness": 1
+        },
+        "401874429": {
+          "Holding": 2,
+          "Pass Interference": 1,
+          "Unnecessary Roughness": 1
+        },
+        "401874430": {
+          "Delay of Game": 3,
+          "Face Mask": 1,
+          "Holding": 1,
+          "Illegal Block in Back": 1,
+          "Offside": 1,
+          "Pass Interference": 4
+        },
+        "401874431": {
+          "Delay of Game": 1,
+          "False Start": 2,
+          "Holding": 4,
+          "Offside": 1,
+          "Pass Interference": 3,
+          "Personal Foul": 5
         },
         "401915245": {
           "False Start": 3,
