@@ -8,6 +8,8 @@
         "401874297",
         "401874298",
         "401874299",
+        "401874320",
+        "401874342",
         "401874396",
         "401874403",
         "401874404",
@@ -91,6 +93,26 @@
           "sack": 5,
           "safety": 0,
           "td": 7
+        },
+        "401874320": {
+          "fg": 4,
+          "fum": 2,
+          "inj": 0,
+          "int": 2,
+          "pen": 6,
+          "sack": 3,
+          "safety": 0,
+          "td": 6
+        },
+        "401874342": {
+          "fg": 1,
+          "fum": 1,
+          "inj": 0,
+          "int": 2,
+          "pen": 8,
+          "sack": 4,
+          "safety": 0,
+          "td": 6
         },
         "401874396": {
           "fg": 3,
@@ -413,13 +435,15 @@
           "td": 7
         }
       },
-      "fetched_at": "2027-01-01T13:15:08.672914+00:00",
+      "fetched_at": "2027-01-02T16:37:19.230875+00:00",
       "games_with_plays": [
         "401874295",
         "401874296",
         "401874297",
         "401874298",
         "401874299",
+        "401874320",
+        "401874342",
         "401874396",
         "401874403",
         "401874404",
@@ -496,6 +520,21 @@
           "Pass Interference": 1,
           "Personal Foul": 1,
           "Roughing the Passer": 1
+        },
+        "401874320": {
+          "Delay of Game": 2,
+          "False Start": 1,
+          "Holding": 1,
+          "Intentional Grounding": 1,
+          "Offside": 1
+        },
+        "401874342": {
+          "False Start": 2,
+          "Illegal Bat": 1,
+          "Illegal Touch-Pass": 1,
+          "Roughing the Passer": 1,
+          "Unnecessary Roughness": 2,
+          "Unsportsmanlike Conduct": 1
         },
         "401874396": {
           "False Start": 3,
